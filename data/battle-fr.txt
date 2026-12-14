@@ -1,0 +1,505 @@
+# Native variable | French. The English key is the source string. ~ encodes an edge space.
+sText_Trainer1LoseText|{B_TRAINER1_LOSE_TEXT}
+sText_PkmnGainedEXP|{B_BUFF1} gagne {B_BUFF2}\n{B_BUFF3} points d'Exp. !\p
+sText_ABoosted|un bonus de
+sText_PkmnGrewToLv|{B_BUFF1} passe au\nniveau {B_BUFF2} !{WAIT_SE}\p
+sText_PkmnLearnedMove|{B_BUFF1} apprend\n{B_BUFF2} !{WAIT_SE}\p
+sText_TryToLearnMove1|{B_BUFF1} veut apprendre\n{B_BUFF2}.\p
+sText_TryToLearnMove2|{B_BUFF1} connaît déjà\nquatre capacités.\p
+sText_TryToLearnMove3|Oublier une capacité\npour apprendre {B_BUFF2} ?
+sText_PkmnForgotMove|{B_BUFF1} a oublié\n{B_BUFF2}.\p
+sText_StopLearningMove|{PAUSE 32}Renoncer à apprendre\n{B_BUFF2} ?
+sText_DidNotLearnMove|{B_BUFF1} n'a pas appris\n{B_BUFF2}.\p
+sText_UseNextPkmn|Envoyer le Pokémon suivant ?
+sText_AttackMissed|{B_ATK_NAME_WITH_PREFIX}\nrate son attaque !
+sText_PkmnProtectedItself|{B_DEF_NAME_WITH_PREFIX}\nse protège !
+sText_AvoidedDamage|{B_DEF_NAME_WITH_PREFIX} évite le coup\ngrâce à {B_DEF_ABILITY} !
+sText_PkmnMakesGroundMiss|{B_DEF_ABILITY} immunise\n{B_DEF_NAME_WITH_PREFIX} contre le type Sol !
+sText_PkmnAvoidedAttack|{B_DEF_NAME_WITH_PREFIX}\nesquive l'attaque !
+sText_ItDoesntAffect|Aucun effet sur\n{B_DEF_NAME_WITH_PREFIX}…
+sText_AttackerFainted|{B_ATK_NAME_WITH_PREFIX}\nest K.O. !\p
+sText_TargetFainted|{B_DEF_NAME_WITH_PREFIX}\nest K.O. !\p
+sText_PlayerGotMoney|{B_PLAYER_NAME} remporte\n{B_BUFF1} ¥ !\p
+sText_PlayerWhiteout|{B_PLAYER_NAME} n'a plus de Pokémon\nen état de combattre !\p
+sText_PlayerWhiteout2|{B_PLAYER_NAME} est hors jeu !{PAUSE_UNTIL_PRESS}
+sText_PreventsEscape|{B_SCR_ACTIVE_NAME_WITH_PREFIX} bloque la fuite\navec {B_SCR_ACTIVE_ABILITY} !\p
+sText_CantEscape2|Fuite impossible !\p
+sText_AttackerCantEscape|{B_ATK_NAME_WITH_PREFIX}\nne peut pas fuir !
+sText_HitXTimes|{B_BUFF1} coup(s) porté(s) !
+sText_PkmnFellAsleep|{B_EFF_NAME_WITH_PREFIX}\ns'endort !
+sText_PkmnMadeSleep|{B_SCR_ACTIVE_ABILITY} de {B_SCR_ACTIVE_NAME_WITH_PREFIX}\nendort {B_EFF_NAME_WITH_PREFIX} !
+sText_PkmnAlreadyAsleep|{B_DEF_NAME_WITH_PREFIX}\ndort déjà !
+sText_PkmnAlreadyAsleep2|{B_ATK_NAME_WITH_PREFIX}\ndort déjà !
+sText_PkmnWasntAffected|Aucun effet sur\n{B_DEF_NAME_WITH_PREFIX} !
+sText_PkmnWasPoisoned|{B_EFF_NAME_WITH_PREFIX}\nsubit un empoisonnement !
+sText_PkmnPoisonedBy|{B_SCR_ACTIVE_ABILITY} de {B_SCR_ACTIVE_NAME_WITH_PREFIX}\nempoisonne {B_EFF_NAME_WITH_PREFIX} !
+sText_PkmnHurtByPoison|Le poison blesse\n{B_ATK_NAME_WITH_PREFIX} !
+sText_PkmnAlreadyPoisoned|{B_DEF_NAME_WITH_PREFIX}\nsouffre déjà du poison.
+sText_PkmnBadlyPoisoned|{B_EFF_NAME_WITH_PREFIX}\nsubit un grave empoisonnement !
+sText_PkmnEnergyDrained|{B_DEF_NAME_WITH_PREFIX}\nperd de l'énergie !
+sText_PkmnWasBurned|{B_EFF_NAME_WITH_PREFIX}\nsubit une brûlure !
+sText_PkmnBurnedBy|{B_SCR_ACTIVE_ABILITY} de {B_SCR_ACTIVE_NAME_WITH_PREFIX}\nbrûle {B_EFF_NAME_WITH_PREFIX} !
+sText_PkmnHurtByBurn|La brûlure blesse\n{B_ATK_NAME_WITH_PREFIX} !
+sText_PkmnAlreadyHasBurn|{B_DEF_NAME_WITH_PREFIX}\nsouffre déjà d'une brûlure.
+sText_PkmnWasFrozen|Le gel immobilise\n{B_EFF_NAME_WITH_PREFIX} !
+sText_PkmnFrozenBy|{B_SCR_ACTIVE_ABILITY} de {B_SCR_ACTIVE_NAME_WITH_PREFIX}\ngèle {B_EFF_NAME_WITH_PREFIX} !
+sText_PkmnIsFrozen|{B_ATK_NAME_WITH_PREFIX}\nest pris dans la glace !
+sText_PkmnWasDefrosted|{B_DEF_NAME_WITH_PREFIX}\ndégèle !
+sText_PkmnWasDefrosted2|{B_ATK_NAME_WITH_PREFIX}\ndégèle !
+sText_PkmnWasDefrostedBy|{B_ATK_NAME_WITH_PREFIX} dégèle\ngrâce à {B_CURRENT_MOVE} !
+sText_PkmnWasParalyzed|{B_EFF_NAME_WITH_PREFIX} souffre de\nparalysie et risque de ne pas agir !
+sText_PkmnWasParalyzedBy|{B_SCR_ACTIVE_ABILITY} de {B_SCR_ACTIVE_NAME_WITH_PREFIX}\nparalyse {B_EFF_NAME_WITH_PREFIX} !\lLa cible risque de ne pas agir !
+sText_PkmnIsParalyzed|La paralysie empêche\n{B_ATK_NAME_WITH_PREFIX} de bouger !
+sText_PkmnIsAlreadyParalyzed|{B_DEF_NAME_WITH_PREFIX}\nsouffre déjà de paralysie !
+sText_PkmnHealedParalysis|{B_DEF_NAME_WITH_PREFIX}\nguérit de la paralysie !
+sText_PkmnDreamEaten|Le rêve de\n{B_DEF_NAME_WITH_PREFIX} est dévoré !
+sText_StatsWontIncrease|{B_ATK_NAME_WITH_PREFIX}\n{B_BUFF1} au maximum !
+sText_StatsWontDecrease|{B_DEF_NAME_WITH_PREFIX}\n{B_BUFF1} au minimum !
+sText_TeamStoppedWorking|L'effet de {B_BUFF1}\nsur ton équipe se dissipe !
+sText_FoeStoppedWorking|L'effet de {B_BUFF1}\nsur le camp adverse se dissipe !
+sText_PkmnIsConfused|{B_ATK_NAME_WITH_PREFIX}\nest en pleine confusion !
+sText_PkmnHealedConfusion|{B_ATK_NAME_WITH_PREFIX}\nretrouve ses esprits !
+sText_PkmnWasConfused|{B_EFF_NAME_WITH_PREFIX}\nsombre dans la confusion !
+sText_PkmnAlreadyConfused|{B_DEF_NAME_WITH_PREFIX}\nest déjà en pleine confusion !
+sText_PkmnFellInLove|{B_DEF_NAME_WITH_PREFIX}\ntombe sous le charme !
+sText_PkmnInLove|{B_ATK_NAME_WITH_PREFIX} aime\n{B_SCR_ACTIVE_NAME_WITH_PREFIX} !
+sText_PkmnImmobilizedByLove|L'amour paralyse\n{B_ATK_NAME_WITH_PREFIX} !
+sText_PkmnBlownAway|Le vent emporte\n{B_DEF_NAME_WITH_PREFIX} !
+sText_PkmnChangedType|{B_ATK_NAME_WITH_PREFIX}\nprend le type {B_BUFF1} !
+sText_PkmnFlinched|{B_ATK_NAME_WITH_PREFIX}\na trop peur pour attaquer !
+sText_PkmnRegainedHealth|{B_DEF_NAME_WITH_PREFIX}\nrécupère des PV !
+sText_PkmnHPFull|{B_DEF_NAME_WITH_PREFIX}\na déjà tous ses PV !
+sText_PkmnRaisedSpDef|{B_CURRENT_MOVE} renforce la\nDéf. Spé. du camp {B_ATK_PREFIX2} !
+sText_PkmnRaisedSpDefALittle|{B_CURRENT_MOVE} renforce un peu\nla Déf. Spé. du camp {B_ATK_PREFIX2} !
+sText_PkmnRaisedDef|{B_CURRENT_MOVE} renforce la\nDéfense du camp {B_ATK_PREFIX2} !
+sText_PkmnRaisedDefALittle|{B_CURRENT_MOVE} renforce un peu\nla Défense du camp {B_ATK_PREFIX2} !
+sText_PkmnCoveredByVeil|Un voile protège\nle camp {B_ATK_PREFIX2} !
+sText_PkmnUsedSafeguard|Rune Protect protège le camp\nde {B_DEF_NAME_WITH_PREFIX} !
+sText_PkmnSafeguardExpired|Rune Protect ne protège plus\nle camp {B_ATK_PREFIX3} !
+sText_PkmnWentToSleep|{B_ATK_NAME_WITH_PREFIX}\ns'endort !
+sText_PkmnSleptHealthy|{B_ATK_NAME_WITH_PREFIX} s'endort\net retrouve la santé !
+sText_PkmnWhippedWhirlwind|{B_ATK_NAME_WITH_PREFIX}\nsoulève un tourbillon !
+sText_PkmnTookSunlight|{B_ATK_NAME_WITH_PREFIX}\nabsorbe la lumière du soleil !
+sText_PkmnLoweredHead|{B_ATK_NAME_WITH_PREFIX}\nrentre la tête !
+sText_PkmnIsGlowing|{B_ATK_NAME_WITH_PREFIX}\nse met à briller !
+sText_PkmnFlewHigh|{B_ATK_NAME_WITH_PREFIX}\ns'envole !
+sText_PkmnDugHole|{B_ATK_NAME_WITH_PREFIX}\ncreuse un tunnel !
+sText_PkmnHidUnderwater|{B_ATK_NAME_WITH_PREFIX}\nplonge sous l'eau !
+sText_PkmnSprangUp|{B_ATK_NAME_WITH_PREFIX}\nbondit très haut !
+sText_PkmnSqueezedByBind|{B_ATK_NAME_WITH_PREFIX} serre\n{B_DEF_NAME_WITH_PREFIX} dans son Étreinte !
+sText_PkmnTrappedInVortex|Un tourbillon piège\n{B_DEF_NAME_WITH_PREFIX} !
+sText_PkmnTrappedBySandTomb|Tourbi-Sable piège\n{B_DEF_NAME_WITH_PREFIX} !
+sText_PkmnWrappedBy|{B_ATK_NAME_WITH_PREFIX} ligote\n{B_DEF_NAME_WITH_PREFIX} !
+sText_PkmnClamped|{B_ATK_NAME_WITH_PREFIX} saisit\n{B_DEF_NAME_WITH_PREFIX} avec Claquoir !
+sText_PkmnHurtBy|{B_BUFF1} blesse\n{B_ATK_NAME_WITH_PREFIX} !
+sText_PkmnFreedFrom|{B_ATK_NAME_WITH_PREFIX} se libère\nde {B_BUFF1} !
+sText_PkmnCrashed|{B_ATK_NAME_WITH_PREFIX}\ns'écrase au sol !
+gText_PkmnShroudedInMist|La Brume enveloppe\nle camp {B_ATK_PREFIX2} !
+sText_PkmnProtectedByMist|La Brume protège\n{B_SCR_ACTIVE_NAME_WITH_PREFIX} !
+gText_PkmnGettingPumped|{B_ATK_NAME_WITH_PREFIX}\nse concentre !
+sText_PkmnHitWithRecoil|Le recul blesse\n{B_ATK_NAME_WITH_PREFIX} !
+sText_PkmnProtectedItself2|{B_ATK_NAME_WITH_PREFIX}\nse protège !
+sText_PkmnBuffetedBySandstorm|La tempête de sable frappe\n{B_ATK_NAME_WITH_PREFIX} !
+sText_PkmnPeltedByHail|La grêle frappe\n{B_ATK_NAME_WITH_PREFIX} !
+sText_PkmnsXWoreOff|{B_BUFF1} cesse d'agir\nsur le camp {B_ATK_PREFIX1} !
+sText_PkmnSeeded|Vampigraine germe sur\n{B_DEF_NAME_WITH_PREFIX} !
+sText_PkmnEvadedAttack|{B_DEF_NAME_WITH_PREFIX}\nesquive l'attaque !
+sText_PkmnSappedByLeechSeed|Vampigraine aspire les PV\nde {B_ATK_NAME_WITH_PREFIX} !
+sText_PkmnFastAsleep|{B_ATK_NAME_WITH_PREFIX}\ndort profondément.
+sText_PkmnWokeUp|{B_ATK_NAME_WITH_PREFIX}\nse réveille !
+sText_PkmnUproarKeptAwake|Mais le Brouhaha de\n{B_SCR_ACTIVE_NAME_WITH_PREFIX} empêche de dormir !
+sText_PkmnWokeUpInUproar|Le Brouhaha réveille\n{B_ATK_NAME_WITH_PREFIX} !
+sText_PkmnCausedUproar|{B_ATK_NAME_WITH_PREFIX}\ndéclenche un Brouhaha !
+sText_PkmnMakingUproar|{B_ATK_NAME_WITH_PREFIX}\npoursuit son Brouhaha !
+sText_PkmnCalmedDown|{B_ATK_NAME_WITH_PREFIX} se calme.
+sText_PkmnCantSleepInUproar|Le Brouhaha empêche\n{B_DEF_NAME_WITH_PREFIX} de dormir !
+sText_PkmnStockpiled|{B_ATK_NAME_WITH_PREFIX} accumule\nde l'énergie (x{B_BUFF1}) !
+sText_PkmnCantStockpile|{B_ATK_NAME_WITH_PREFIX} ne peut plus\nstocker d'énergie !
+sText_PkmnCantSleepInUproar2|Le Brouhaha empêche\n{B_DEF_NAME_WITH_PREFIX} de dormir !
+sText_UproarKeptPkmnAwake|Le Brouhaha tient\n{B_DEF_NAME_WITH_PREFIX} en éveil !
+sText_PkmnStayedAwakeUsing|{B_DEF_NAME_WITH_PREFIX} reste éveillé\ngrâce à {B_DEF_ABILITY} !
+sText_PkmnStoringEnergy|{B_ATK_NAME_WITH_PREFIX}\naccumule de l'énergie !
+sText_PkmnUnleashedEnergy|{B_ATK_NAME_WITH_PREFIX}\nlibère son énergie !
+sText_PkmnFatigueConfusion|La fatigue plonge\n{B_ATK_NAME_WITH_PREFIX} dans la confusion !
+sText_PlayerPickedUpMoney|{B_PLAYER_NAME} ramasse\n{B_BUFF1} ¥ !\p
+sText_PkmnUnaffected|Aucun effet sur\n{B_DEF_NAME_WITH_PREFIX} !
+sText_PkmnTransformedInto|{B_ATK_NAME_WITH_PREFIX} prend\nl'apparence de {B_BUFF1} !
+sText_PkmnMadeSubstitute|{B_ATK_NAME_WITH_PREFIX}\ncrée un clone !
+sText_PkmnHasSubstitute|{B_ATK_NAME_WITH_PREFIX}\na déjà un clone !
+sText_SubstituteDamaged|Le clone encaisse le coup\nà la place de {B_DEF_NAME_WITH_PREFIX} !\p
+sText_PkmnSubstituteFaded|Le clone de\n{B_DEF_NAME_WITH_PREFIX} disparaît !\p
+sText_PkmnMustRecharge|{B_ATK_NAME_WITH_PREFIX}\ndoit se recharger !
+sText_PkmnRageBuilding|La Frénésie de\n{B_DEF_NAME_WITH_PREFIX} augmente !
+sText_PkmnMoveWasDisabled|Entrave bloque {B_BUFF1}\nde {B_DEF_NAME_WITH_PREFIX} !
+sText_PkmnMoveDisabledNoMore|{B_ATK_NAME_WITH_PREFIX}\nn'est plus sous Entrave !
+sText_PkmnGotEncore|{B_DEF_NAME_WITH_PREFIX} subit\nl'effet d'Encore !
+sText_PkmnEncoreEnded|Encore ne fait plus effet\nsur {B_ATK_NAME_WITH_PREFIX} !
+sText_PkmnTookAim|{B_ATK_NAME_WITH_PREFIX} vise\n{B_DEF_NAME_WITH_PREFIX} !
+sText_PkmnSketchedMove|{B_ATK_NAME_WITH_PREFIX} apprend\n{B_BUFF1} avec Gribouille !
+sText_PkmnTryingToTakeFoe|{B_ATK_NAME_WITH_PREFIX} veut entraîner\nson adversaire dans sa chute !
+sText_PkmnTookFoe|{B_DEF_NAME_WITH_PREFIX} entraîne\n{B_ATK_NAME_WITH_PREFIX} dans sa chute !
+sText_PkmnReducedPP|{B_BUFF1} de {B_DEF_NAME_WITH_PREFIX}\nperd {B_BUFF2} PP !
+sText_PkmnStoleItem|{B_ATK_NAME_WITH_PREFIX} vole {B_LAST_ITEM}\nà {B_DEF_NAME_WITH_PREFIX} !
+sText_TargetCantEscapeNow|{B_DEF_NAME_WITH_PREFIX}\nne peut plus s'échapper !
+sText_PkmnFellIntoNightmare|{B_DEF_NAME_WITH_PREFIX}\nsombre dans un cauchemar !
+sText_PkmnLockedInNightmare|{B_ATK_NAME_WITH_PREFIX}\nest en plein cauchemar !
+sText_PkmnLaidCurse|{B_ATK_NAME_WITH_PREFIX} sacrifie des PV\net maudit {B_DEF_NAME_WITH_PREFIX} !
+sText_PkmnAfflictedByCurse|La malédiction frappe\n{B_ATK_NAME_WITH_PREFIX} !
+sText_SpikesScattered|Des Picots jonchent le sol\ndu camp adverse !
+sText_PkmnHurtBySpikes|Les Picots blessent\n{B_SCR_ACTIVE_NAME_WITH_PREFIX} !
+sText_PkmnIdentified|{B_ATK_NAME_WITH_PREFIX} identifie\n{B_DEF_NAME_WITH_PREFIX} !
+sText_PkmnPerishCountFell|Requiem pour {B_ATK_NAME_WITH_PREFIX}…\nIl reste {B_BUFF1} tour(s) !
+sText_PkmnBracedItself|{B_ATK_NAME_WITH_PREFIX}\nse prépare à tenir bon !
+sText_PkmnEnduredHit|{B_DEF_NAME_WITH_PREFIX}\nrésiste au coup !
+sText_MagnitudeStrength|Ampleur {B_BUFF1} !
+sText_PkmnCutHPMaxedAttack|{B_ATK_NAME_WITH_PREFIX} sacrifie des PV\net pousse son Attaque au maximum !
+sText_PkmnCopiedStatChanges|{B_ATK_NAME_WITH_PREFIX} copie les stats\nmodifiées de {B_DEF_NAME_WITH_PREFIX} !
+sText_PkmnGotFree|{B_ATK_NAME_WITH_PREFIX} échappe à\n{B_BUFF1} de {B_DEF_NAME_WITH_PREFIX} !
+sText_PkmnShedLeechSeed|{B_ATK_NAME_WITH_PREFIX} se libère\nde Vampigraine !
+sText_PkmnBlewAwaySpikes|{B_ATK_NAME_WITH_PREFIX}\nbalaie les Picots !
+sText_PkmnFledFromBattle|{B_ATK_NAME_WITH_PREFIX}\nquitte le combat !
+sText_PkmnForesawAttack|{B_ATK_NAME_WITH_PREFIX}\nprévoit une attaque !
+sText_PkmnTookAttack|{B_DEF_NAME_WITH_PREFIX} subit\nl'attaque {B_BUFF1} !
+sText_PkmnChoseXAsDestiny|{B_ATK_NAME_WITH_PREFIX} scelle son sort\navec {B_CURRENT_MOVE} !
+sText_PkmnAttack|{B_BUFF1} attaque !
+sText_PkmnCenterAttention|{B_ATK_NAME_WITH_PREFIX}\nattire toute l'attention !
+sText_PkmnChargingPower|{B_ATK_NAME_WITH_PREFIX}\naccumule de l'énergie !
+sText_NaturePowerTurnedInto|Force-Nature devient\n{B_CURRENT_MOVE} !
+sText_PkmnStatusNormal|{B_ATK_NAME_WITH_PREFIX}\nretrouve son état normal !
+sText_PkmnSubjectedToTorment|{B_DEF_NAME_WITH_PREFIX}\nsubit Tourmente !
+sText_PkmnTighteningFocus|{B_ATK_NAME_WITH_PREFIX}\nse concentre !
+sText_PkmnFellForTaunt|{B_DEF_NAME_WITH_PREFIX}\nsuccombe à la provocation !
+sText_PkmnReadyToHelp|{B_ATK_NAME_WITH_PREFIX} va aider\n{B_DEF_NAME_WITH_PREFIX} !
+sText_PkmnSwitchedItems|{B_ATK_NAME_WITH_PREFIX} échange son\nobjet avec son adversaire !
+sText_PkmnObtainedX|{B_ATK_NAME_WITH_PREFIX} obtient\n{B_BUFF1}.
+sText_PkmnObtainedX2|{B_DEF_NAME_WITH_PREFIX} obtient\n{B_BUFF2}.
+sText_PkmnObtainedXYObtainedZ|{B_ATK_NAME_WITH_PREFIX} obtient\n{B_BUFF1}.\p{B_DEF_NAME_WITH_PREFIX} obtient\n{B_BUFF2}.
+sText_PkmnCopiedFoe|{B_ATK_NAME_WITH_PREFIX} copie\n{B_DEF_ABILITY} de {B_DEF_NAME_WITH_PREFIX} !
+sText_PkmnMadeWish|{B_ATK_NAME_WITH_PREFIX}\nfait un voeu !
+sText_PkmnWishCameTrue|Le voeu de {B_BUFF1}\nse réalise !
+sText_PkmnPlantedRoots|{B_ATK_NAME_WITH_PREFIX}\nprend racine !
+sText_PkmnAbsorbedNutrients|{B_ATK_NAME_WITH_PREFIX} se nourrit\ngrâce à ses racines !
+sText_PkmnAnchoredItself|Les racines de\n{B_DEF_NAME_WITH_PREFIX} le retiennent !
+sText_PkmnWasMadeDrowsy|{B_ATK_NAME_WITH_PREFIX} fait somnoler\n{B_DEF_NAME_WITH_PREFIX} !
+sText_PkmnKnockedOff|{B_ATK_NAME_WITH_PREFIX} fait tomber\n{B_LAST_ITEM} de {B_DEF_NAME_WITH_PREFIX} !
+sText_PkmnSwappedAbilities|{B_ATK_NAME_WITH_PREFIX} échange son\ntalent avec son adversaire !
+sText_PkmnSealedOpponentMove|{B_ATK_NAME_WITH_PREFIX} bloque les\ncapacités communes aux deux !
+sText_PkmnWantsGrudge|{B_ATK_NAME_WITH_PREFIX} prépare\nsa vengeance !
+sText_PkmnLostPPGrudge|La Rancune prive {B_ATK_NAME_WITH_PREFIX}\nde tous les PP de {B_BUFF1} !
+sText_PkmnShroudedItself|{B_ATK_NAME_WITH_PREFIX} s'entoure\nde {B_CURRENT_MOVE} !
+sText_PkmnMoveBounced|Reflet Magik renvoie {B_CURRENT_MOVE}\nde {B_ATK_NAME_WITH_PREFIX} !
+sText_PkmnWaitsForTarget|{B_ATK_NAME_WITH_PREFIX} attend que\nl'adversaire passe à l'action !
+sText_PkmnSnatchedMove|{B_DEF_NAME_WITH_PREFIX} vole le coup\nde {B_SCR_ACTIVE_NAME_WITH_PREFIX} !
+sText_ElectricityWeakened|Les capacités Électrik\nperdent en puissance !
+sText_FireWeakened|Les capacités Feu\nperdent en puissance !
+sText_XFoundOneY|{B_ATK_NAME_WITH_PREFIX} retrouve\n{B_LAST_ITEM} !
+sText_SoothingAroma|Un parfum apaisant\nenvahit le terrain !
+sText_ItemsCantBeUsedNow|Impossible d'utiliser un objet\npendant ce match.{PAUSE 64}
+sText_ForXCommaYZ|Pour {B_SCR_ACTIVE_NAME_WITH_PREFIX},\n{B_LAST_ITEM} {B_BUFF1}
+sText_PkmnUsedXToGetPumped|{B_SCR_ACTIVE_NAME_WITH_PREFIX} se concentre\ngrâce à {B_LAST_ITEM} !
+sText_PkmnLostFocus|{B_ATK_NAME_WITH_PREFIX} perd sa\nconcentration et ne peut pas agir !
+sText_PkmnWasDraggedOut|{B_DEF_NAME_WITH_PREFIX} doit\nentrer en combat !\p
+sText_TheWallShattered|Le mur vole en éclats !
+sText_ButNoEffect|Mais cela n'a aucun effet !
+sText_PkmnHasNoMovesLeft|{B_ACTIVE_NAME_WITH_PREFIX} n'a plus\nde capacités utilisables !\p
+sText_PkmnMoveIsDisabled|{B_CURRENT_MOVE} de {B_ACTIVE_NAME_WITH_PREFIX}\nest sous Entrave !\p
+sText_PkmnCantUseMoveTorment|Tourmente empêche {B_ACTIVE_NAME_WITH_PREFIX}\nde répéter sa capacité !\p
+sText_PkmnCantUseMoveTaunt|Provoc empêche {B_ACTIVE_NAME_WITH_PREFIX}\nd'utiliser {B_CURRENT_MOVE} !\p
+sText_PkmnCantUseMoveSealed|{B_ACTIVE_NAME_WITH_PREFIX} ne peut pas\nutiliser {B_CURRENT_MOVE} sous Possessif !\p
+sText_PkmnMadeItRain|{B_SCR_ACTIVE_ABILITY} de {B_SCR_ACTIVE_NAME_WITH_PREFIX}\nfait tomber la pluie !
+sText_PkmnRaisedSpeed|{B_SCR_ACTIVE_ABILITY} augmente\nla Vitesse de {B_SCR_ACTIVE_NAME_WITH_PREFIX} !
+sText_PkmnProtectedBy|{B_DEF_ABILITY} protège\n{B_DEF_NAME_WITH_PREFIX} !
+sText_PkmnPreventsUsage|{B_DEF_ABILITY} de {B_DEF_NAME_WITH_PREFIX}\nempêche {B_ATK_NAME_WITH_PREFIX}\ld'utiliser {B_CURRENT_MOVE} !
+sText_PkmnRestoredHPUsing|{B_DEF_NAME_WITH_PREFIX} regagne des PV\ngrâce à {B_DEF_ABILITY} !
+sText_PkmnsXMadeYUseless|{B_DEF_ABILITY} de {B_DEF_NAME_WITH_PREFIX}\nannule l'effet de {B_CURRENT_MOVE} !
+sText_PkmnChangedTypeWith|{B_DEF_ABILITY} donne le type\n{B_BUFF1} à {B_DEF_NAME_WITH_PREFIX} !
+sText_PkmnPreventsParalysisWith|{B_DEF_ABILITY} protège\n{B_EFF_NAME_WITH_PREFIX} de la paralysie !
+sText_PkmnPreventsRomanceWith|{B_DEF_ABILITY} protège\n{B_DEF_NAME_WITH_PREFIX} de l'amour !
+sText_PkmnPreventsPoisoningWith|{B_DEF_ABILITY} protège\n{B_EFF_NAME_WITH_PREFIX} du poison !
+sText_PkmnPreventsConfusionWith|{B_DEF_ABILITY} protège\n{B_DEF_NAME_WITH_PREFIX} de la confusion !
+sText_PkmnRaisedFirePowerWith|{B_DEF_ABILITY} renforce le Feu\nde {B_DEF_NAME_WITH_PREFIX} !
+sText_PkmnAnchorsItselfWith|{B_DEF_NAME_WITH_PREFIX} tient bon\ngrâce à {B_DEF_ABILITY} !
+sText_PkmnCutsAttackWith|{B_SCR_ACTIVE_ABILITY} de {B_SCR_ACTIVE_NAME_WITH_PREFIX}\nréduit l'Attaque de {B_DEF_NAME_WITH_PREFIX} !
+sText_PkmnPreventsStatLossWith|{B_SCR_ACTIVE_ABILITY} de {B_SCR_ACTIVE_NAME_WITH_PREFIX}\nempêche la baisse de stats !
+sText_PkmnHurtsWith|{B_DEF_ABILITY} de {B_DEF_NAME_WITH_PREFIX}\nblesse {B_ATK_NAME_WITH_PREFIX} !
+sText_PkmnTraced|{B_SCR_ACTIVE_NAME_WITH_PREFIX} copie\n{B_BUFF2} de {B_BUFF1} !
+sText_PkmnsXPreventsBurns|{B_EFF_ABILITY} protège\n{B_EFF_NAME_WITH_PREFIX} des brûlures !
+sText_PkmnsXBlocksY|{B_DEF_ABILITY} de {B_DEF_NAME_WITH_PREFIX}\nbloque {B_CURRENT_MOVE} !
+sText_PkmnsXBlocksY2|{B_SCR_ACTIVE_ABILITY} de {B_SCR_ACTIVE_NAME_WITH_PREFIX}\nbloque {B_CURRENT_MOVE} !
+sText_PkmnsXRestoredHPALittle2|{B_ATK_NAME_WITH_PREFIX} regagne un peu\nde PV grâce à {B_ATK_ABILITY} !
+sText_PkmnsXWhippedUpSandstorm|{B_SCR_ACTIVE_ABILITY} de {B_SCR_ACTIVE_NAME_WITH_PREFIX}\nsoulève une tempête de sable !
+sText_PkmnsXIntensifiedSun|{B_SCR_ACTIVE_ABILITY} de {B_SCR_ACTIVE_NAME_WITH_PREFIX}\nintensifie le soleil !
+sText_PkmnsXPreventsYLoss|{B_SCR_ACTIVE_ABILITY} de {B_SCR_ACTIVE_NAME_WITH_PREFIX}\névite une baisse de {B_BUFF1} !
+sText_PkmnsXInfatuatedY|{B_DEF_ABILITY} de {B_DEF_NAME_WITH_PREFIX}\nséduit {B_ATK_NAME_WITH_PREFIX} !
+sText_PkmnsXMadeYIneffective|{B_DEF_ABILITY} de {B_DEF_NAME_WITH_PREFIX}\nneutralise {B_CURRENT_MOVE} !
+sText_PkmnsXCuredYProblem|{B_SCR_ACTIVE_ABILITY} de {B_SCR_ACTIVE_NAME_WITH_PREFIX}\nmet fin au problème de {B_BUFF1} !
+sText_ItSuckedLiquidOoze|Le Suintement a été absorbé !
+sText_PkmnTransformed|{B_SCR_ACTIVE_NAME_WITH_PREFIX} se transforme !
+sText_PkmnsXTookAttack|{B_DEF_ABILITY} de {B_DEF_NAME_WITH_PREFIX}\nabsorbe l'attaque !
+gText_PkmnsXPreventsSwitching|{B_LAST_ABILITY} de {B_BUFF1}\nempêche tout changement !\p
+sText_PreventedFromWorking|{B_DEF_ABILITY} de {B_DEF_NAME_WITH_PREFIX}\nempêche {B_BUFF1}\lde {B_SCR_ACTIVE_NAME_WITH_PREFIX} d'agir !
+sText_PkmnsXMadeItIneffective|{B_SCR_ACTIVE_ABILITY} de {B_SCR_ACTIVE_NAME_WITH_PREFIX}\nneutralise le coup !
+sText_PkmnsXPreventsFlinching|{B_EFF_ABILITY} empêche\n{B_EFF_NAME_WITH_PREFIX} de prendre peur !
+sText_PkmnsXPreventsYsZ|{B_ATK_ABILITY} de {B_ATK_NAME_WITH_PREFIX}\nneutralise {B_DEF_ABILITY}\lde {B_DEF_NAME_WITH_PREFIX} !
+sText_PkmnsXCuredItsYProblem|{B_SCR_ACTIVE_ABILITY} de {B_SCR_ACTIVE_NAME_WITH_PREFIX}\nmet fin au problème de {B_BUFF1} !
+sText_PkmnsXHadNoEffectOnY|{B_SCR_ACTIVE_ABILITY} de {B_SCR_ACTIVE_NAME_WITH_PREFIX}\nest sans effet sur {B_EFF_NAME_WITH_PREFIX} !
+sText_StatSharply|forte~
+gText_StatRose|hausse !
+sText_StatHarshly|forte~
+sText_StatFell|baisse !
+sText_AttackersStatRose|{B_ATK_NAME_WITH_PREFIX}\n{B_BUFF1} en {B_BUFF2}
+gText_DefendersStatRose|{B_DEF_NAME_WITH_PREFIX}\n{B_BUFF1} en {B_BUFF2}
+sText_UsingItemTheStatOfPkmnRose|{B_LAST_ITEM} agit sur {B_SCR_ACTIVE_NAME_WITH_PREFIX} !\l{B_BUFF1} en {B_BUFF2}
+sText_AttackersStatFell|{B_ATK_NAME_WITH_PREFIX}\n{B_BUFF1} en {B_BUFF2}
+sText_DefendersStatFell|{B_DEF_NAME_WITH_PREFIX}\n{B_BUFF1} en {B_BUFF2}
+sText_StatsWontIncrease2|{B_ATK_NAME_WITH_PREFIX} est déjà\nau maximum de ses stats !
+sText_StatsWontDecrease2|{B_DEF_NAME_WITH_PREFIX} est déjà\nau minimum de ses stats !
+sText_CriticalHit|Coup critique !
+sText_OneHitKO|K.O. en un coup !
+sText_123Poof|{PAUSE 32}1, {PAUSE 15}2, et{PAUSE 15}… {PAUSE 15}… {PAUSE 15}… {PAUSE 15}{PLAY_SE SE_BALL_BOUNCE_1}Pouf !\p
+sText_AndEllipsis|Et…\p
+sText_HMMovesCantBeForgotten|Impossible d'oublier une CS\npour le moment.\p
+sText_NotVeryEffective|Ce n'est pas très efficace…
+sText_SuperEffective|C'est super efficace !
+sText_GotAwaySafely|{PLAY_SE SE_FLEE}Fuite réussie !\p
+sText_PkmnFledUsingIts|{PLAY_SE SE_FLEE}{B_ATK_NAME_WITH_PREFIX} s'échappe\ngrâce à {B_LAST_ITEM} !\p
+sText_PkmnFledUsing|{PLAY_SE SE_FLEE}{B_ATK_NAME_WITH_PREFIX} s'échappe\ngrâce à {B_ATK_ABILITY} !\p
+sText_WildPkmnFled|{PLAY_SE SE_FLEE}{B_BUFF1} sauvage s'enfuit !
+sText_PlayerDefeatedLinkTrainer|Victoire contre\n{B_LINK_OPPONENT1_NAME} !
+sText_TwoLinkTrainersDefeated|Victoire contre {B_LINK_OPPONENT1_NAME}\net {B_LINK_OPPONENT2_NAME} !
+sText_PlayerLostAgainstLinkTrainer|Défaite contre\n{B_LINK_OPPONENT1_NAME} !
+sText_PlayerLostToTwo|Défaite contre {B_LINK_OPPONENT1_NAME}\net {B_LINK_OPPONENT2_NAME} !
+sText_PlayerBattledToDrawLinkTrainer|Match nul contre\n{B_LINK_OPPONENT1_NAME} !
+sText_PlayerBattledToDrawVsTwo|Match nul contre\n{B_LINK_OPPONENT1_NAME} et {B_LINK_OPPONENT2_NAME} !
+sText_WildFled|{PLAY_SE SE_FLEE}{B_LINK_OPPONENT1_NAME} s'enfuit !
+sText_TwoWildFled|{PLAY_SE SE_FLEE}{B_LINK_OPPONENT1_NAME} et\n{B_LINK_OPPONENT2_NAME} s'enfuient !
+sText_NoRunningFromTrainers|Impossible de fuir un combat\ncontre un Dresseur !\p
+sText_CantEscape|Fuite impossible !\p
+sText_DontLeaveBirch|Ne me laisse pas seul ici !\p
+sText_ButNothingHappened|Mais rien ne se passe !
+sText_ButItFailed|Mais ça échoue !
+sText_ItHurtConfusion|La confusion lui fait\nperdre des PV !
+sText_MirrorMoveFailed|Mimique échoue !
+sText_StartedToRain|Il commence à pleuvoir !
+sText_DownpourStarted|Une averse éclate !
+sText_RainContinues|La pluie continue de tomber.
+sText_DownpourContinues|L'averse continue.
+sText_RainStopped|La pluie cesse.
+sText_SandstormBrewed|Une tempête de sable se lève !
+sText_SandstormRages|La tempête de sable fait rage.
+sText_SandstormSubsided|La tempête de sable se calme.
+sText_SunlightGotBright|Le soleil se met à briller !
+sText_SunlightStrong|Le soleil tape fort.
+sText_SunlightFaded|Le soleil faiblit.
+sText_StartedHail|Il commence à grêler !
+sText_HailContinues|La grêle continue de tomber.
+sText_HailStopped|La grêle cesse.
+sText_FailedToSpitUp|Aucune énergie à relâcher !
+sText_FailedToSwallow|Aucune énergie à avaler !
+sText_WindBecameHeatWave|Le vent se change en canicule !
+sText_StatChangesGone|Toutes les variations de stats\nsont annulées !
+sText_CoinsScattered|Des pièces pleuvent de partout !
+sText_TooWeakForSubstitute|Pas assez de PV\npour créer un clone !
+sText_SharedPain|Les deux Pokémon\npartagent leurs PV !
+sText_BellChimed|Une cloche retentit !
+sText_FaintInThree|Les Pokémon touchés seront\nK.O. dans trois tours !
+sText_NoPPLeft|Cette capacité n'a plus de PP !\p
+sText_ButNoPPLeft|Mais cette capacité n'a plus de PP !
+sText_PkmnIgnoresAsleep|{B_ATK_NAME_WITH_PREFIX} dort\net ignore les ordres !
+sText_PkmnIgnoredOrders|{B_ATK_NAME_WITH_PREFIX}\nignore les ordres !
+sText_PkmnBeganToNap|{B_ATK_NAME_WITH_PREFIX}\nfait la sieste !
+sText_PkmnLoafing|{B_ATK_NAME_WITH_PREFIX}\nse la coule douce !
+sText_PkmnWontObey|{B_ATK_NAME_WITH_PREFIX}\nrefuse d'obéir !
+sText_PkmnTurnedAway|{B_ATK_NAME_WITH_PREFIX}\ndétourne la tête !
+sText_PkmnPretendNotNotice|{B_ATK_NAME_WITH_PREFIX}\nfait la sourde oreille !
+sText_EnemyAboutToSwitchPkmn|{B_TRAINER1_NAME} va envoyer\n{B_BUFF2}.\p{B_PLAYER_NAME}, veux-tu changer\nde Pokémon ?
+sText_PkmnLearnedMove2|{B_ATK_NAME_WITH_PREFIX} apprend\n{B_BUFF1} !
+sText_PlayerDefeatedLinkTrainerTrainer1|Victoire contre {B_TRAINER1_NAME} !\p
+sText_CreptCloser|{B_PLAYER_NAME} se rapproche\nde {B_OPPONENT_MON1_NAME} !
+sText_CantGetCloser|{B_PLAYER_NAME} ne peut plus avancer !
+sText_PkmnWatchingCarefully|{B_OPPONENT_MON1_NAME} observe\nattentivement !
+sText_PkmnCuriousAboutX|{B_OPPONENT_MON1_NAME} s'intéresse\nà {B_BUFF1} !
+sText_PkmnEnthralledByX|{B_OPPONENT_MON1_NAME} se passionne\npour {B_BUFF1} !
+sText_PkmnIgnoredX|{B_OPPONENT_MON1_NAME} ignore\ncomplètement {B_BUFF1} !
+sText_ThrewPokeblockAtPkmn|{B_PLAYER_NAME} lance un {POKEBLOCK}\nà {B_OPPONENT_MON1_NAME} !
+sText_OutOfSafariBalls|{PLAY_SE SE_DING_DONG}Plus de Safari Balls !\nLa partie est finie !\p
+sText_OpponentMon1Appeared|{B_OPPONENT_MON1_NAME} apparaît !\p
+sText_WildPkmnAppeared|Un {B_OPPONENT_MON1_NAME} sauvage apparaît !\p
+sText_LegendaryPkmnAppeared|Un {B_OPPONENT_MON1_NAME} sauvage apparaît !\p
+sText_WildPkmnAppearedPause|Un {B_OPPONENT_MON1_NAME} sauvage apparaît !{PAUSE 127}
+sText_TwoWildPkmnAppeared|{B_OPPONENT_MON1_NAME} et\n{B_OPPONENT_MON2_NAME} apparaissent !\p
+sText_Trainer1WantsToBattle|{B_TRAINER1_NAME} te défie !\p
+sText_LinkTrainerWantsToBattle|{B_LINK_OPPONENT1_NAME} te défie !
+sText_TwoLinkTrainersWantToBattle|{B_LINK_OPPONENT1_NAME} et {B_LINK_OPPONENT2_NAME}\nte défient !
+sText_Trainer1SentOutPkmn|{B_TRAINER1_NAME} envoie\n{B_OPPONENT_MON1_NAME} !
+sText_Trainer1SentOutTwoPkmn|{B_TRAINER1_NAME} envoie {B_OPPONENT_MON1_NAME}\net {B_OPPONENT_MON2_NAME} !
+sText_Trainer1SentOutPkmn2|{B_TRAINER1_NAME} envoie\n{B_BUFF1} !
+sText_LinkTrainerSentOutPkmn|{B_LINK_OPPONENT1_NAME} envoie\n{B_OPPONENT_MON1_NAME} !
+sText_LinkTrainerSentOutTwoPkmn|{B_LINK_OPPONENT1_NAME} envoie\n{B_OPPONENT_MON1_NAME} et {B_OPPONENT_MON2_NAME} !
+sText_TwoLinkTrainersSentOutPkmn|{B_LINK_OPPONENT1_NAME} envoie {B_LINK_OPPONENT_MON1_NAME} !\n{B_LINK_OPPONENT2_NAME} envoie {B_LINK_OPPONENT_MON2_NAME} !
+sText_LinkTrainerSentOutPkmn2|{B_LINK_OPPONENT1_NAME} envoie\n{B_BUFF1} !
+sText_LinkTrainerMultiSentOutPkmn|{B_LINK_SCR_TRAINER_NAME} envoie\n{B_BUFF1} !
+sText_GoPkmn|À toi, {B_PLAYER_MON1_NAME} !
+sText_GoTwoPkmn|À vous, {B_PLAYER_MON1_NAME}\net {B_PLAYER_MON2_NAME} !
+sText_GoPkmn2|À toi, {B_BUFF1} !
+sText_DoItPkmn|Vas-y, {B_BUFF1} !
+sText_GoForItPkmn|Fonce, {B_BUFF1} !
+sText_YourFoesWeakGetEmPkmn|L'adversaire faiblit !\nÀ toi, {B_BUFF1} !
+sText_LinkPartnerSentOutPkmnGoPkmn|{B_LINK_PARTNER_NAME} envoie {B_LINK_PLAYER_MON2_NAME} !\nÀ toi, {B_LINK_PLAYER_MON1_NAME} !
+sText_PkmnThatsEnough|{B_BUFF1}, ça suffit !\nReviens !
+sText_PkmnComeBack|{B_BUFF1}, reviens !
+sText_PkmnOkComeBack|C'est bon, {B_BUFF1} !\nReviens !
+sText_PkmnGoodComeBack|Bravo, {B_BUFF1} !\nReviens !
+sText_Trainer1WithdrewPkmn|{B_TRAINER1_NAME} rappelle\n{B_BUFF1} !
+sText_LinkTrainer1WithdrewPkmn|{B_LINK_OPPONENT1_NAME} rappelle\n{B_BUFF1} !
+sText_LinkTrainer2WithdrewPkmn|{B_LINK_SCR_TRAINER_NAME} rappelle\n{B_BUFF1} !
+sText_WildPkmnPrefix|Sauvage~
+sText_FoePkmnPrefix|Adv.~
+sText_FoePkmnPrefix2|adverse
+sText_AllyPkmnPrefix|allié
+sText_FoePkmnPrefix3|adverse
+sText_AllyPkmnPrefix2|allié
+sText_FoePkmnPrefix4|adverse
+sText_AllyPkmnPrefix3|allié
+sText_AttackerUsedX|{B_ATK_NAME_WITH_PREFIX} utilise\n{B_BUFF2}
+sText_ExclamationMark|~!
+sText_ExclamationMark2|~!
+sText_ExclamationMark3|~!
+sText_ExclamationMark4|~!
+sText_ExclamationMark5|~!
+sText_HP2|PV
+sText_Attack2|Attaque
+sText_Defense2|Défense
+sText_Speed|Vitesse
+sText_SpAtk2|Atq. Spé.
+sText_SpDef2|Déf. Spé.
+sText_Accuracy|Précision
+sText_Evasiveness|Esquive
+sText_PokeblockWasTooSpicy|est trop épicé !
+sText_PokeblockWasTooDry|est trop sec !
+sText_PokeblockWasTooSweet|est trop sucré !
+sText_PokeblockWasTooBitter|est trop amer !
+sText_PokeblockWasTooSour|est trop acide !
+sText_PlayerUsedItem|{B_PLAYER_NAME} utilise\n{B_LAST_ITEM} !
+sText_WallyUsedItem|Timmy utilise\n{B_LAST_ITEM} !
+sText_Trainer1UsedItem|{B_TRAINER1_NAME} utilise\n{B_LAST_ITEM} !
+sText_TrainerBlockedBall|Le Dresseur bloque la Ball !
+sText_DontBeAThief|Voler, c'est mal !
+sText_ItDodgedBall|Ce Pokémon a esquivé la Ball !\nImpossible de le capturer !
+sText_YouMissedPkmn|Le Pokémon a été manqué !
+sText_PkmnBrokeFree|Oh non !\nLe Pokémon s'est échappé !
+sText_ItAppearedCaught|Mince !\nOn y était presque !
+sText_AarghAlmostHadIt|Zut !\nDe justesse !
+sText_ShootSoClose|Oh ! C'était si près du but !
+sText_GotchaPkmnCaughtPlayer|Et voilà !\n{B_OPPONENT_MON1_NAME} est capturé !{WAIT_SE}{PLAY_BGM MUS_CAUGHT}\p
+sText_GotchaPkmnCaughtWally|Et voilà !\n{B_OPPONENT_MON1_NAME} est capturé !{WAIT_SE}{PLAY_BGM MUS_CAUGHT}{PAUSE 127}
+sText_GiveNicknameCaptured|Donner un surnom\nà {B_OPPONENT_MON1_NAME} ?
+sText_PkmnSentToPC|{B_OPPONENT_MON1_NAME} a rejoint\nle PC de {B_PC_CREATOR_NAME}.
+sText_Someones|quelqu'un
+sText_Lanettes|Annette
+sText_PkmnDataAddedToDex|Les données de {B_OPPONENT_MON1_NAME}\nrejoignent le Pokédex.\p
+sText_ItIsRaining|Il pleut.
+sText_SandstormIsRaging|La tempête de sable fait rage.
+sText_BoxIsFull|Cette Boîte est pleine !\nPlus de place disponible !\p
+sText_EnigmaBerry|Baie Enigma
+sText_BerrySuffix|~Baie
+sText_PkmnsItemCuredParalysis|{B_LAST_ITEM} soigne la paralysie\nde {B_SCR_ACTIVE_NAME_WITH_PREFIX} !
+sText_PkmnsItemCuredPoison|{B_LAST_ITEM} neutralise le poison\nde {B_SCR_ACTIVE_NAME_WITH_PREFIX} !
+sText_PkmnsItemHealedBurn|{B_LAST_ITEM} soigne la brûlure\nde {B_SCR_ACTIVE_NAME_WITH_PREFIX} !
+sText_PkmnsItemDefrostedIt|{B_LAST_ITEM} fait dégeler\n{B_SCR_ACTIVE_NAME_WITH_PREFIX} !
+sText_PkmnsItemWokeIt|{B_LAST_ITEM} réveille\n{B_SCR_ACTIVE_NAME_WITH_PREFIX} !
+sText_PkmnsItemSnappedOut|{B_SCR_ACTIVE_NAME_WITH_PREFIX} retrouve ses\nesprits grâce à {B_LAST_ITEM} !
+sText_PkmnsItemCuredProblem|{B_LAST_ITEM} soigne {B_SCR_ACTIVE_NAME_WITH_PREFIX}\net met fin au problème de {B_BUFF1} !
+sText_PkmnsItemNormalizedStatus|{B_SCR_ACTIVE_NAME_WITH_PREFIX} guérit\ngrâce à {B_LAST_ITEM} !
+sText_PkmnsItemRestoredHealth|{B_SCR_ACTIVE_NAME_WITH_PREFIX} récupère\ndes PV grâce à {B_LAST_ITEM} !
+sText_PkmnsItemRestoredPP|{B_LAST_ITEM} rend à {B_SCR_ACTIVE_NAME_WITH_PREFIX}\ndes PP pour {B_BUFF1} !
+sText_PkmnsItemRestoredStatus|{B_SCR_ACTIVE_NAME_WITH_PREFIX} retrouve la santé\ngrâce à {B_LAST_ITEM} !
+sText_PkmnsItemRestoredHPALittle|{B_SCR_ACTIVE_NAME_WITH_PREFIX} regagne un peu\nde PV grâce à {B_LAST_ITEM} !
+sText_ItemAllowsOnlyYMove|{B_LAST_ITEM} ne permet\nd'utiliser que {B_CURRENT_MOVE} !\p
+sText_PkmnHungOnWithX|{B_DEF_NAME_WITH_PREFIX} tient bon\ngrâce à {B_LAST_ITEM} !
+sText_YouThrowABallNowRight|Il faut lancer une Ball ?\nJe vais faire de mon mieux !
+gText_PkmnIsEvolving|Tiens !\n{STR_VAR_1} évolue !
+gText_CongratsPkmnEvolved|Bravo ! {STR_VAR_1} évolue\nen {STR_VAR_2} !{WAIT_SE}\p
+gText_PkmnStoppedEvolving|Tiens ! {STR_VAR_1}\ncesse d'évoluer !\p
+gText_EllipsisQuestionMark|…… ?\p
+gText_WhatWillPkmnDo|Que doit faire\n{B_ACTIVE_NAME_WITH_PREFIX} ?
+gText_WhatWillPkmnDo2|Que doit faire\n{B_PLAYER_NAME} ?
+gText_WhatWillWallyDo|Que doit faire\nTimmy ?
+gText_LinkStandby|{PAUSE 16}Connexion en cours…
+gText_BattleMenu|ATTAQUE{CLEAR_TO 56}SAC\nPOKéMON{CLEAR_TO 56}FUITE
+gText_WhichMoveToForget4|{PALETTE 5}{COLOR_HIGHLIGHT_SHADOW DYNAMIC_COLOR4 DYNAMIC_COLOR5 DYNAMIC_COLOR6}Oublier quelle\ncapacité ?
+gText_BattleYesNoChoice|{PALETTE 5}{COLOR_HIGHLIGHT_SHADOW DYNAMIC_COLOR4 DYNAMIC_COLOR5 DYNAMIC_COLOR6}Oui\nNon
+gText_BattleSwitchWhich|{PALETTE 5}{COLOR_HIGHLIGHT_SHADOW DYNAMIC_COLOR4 DYNAMIC_COLOR5 DYNAMIC_COLOR6}Échanger\navec ?
+sText_HP|PV
+sText_Attack|Attaque
+sText_Defense|Défense
+sText_SpAtk|Atq. Spé.
+sText_SpDef|Déf. Spé.
+gText_Sleep|sommeil
+gText_Poison|poison
+gText_Burn|brûlure
+gText_Paralysis|paralysie
+gText_Ice|gel
+gText_Confusion|confusion
+gText_Love|amour
+gText_SpaceAndSpace|~et~
+gText_Are|sont
+gText_Are2|sont
+gText_BadEgg|Oeuf suspect
+gText_BattleWallyName|Timmy
+gText_Win|{HIGHLIGHT TRANSPARENT}Victoire
+gText_Loss|{HIGHLIGHT TRANSPARENT}Défaite
+gText_Draw|{HIGHLIGHT TRANSPARENT}Nul
+gText_BattleTourney|TOURNOI
+sText_Round1|Manche 1
+sText_Round2|Manche 2
+sText_Semifinal|Demi-finale
+sText_Final|Finale
+gText_TheGreatNewHope|Un grand espoir !\p
+gText_WillChampionshipDreamComeTrue|Le rêve va-t-il se réaliser ?\p
+gText_AFormerChampion|Un ancien Champion !\p
+gText_ThePreviousChampion|Le Champion en titre !\p
+gText_TheUnbeatenChampion|Un Champion invaincu !\p
+gText_Mind|Mental
+gText_Skill|Technique
+gText_Body|Corps
+gText_Judgment|{B_BUFF1}{CLEAR 13}Verdict{CLEAR 13}{B_BUFF2}
+sText_TwoTrainersSentPkmn|{B_TRAINER1_NAME} envoie\n{B_OPPONENT_MON1_NAME} !\p{B_TRAINER2_NAME} envoie\n{B_OPPONENT_MON2_NAME} !
+sText_Trainer2SentOutPkmn|{B_TRAINER2_NAME} envoie\n{B_BUFF1} !
+sText_TwoTrainersWantToBattle|{B_TRAINER1_NAME} et {B_TRAINER2_NAME}\nte défient !\p
+sText_InGamePartnerSentOutZGoN|{B_PARTNER_NAME} envoie\n{B_PLAYER_MON2_NAME} !\lÀ toi, {B_PLAYER_MON1_NAME} !
+sText_TwoInGameTrainersDefeated|Victoire contre {B_TRAINER1_NAME}\net {B_TRAINER2_NAME} !\p
+sText_Trainer2LoseText|{B_TRAINER2_LOSE_TEXT}
+sText_PkmnIncapableOfPower|{B_ATK_NAME_WITH_PREFIX} ne semble pas\npouvoir utiliser sa puissance !
+sText_GlintAppearsInEye|Une lueur apparaît dans les yeux\nde {B_SCR_ACTIVE_NAME_WITH_PREFIX} !
+sText_PkmnGettingIntoPosition|{B_SCR_ACTIVE_NAME_WITH_PREFIX}\nse met en position !
+sText_PkmnBeganGrowlingDeeply|{B_SCR_ACTIVE_NAME_WITH_PREFIX}\nse met à gronder !
+sText_PkmnEagerForMore|{B_SCR_ACTIVE_NAME_WITH_PREFIX} en veut plus !
+sText_RefIfNothingIsDecided|Dans trois tours, le verdict\nreviendra aux juges !
+sText_RefThatsIt|C'est fini ! Les juges vont\ndépartager les adversaires !
+sText_RefJudgeMind|Premier critère, le mental !\nQui a été le plus brave ?\p
+sText_RefJudgeSkill|Deuxième critère, la technique !\nQui a le mieux joué ?\p
+sText_RefJudgeBody|Troisième critère, la forme !\nQui a le plus de vitalité ?\p
+sText_RefPlayerWon|Verdict de {B_BUFF1} à {B_BUFF2} !\n{B_PLAYER_MON1_NAME} de {B_PLAYER_NAME} gagne !\p
+sText_RefOpponentWon|Verdict de {B_BUFF1} à {B_BUFF2} !\n{B_OPPONENT_MON1_NAME} de {B_TRAINER1_NAME} gagne !\p
+sText_RefDraw|Trois partout !\nMatch nul !\p
+sText_DefeatedOpponentByReferee|Verdict en faveur de {B_PLAYER_MON1_NAME}\ncontre {B_OPPONENT_MON1_NAME} !
+sText_LostToOpponentByReferee|{B_PLAYER_MON1_NAME} perd face à\n{B_OPPONENT_MON1_NAME} sur décision des juges !
+sText_TiedOpponentByReferee|Match nul entre {B_PLAYER_MON1_NAME}\net {B_OPPONENT_MON1_NAME} d'après les juges !
+sText_RefCommenceBattle|{B_PLAYER_MON1_NAME} contre {B_OPPONENT_MON1_NAME} !\nAu combat !
+sText_QuestionForfeitMatch|Abandonner le match\net quitter le combat ?
+sText_ForfeitedMatch|{B_PLAYER_NAME} abandonne le match !
+sText_Trainer1WinText|{B_TRAINER1_WIN_TEXT}
+sText_Trainer2WinText|{B_TRAINER2_WIN_TEXT}
+sText_Trainer1Fled|{PLAY_SE SE_FLEE}{B_TRAINER1_NAME} s'enfuit !
+sText_PlayerLostAgainstTrainer1|Défaite contre {B_TRAINER1_NAME} !
+sText_PlayerBattledToDrawTrainer1|Match nul contre {B_TRAINER1_NAME} !
+gText_RecordBattleToPass|Enregistrer le combat\nsur le Passe Zone ?
+gText_BattleRecordedOnPass|Le combat de {B_PLAYER_NAME} est gravé\nsur le Passe Zone.
+sText_LinkTrainerWantsToBattlePause|{B_LINK_OPPONENT1_NAME} te défie !{PAUSE 49}
+sText_TwoLinkTrainersWantToBattlePause|{B_LINK_OPPONENT1_NAME} et {B_LINK_OPPONENT2_NAME}\nte défient !{PAUSE 49}
+
+gText_PkmnTransferredSomeonesPC|{STR_VAR_2} rejoint le PC\nde quelqu'un.\pDestination\nBoîte {STR_VAR_1}.
+gText_PkmnTransferredLanettesPC|{STR_VAR_2} rejoint le PC\nd'Annette.\pDestination\nBoîte {STR_VAR_1}.
+gText_PkmnTransferredSomeonesPCBoxFull|La Boîte {STR_VAR_3} du PC\nde quelqu'un est pleine.\p{STR_VAR_2} rejoint\nla Boîte {STR_VAR_1}.
+gText_PkmnTransferredLanettesPCBoxFull|La Boîte {STR_VAR_3} du PC\nd'Annette est pleine.\p{STR_VAR_2} rejoint\nla Boîte {STR_VAR_1}.

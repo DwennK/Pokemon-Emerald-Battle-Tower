@@ -1,4 +1,5 @@
 #include "global.h"
+#include "ebt_language.h"
 #include "battle.h"
 #include "battle_anim.h"
 #include "battle_controllers.h"
@@ -1956,6 +1957,13 @@ static const struct BattleWindowText *const sBattleTextOnWindowsInfo[] =
 
 static const u8 sRecordedBattleTextSpeeds[] = {8, 4, 1, 0};
 
+#include "data/ebt/battle_fr.h"
+
+static const u8 *BattleLabel(const u8 *src)
+{
+    return EbtTranslationFor(src, sEbtBattlePairs, ARRAY_COUNT(sEbtBattlePairs));
+}
+
 void BufferStringBattle(u16 stringID)
 {
     s32 i;
@@ -2158,7 +2166,7 @@ void BufferStringBattle(u16 stringID)
         if (gBattleMsgDataPtr->currentMove >= MOVES_COUNT)
             StringCopy(gBattleTextBuff2, sATypeMove_Table[*(&gBattleStruct->stringMoveType)]);
         else
-            StringCopy(gBattleTextBuff2, gMoveNames[gBattleMsgDataPtr->currentMove]);
+            StringCopy(gBattleTextBuff2, EbtBattleMove(gBattleMsgDataPtr->currentMove));
 
         ChooseTypeOfMoveUsedString(gBattleTextBuff2);
         stringPtr = sText_AttackerUsedX;
@@ -2278,7 +2286,7 @@ static const u8 *TryGetStatusString(u8 *src)
     {
         if (chars1 == *(u32 *)(&gStatusConditionStringsTable[i][0][0])
             && chars2 == *(u32 *)(&gStatusConditionStringsTable[i][0][4]))
-            return gStatusConditionStringsTable[i][1];
+            return BattleLabel(gStatusConditionStringsTable[i][1]);
     }
     return NULL;
 }
@@ -2287,7 +2295,7 @@ static const u8 *TryGetStatusString(u8 *src)
     if (GetBattlerSide(battler) != B_SIDE_PLAYER)                     \
     {                                                                   \
         if (gBattleTypeFlags & BATTLE_TYPE_TRAINER)                     \
-            toCpy = sText_FoePkmnPrefix;                                \
+            toCpy = BattleLabel(sText_FoePkmnPrefix);                   \
         else                                                            \
             toCpy = sText_WildPkmnPrefix;                               \
         while (*toCpy != EOS)                                           \
@@ -2318,6 +2326,7 @@ u32 BattleStringExpandPlaceholders(const u8 *src, u8 *dst)
     u8 multiplayerId;
     s32 i;
 
+    src = BattleLabel(src);
     if (gBattleTypeFlags & BATTLE_TYPE_RECORDED_LINK)
         multiplayerId = gRecordedBattleMultiplayerId;
     else
@@ -2454,13 +2463,13 @@ u32 BattleStringExpandPlaceholders(const u8 *src, u8 *dst)
                 if (gBattleMsgDataPtr->currentMove >= MOVES_COUNT)
                     toCpy = sATypeMove_Table[gBattleStruct->stringMoveType];
                 else
-                    toCpy = gMoveNames[gBattleMsgDataPtr->currentMove];
+                    toCpy = EbtBattleMove(gBattleMsgDataPtr->currentMove);
                 break;
             case B_TXT_LAST_MOVE: // originally used move name
                 if (gBattleMsgDataPtr->originallyUsedMove >= MOVES_COUNT)
                     toCpy = sATypeMove_Table[gBattleStruct->stringMoveType];
                 else
-                    toCpy = gMoveNames[gBattleMsgDataPtr->originallyUsedMove];
+                    toCpy = EbtBattleMove(gBattleMsgDataPtr->originallyUsedMove);
                 break;
             case B_TXT_LAST_ITEM: // last used item
                 if (gBattleTypeFlags & (BATTLE_TYPE_LINK | BATTLE_TYPE_RECORDED_LINK))
@@ -2497,30 +2506,30 @@ u32 BattleStringExpandPlaceholders(const u8 *src, u8 *dst)
                     }
                     else
                     {
-                        CopyItemName(gLastUsedItem, text);
+                        EbtCopyHeldItem(gLastUsedItem, text);
                         toCpy = text;
                     }
                 }
                 else
                 {
-                    CopyItemName(gLastUsedItem, text);
+                    EbtCopyHeldItem(gLastUsedItem, text);
                     toCpy = text;
                 }
                 break;
             case B_TXT_LAST_ABILITY: // last used ability
-                toCpy = gAbilityNames[gLastUsedAbility];
+                toCpy = EbtBattleAbility(gLastUsedAbility);
                 break;
             case B_TXT_ATK_ABILITY: // attacker ability
-                toCpy = gAbilityNames[sBattlerAbilities[gBattlerAttacker]];
+                toCpy = EbtBattleAbility(sBattlerAbilities[gBattlerAttacker]);
                 break;
             case B_TXT_DEF_ABILITY: // target ability
-                toCpy = gAbilityNames[sBattlerAbilities[gBattlerTarget]];
+                toCpy = EbtBattleAbility(sBattlerAbilities[gBattlerTarget]);
                 break;
             case B_TXT_SCR_ACTIVE_ABILITY: // scripting active ability
-                toCpy = gAbilityNames[sBattlerAbilities[gBattleScripting.battler]];
+                toCpy = EbtBattleAbility(sBattlerAbilities[gBattleScripting.battler]);
                 break;
             case B_TXT_EFF_ABILITY: // effect battler ability
-                toCpy = gAbilityNames[sBattlerAbilities[gEffectBattler]];
+                toCpy = EbtBattleAbility(sBattlerAbilities[gEffectBattler]);
                 break;
             case B_TXT_TRAINER1_CLASS: // trainer class name
                 if (gBattleTypeFlags & BATTLE_TYPE_SECRET_BASE)
@@ -2636,39 +2645,39 @@ u32 BattleStringExpandPlaceholders(const u8 *src, u8 *dst)
                 break;
             case B_TXT_ATK_PREFIX2:
                 if (GetBattlerSide(gBattlerAttacker) == B_SIDE_PLAYER)
-                    toCpy = sText_AllyPkmnPrefix2;
+                    toCpy = BattleLabel(sText_AllyPkmnPrefix2);
                 else
-                    toCpy = sText_FoePkmnPrefix3;
+                    toCpy = BattleLabel(sText_FoePkmnPrefix3);
                 break;
             case B_TXT_DEF_PREFIX2:
                 if (GetBattlerSide(gBattlerTarget) == B_SIDE_PLAYER)
-                    toCpy = sText_AllyPkmnPrefix2;
+                    toCpy = BattleLabel(sText_AllyPkmnPrefix2);
                 else
-                    toCpy = sText_FoePkmnPrefix3;
+                    toCpy = BattleLabel(sText_FoePkmnPrefix3);
                 break;
             case B_TXT_ATK_PREFIX1:
                 if (GetBattlerSide(gBattlerAttacker) == B_SIDE_PLAYER)
-                    toCpy = sText_AllyPkmnPrefix;
+                    toCpy = BattleLabel(sText_AllyPkmnPrefix);
                 else
-                    toCpy = sText_FoePkmnPrefix2;
+                    toCpy = BattleLabel(sText_FoePkmnPrefix2);
                 break;
             case B_TXT_DEF_PREFIX1:
                 if (GetBattlerSide(gBattlerTarget) == B_SIDE_PLAYER)
-                    toCpy = sText_AllyPkmnPrefix;
+                    toCpy = BattleLabel(sText_AllyPkmnPrefix);
                 else
-                    toCpy = sText_FoePkmnPrefix2;
+                    toCpy = BattleLabel(sText_FoePkmnPrefix2);
                 break;
             case B_TXT_ATK_PREFIX3:
                 if (GetBattlerSide(gBattlerAttacker) == B_SIDE_PLAYER)
-                    toCpy = sText_AllyPkmnPrefix3;
+                    toCpy = BattleLabel(sText_AllyPkmnPrefix3);
                 else
-                    toCpy = sText_FoePkmnPrefix4;
+                    toCpy = BattleLabel(sText_FoePkmnPrefix4);
                 break;
             case B_TXT_DEF_PREFIX3:
                 if (GetBattlerSide(gBattlerTarget) == B_SIDE_PLAYER)
-                    toCpy = sText_AllyPkmnPrefix3;
+                    toCpy = BattleLabel(sText_AllyPkmnPrefix3);
                 else
-                    toCpy = sText_FoePkmnPrefix4;
+                    toCpy = BattleLabel(sText_FoePkmnPrefix4);
                 break;
             case B_TXT_TRAINER2_CLASS:
                 if (gBattleTypeFlags & BATTLE_TYPE_FRONTIER)
@@ -2775,7 +2784,7 @@ static void ExpandBattleTextBuffPlaceholders(const u8 *src, u8 *dst)
         {
         case B_BUFF_STRING: // battle string
             hword = T1_READ_16(&src[srcID + 1]);
-            StringAppend(dst, gBattleStringsTable[hword - BATTLESTRINGS_TABLE_START]);
+            StringAppend(dst, BattleLabel(gBattleStringsTable[hword - BATTLESTRINGS_TABLE_START]));
             srcID += 3;
             break;
         case B_BUFF_NUMBER: // int to string
@@ -2795,11 +2804,11 @@ static void ExpandBattleTextBuffPlaceholders(const u8 *src, u8 *dst)
             srcID += src[srcID + 1] + 3;
             break;
         case B_BUFF_MOVE: // move name
-            StringAppend(dst, gMoveNames[T1_READ_16(&src[srcID + 1])]);
+            StringAppend(dst, EbtBattleMove(T1_READ_16(&src[srcID + 1])));
             srcID += 3;
             break;
         case B_BUFF_TYPE: // type name
-            StringAppend(dst, gTypeNames[src[srcID + 1]]);
+            StringAppend(dst, EbtBattleType(src[srcID + 1]));
             srcID += 2;
             break;
         case B_BUFF_MON_NICK_WITH_PREFIX: // poke nick with prefix
@@ -2810,7 +2819,7 @@ static void ExpandBattleTextBuffPlaceholders(const u8 *src, u8 *dst)
             else
             {
                 if (gBattleTypeFlags & BATTLE_TYPE_TRAINER)
-                    StringAppend(dst, sText_FoePkmnPrefix);
+                    StringAppend(dst, BattleLabel(sText_FoePkmnPrefix));
                 else
                     StringAppend(dst, sText_WildPkmnPrefix);
 
@@ -2821,11 +2830,11 @@ static void ExpandBattleTextBuffPlaceholders(const u8 *src, u8 *dst)
             srcID += 3;
             break;
         case B_BUFF_STAT: // stats
-            StringAppend(dst, gStatNamesTable[src[srcID + 1]]);
+            StringAppend(dst, BattleLabel(gStatNamesTable[src[srcID + 1]]));
             srcID += 2;
             break;
         case B_BUFF_SPECIES: // species name
-            GetSpeciesName(dst, T1_READ_16(&src[srcID + 1]));
+            EbtCopySpecies(dst, T1_READ_16(&src[srcID + 1]));
             srcID += 3;
             break;
         case B_BUFF_MON_NICK: // poke nick without prefix
@@ -2841,7 +2850,7 @@ static void ExpandBattleTextBuffPlaceholders(const u8 *src, u8 *dst)
             srcID += 2;
             break;
         case B_BUFF_ABILITY: // ability names
-            StringAppend(dst, gAbilityNames[src[srcID + 1]]);
+            StringAppend(dst, EbtBattleAbility(src[srcID + 1]));
             srcID += 2;
             break;
         case B_BUFF_ITEM: // item name
@@ -2862,12 +2871,12 @@ static void ExpandBattleTextBuffPlaceholders(const u8 *src, u8 *dst)
                 }
                 else
                 {
-                    CopyItemName(hword, dst);
+                    EbtCopyHeldItem(hword, dst);
                 }
             }
             else
             {
-                CopyItemName(hword, dst);
+                EbtCopyHeldItem(hword, dst);
             }
             srcID += 3;
             break;
@@ -2938,19 +2947,19 @@ static void ChooseTypeOfMoveUsedString(u8 *dst)
     switch (counter)
     {
     case 0:
-        StringCopy(dst, sText_ExclamationMark);
+        StringCopy(dst, BattleLabel(sText_ExclamationMark));
         break;
     case 1:
-        StringCopy(dst, sText_ExclamationMark2);
+        StringCopy(dst, BattleLabel(sText_ExclamationMark2));
         break;
     case 2:
-        StringCopy(dst, sText_ExclamationMark3);
+        StringCopy(dst, BattleLabel(sText_ExclamationMark3));
         break;
     case 3:
-        StringCopy(dst, sText_ExclamationMark4);
+        StringCopy(dst, BattleLabel(sText_ExclamationMark4));
         break;
     case 4:
-        StringCopy(dst, sText_ExclamationMark5);
+        StringCopy(dst, BattleLabel(sText_ExclamationMark5));
         break;
     }
 }
@@ -2973,7 +2982,9 @@ void BattlePutTextOnWindow(const u8 *text, u8 windowId)
         copyToVram = TRUE;
     }
 
-    printerTemplate.currentChar = text;
+    if (windowId == B_WIN_MSG && text == gDisplayedStringBattle && EbtInBattle())
+        EbtWrapMessage(gDisplayedStringBattle, 200);
+    printerTemplate.currentChar = BattleLabel(text);
     printerTemplate.windowId = windowId;
     printerTemplate.fontId = textInfo[windowId].fontId;
     printerTemplate.x = textInfo[windowId].x;

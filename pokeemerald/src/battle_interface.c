@@ -1,4 +1,5 @@
 #include "global.h"
+#include "ebt_language.h"
 #include "battle.h"
 #include "pokemon.h"
 #include "battle_controllers.h"
@@ -972,7 +973,7 @@ u8 CreateSafariPlayerHealthboxSprites(void)
 
 static const u8 *GetHealthboxElementGfxPtr(u8 elementId)
 {
-    return gHealthboxElementsGfxTable[elementId];
+    return EbtHealthBadge(elementId, gHealthboxElementsGfxTable[elementId]);
 }
 
 // Syncs the position of healthbar accordingly with the healthbox.
@@ -1110,8 +1111,16 @@ static void UpdateLvlInHealthbox(u8 healthboxSpriteId, u8 lvl)
     u32 xPos;
     u8 *objVram;
 
-    text[0] = CHAR_EXTRA_SYMBOL;
-    text[1] = CHAR_LV_2;
+    if (EbtFrenchBattle())
+    {
+        text[0] = CHAR_N;
+        text[1] = CHAR_PERIOD;
+    }
+    else
+    {
+        text[0] = CHAR_EXTRA_SYMBOL;
+        text[1] = CHAR_LV_2;
+    }
 
     objVram = ConvertIntToDecimalStringN(text + 2, lvl, STR_CONV_MODE_LEFT_ALIGN, 3);
     xPos = 5 * (3 - (objVram - (text + 2)));

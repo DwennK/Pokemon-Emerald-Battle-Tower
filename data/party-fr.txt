@@ -1,0 +1,44 @@
+# Labels shared by the native battle party and summary windows.
+gText_Cancel|RETOUR
+gText_Cancel2|RETOUR
+gText_Shift|CHANGER
+gText_SendOut|ENVOYER
+gText_Switch2|CHANGER
+gText_Summary5|RÉSUMÉ
+gText_PkmnCantSwitchOut|Impossible de rappeler\n{STR_VAR_1} !{PAUSE_UNTIL_PRESS}
+gText_PkmnAlreadyInBattle|{STR_VAR_1} est déjà\nsur le terrain !{PAUSE_UNTIL_PRESS}
+gText_PkmnAlreadySelected|{STR_VAR_1} a déjà\nété choisi !{PAUSE_UNTIL_PRESS}
+gText_PkmnHasNoEnergy|{STR_VAR_1} est K.O. !{PAUSE_UNTIL_PRESS}
+gText_EggCantBattle|Un Oeuf ne peut pas combattre !{PAUSE_UNTIL_PRESS}
+gText_CantSwitchWithAlly|Ce Pokémon appartient\nà {STR_VAR_1} !{PAUSE_UNTIL_PRESS}
+gText_ChoosePokemon|Choisis un Pokémon.
+gText_ChoosePokemon2|Choisis un Pokémon.
+gText_ChoosePokemonCancel|Choisis un Pokémon ou annule.
+gText_ChoosePokemonConfirm|Choisis un Pokémon et valide.
+gText_DoWhatWithPokemon|Que veux-tu faire ?
+gText_NoPokemonForBattle|Aucun Pokémon disponible !
+gText_RentalPkmn|POKéMON LOUÉ
+gText_OTSlash|DO/
+gText_PkmnInfo|FICHE POKéMON
+gText_PkmnSkills|STATISTIQUES
+gText_BattleMoves|CAPACITÉS
+gText_ContestMoves|CONCOURS
+gText_LevelSymbol|N.
+gText_HP4|PV
+gText_Attack3|ATTAQUE
+gText_Defense3|DÉFENSE
+gText_SpAtk4|ATQ.S.
+gText_SpDef4|DÉF.S.
+gText_Speed2|VIT.
+gText_ExpPoints|POINTS EXP.
+gText_NextLv|NIV. SUIV.
+gText_Status|ÉTAT
+gText_Power|PUISS.
+gText_Accuracy2|PRÉC.
+gText_Appeal|CHARME
+gText_Jam|GÊNE
+gText_None|AUCUN
+gText_Switch|CHANGER
+gText_TypeSlash|TYPE/
+gText_RibbonsVar1|RUBANS {STR_VAR_1}
+gText_XNature|Nature {DYNAMIC 0}{DYNAMIC 2}{DYNAMIC 1}{DYNAMIC 5}

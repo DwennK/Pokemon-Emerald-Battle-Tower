@@ -1,0 +1,79 @@
+# Alternate strings limited to 144 pixels in the original summary.
+STENCH|Sans effet en duel.|No effect in a Trainer battle.
+DRIZZLE|Appelle la pluie.|Summons rain on entry.
+SPEED_BOOST|Vitesse +1 à chaque tour.|Speed goes up each turn.
+BATTLE_ARMOR|Bloque les coups critiques.|Blocks critical hits.
+STURDY|Stoppe les K.O. en un coup.|Blocks one-hit KO moves.
+DAMP|Empêche les explosions.|Prevents self-destruction.
+LIMBER|Évite la paralysie.|Prevents paralysis.
+SAND_VEIL|Esquive accrue dans le sable.|Evasion up in sandstorms.
+STATIC|Contact parfois paralysant.|Touch may cause paralysis.
+VOLT_ABSORB|Les coups Électrik soignent.|Electric hits restore HP.
+WATER_ABSORB|Change l'Eau en PV.|Water hits restore HP.
+OBLIVIOUS|Évite l'attirance.|Blocks infatuation.
+CLOUD_NINE|Annule les effets du climat.|Cancels weather effects.
+COMPOUND_EYES|Précision +30%.|Boosts accuracy by 30%.
+INSOMNIA|Empêche le sommeil.|Prevents sleep.
+COLOR_CHANGE|Prend le type du coup reçu.|Takes the last hit's type.
+IMMUNITY|Protège du poison.|Prevents poisoning.
+FLASH_FIRE|Absorbe et renforce le Feu.|Absorbs and boosts Fire.
+SHIELD_DUST|Bloque les effets ajoutés.|Blocks added effects.
+OWN_TEMPO|Évite la confusion.|Prevents confusion.
+SUCTION_CUPS|Évite l'expulsion.|Blocks forced switches.
+INTIMIDATE|Baisse l'Attaque adverse.|Lowers the foe's Attack.
+SHADOW_TAG|Empêche le départ adverse.|Traps the opponent.
+ROUGH_SKIN|Blesse au contact.|Hurts on contact.
+WONDER_GUARD|Seul le super efficace passe.|Only super effective hits.
+LEVITATE|Insensible au type Sol.|Immune to Ground.
+EFFECT_SPORE|Contact parfois nocif.|Contact can inflict status.
+SYNCHRONIZE|Transmet certains statuts.|Passes on some statuses.
+CLEAR_BODY|Évite les baisses de stats.|Prevents stat drops.
+NATURAL_CURE|Guérit au retrait.|Heals status on switching.
+LIGHTNING_ROD|Attire la foudre en duo.|Draws Electric hits in pairs.
+SERENE_GRACE|Effets ajoutés plus fréquents.|Doubles extra effect odds.
+SWIFT_SWIM|Vitesse doublée sous la pluie.|Doubles Speed in rain.
+CHLOROPHYLL|Vitesse doublée au soleil.|Doubles Speed in sunlight.
+ILLUMINATE|Sans effet en duel.|No effect in Trainer battles.
+TRACE|Copie le talent adverse.|Copies the foe's Ability.
+HUGE_POWER|Double l'Attaque.|Doubles Attack.
+POISON_POINT|Peut empoisonner au contact.|Contact may poison.
+INNER_FOCUS|Empêche la peur.|Stops flinching.
+MAGMA_ARMOR|Empêche le gel.|Prevents freezing.
+WATER_VEIL|Évite les brûlures.|Prevents burns.
+MAGNET_PULL|Piège les Pokémon Acier.|Traps Steel types.
+SOUNDPROOF|Bloque les attaques sonores.|Blocks sound moves.
+RAIN_DISH|Rend des PV sous la pluie.|Restores HP in rain.
+SAND_STREAM|Invoque la tempête de sable.|Summons a sandstorm.
+PRESSURE|L'ennemi dépense 1 PP de plus.|Foe spends one extra PP.
+THICK_FAT|Résiste au Feu et à la Glace.|Resists Fire and Ice.
+EARLY_BIRD|Réduit la durée du sommeil.|Wakes up sooner.
+FLAME_BODY|Peut brûler au contact.|Contact may burn.
+RUN_AWAY|Sans effet en duel.|No effect in Trainer battles.
+KEEN_EYE|Précision préservée.|Prevents accuracy loss.
+HYPER_CUTTER|Attaque préservée.|Prevents Attack loss.
+PICKUP|Sans effet en duel.|No effect in Trainer battles.
+TRUANT|N'agit qu'un tour sur deux.|Acts every other turn.
+HUSTLE|Plus fort, moins précis.|Stronger but less accurate.
+CUTE_CHARM|Peut séduire au contact.|Contact may infatuate.
+PLUS|Atq. Spé. accrue avec Minus.|Sp. Attack up with Minus.
+MINUS|Atq. Spé. accrue avec Plus.|Sp. Attack up with Plus.
+FORECAST|Change selon le climat.|Changes with the weather.
+STICKY_HOLD|Protège l'objet tenu.|Prevents item theft.
+SHED_SKIN|Peut guérir en fin de tour.|May cure status each turn.
+GUTS|Statut subi, Attaque +50%.|Status boosts Attack.
+MARVEL_SCALE|Statut subi, Défense +50%.|Status boosts Defense.
+LIQUID_OOZE|Blesse qui draine des PV.|Draining HP hurts the foe.
+OVERGROW|PV bas, Plante renforcé.|Low HP boosts Grass.
+BLAZE|PV bas, Feu renforcé.|Low HP boosts Fire.
+TORRENT|PV bas, Eau renforcée.|Low HP boosts Water.
+SWARM|PV bas, Insecte renforcé.|Low HP boosts Bug.
+ROCK_HEAD|Protège du recul.|Prevents recoil.
+DROUGHT|Intensifie le soleil.|Summons strong sunlight.
+ARENA_TRAP|Piège les cibles au sol.|Traps grounded foes.
+VITAL_SPIRIT|Empêche le sommeil.|Prevents sleep.
+WHITE_SMOKE|Évite les baisses de stats.|Prevents stat drops.
+PURE_POWER|Double l'Attaque.|Doubles Attack.
+SHELL_ARMOR|Bloque les coups critiques.|Blocks critical hits.
+CACOPHONY|Bloque les attaques sonores.|Blocks sound moves.
+AIR_LOCK|Annule les effets du climat.|Cancels weather effects.
+NONE|Aucun effet.|No effect.

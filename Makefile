@@ -25,6 +25,8 @@ build/test_progress: tools/tests/progress.c $(PROGRESS_SRC) $(GROUP_SRC) $(HEADE
 .PHONY: catalog
 catalog:
 	python3 tools/catalog.py
+	python3 tools/language.py
+	python3 tools/badges.py
 
 GROUP_SRC := pokeemerald/src/ebt/defs.c pokeemerald/src/ebt/selection.c
 build/test_groups: tools/tests/groups.c $(GROUP_SRC) src/competition/rules.c $(HEADERS) catalog | build
@@ -89,6 +91,10 @@ atlas:
 .PHONY: coast-test
 coast-test: game .local/runner
 	python3 tools/tests/coast.py --talk --doors $(COAST_ARGS)
+
+.PHONY: party-test
+party-test: game .local/runner
+	python3 tools/tests/party.py
 
 .PHONY: archive-test
 archive-test: game .local/runner
