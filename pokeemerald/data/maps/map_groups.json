@@ -33,8 +33,7 @@
     "gMapGroup_IndoorRoute113",
     "gMapGroup_IndoorRoute123",
     "gMapGroup_IndoorRoute119",
-    "gMapGroup_IndoorRoute124",
-    "gMapGroup_Ebt"
+    "gMapGroup_IndoorRoute124"
   ],
   "gMapGroup_TownsAndRoutes": [
     "PetalburgCity",
@@ -688,16 +687,5 @@
     "SafariZone_Southeast",
     "BattleFrontier_OutsideWest",
     "BattleFrontier_OutsideEast"
-  ],
-  "gMapGroup_Ebt": [
-    "EbtIsland",
-    "EbtReception",
-    "EbtStadium",
-    "EbtSelection",
-    "EbtSeviper",
-    "EbtEast",
-    "EbtTower",
-    "EbtArena",
-    "EbtRecords"
   ]
 }

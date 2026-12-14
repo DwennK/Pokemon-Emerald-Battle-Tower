@@ -1,5 +1,4 @@
 #include "global.h"
-#include "ebt_event.h"
 #include "battle.h"
 #include "battle_bg.h"
 #include "battle_main.h"
@@ -760,7 +759,7 @@ void LoadBattleMenuWindowGfx(void)
 
 void DrawMainBattleBackground(void)
 {
-    if (!EbtInBattle() && (gBattleTypeFlags & (BATTLE_TYPE_LINK | BATTLE_TYPE_FRONTIER | BATTLE_TYPE_EREADER_TRAINER | BATTLE_TYPE_RECORDED_LINK)))
+    if (gBattleTypeFlags & (BATTLE_TYPE_LINK | BATTLE_TYPE_FRONTIER | BATTLE_TYPE_EREADER_TRAINER | BATTLE_TYPE_RECORDED_LINK))
     {
         LZDecompressVram(gBattleEnvironmentTiles_Building, (void *)(BG_CHAR_ADDR(2)));
         LZDecompressVram(gBattleEnvironmentTilemap_Building, (void *)(BG_SCREEN_ADDR(26)));
@@ -805,7 +804,7 @@ void DrawMainBattleBackground(void)
             }
         }
 
-        switch (EbtBattleScene())
+        switch (GetCurrentMapBattleScene())
         {
         default:
         case MAP_BATTLE_SCENE_NORMAL:
@@ -855,7 +854,6 @@ void DrawMainBattleBackground(void)
             break;
         }
     }
-    EbtLoadArena();
 }
 
 void LoadBattleTextboxAndBackground(void)
@@ -1142,7 +1140,7 @@ void DrawBattleEntryBackground(void)
         gBattle_BG2_Y = 0xFF5C;
         LoadCompressedSpriteSheetUsingHeap(&sVsLettersSpriteSheet);
     }
-    else if (!EbtInBattle() && (gBattleTypeFlags & (BATTLE_TYPE_FRONTIER | BATTLE_TYPE_LINK | BATTLE_TYPE_RECORDED_LINK | BATTLE_TYPE_EREADER_TRAINER)))
+    else if (gBattleTypeFlags & (BATTLE_TYPE_FRONTIER | BATTLE_TYPE_LINK | BATTLE_TYPE_RECORDED_LINK | BATTLE_TYPE_EREADER_TRAINER))
     {
         if (!(gBattleTypeFlags & BATTLE_TYPE_INGAME_PARTNER) || gPartnerTrainerId == TRAINER_STEVEN_PARTNER)
         {
@@ -1195,7 +1193,7 @@ void DrawBattleEntryBackground(void)
             }
         }
 
-        if (EbtBattleScene() == MAP_BATTLE_SCENE_NORMAL)
+        if (GetCurrentMapBattleScene() == MAP_BATTLE_SCENE_NORMAL)
         {
             LZDecompressVram(sBattleEnvironmentTable[gBattleEnvironment].entryTileset, (void *)(BG_CHAR_ADDR(1)));
             LZDecompressVram(sBattleEnvironmentTable[gBattleEnvironment].entryTilemap, (void *)(BG_SCREEN_ADDR(28)));
@@ -1225,7 +1223,7 @@ bool8 LoadChosenBattleElement(u8 caseId)
         LoadCompressedPalette(gBattleTextboxPalette, BG_PLTT_ID(0), 2 * PLTT_SIZE_4BPP);
         break;
     case 3:
-        if (!EbtInBattle() && (gBattleTypeFlags & (BATTLE_TYPE_FRONTIER | BATTLE_TYPE_LINK | BATTLE_TYPE_RECORDED_LINK | BATTLE_TYPE_EREADER_TRAINER)))
+        if (gBattleTypeFlags & (BATTLE_TYPE_FRONTIER | BATTLE_TYPE_LINK | BATTLE_TYPE_RECORDED_LINK | BATTLE_TYPE_EREADER_TRAINER))
         {
             LZDecompressVram(gBattleEnvironmentTiles_Building, (void *)(BG_CHAR_ADDR(2)));
         }
@@ -1250,7 +1248,7 @@ bool8 LoadChosenBattleElement(u8 caseId)
                 }
             }
 
-            switch (EbtBattleScene())
+            switch (GetCurrentMapBattleScene())
             {
             default:
             case MAP_BATTLE_SCENE_NORMAL:
@@ -1284,7 +1282,7 @@ bool8 LoadChosenBattleElement(u8 caseId)
         }
         break;
     case 4:
-        if (!EbtInBattle() && (gBattleTypeFlags & (BATTLE_TYPE_FRONTIER | BATTLE_TYPE_LINK | BATTLE_TYPE_RECORDED_LINK | BATTLE_TYPE_EREADER_TRAINER)))
+        if (gBattleTypeFlags & (BATTLE_TYPE_FRONTIER | BATTLE_TYPE_LINK | BATTLE_TYPE_RECORDED_LINK | BATTLE_TYPE_EREADER_TRAINER))
         {
             LZDecompressVram(gBattleEnvironmentTilemap_Building, (void *)(BG_SCREEN_ADDR(26)));
         }
@@ -1312,7 +1310,7 @@ bool8 LoadChosenBattleElement(u8 caseId)
                 }
             }
 
-            switch (EbtBattleScene())
+            switch (GetCurrentMapBattleScene())
             {
             default:
             case MAP_BATTLE_SCENE_NORMAL:
@@ -1346,7 +1344,7 @@ bool8 LoadChosenBattleElement(u8 caseId)
         }
         break;
     case 5:
-        if (!EbtInBattle() && (gBattleTypeFlags & (BATTLE_TYPE_FRONTIER | BATTLE_TYPE_LINK | BATTLE_TYPE_RECORDED_LINK | BATTLE_TYPE_EREADER_TRAINER)))
+        if (gBattleTypeFlags & (BATTLE_TYPE_FRONTIER | BATTLE_TYPE_LINK | BATTLE_TYPE_RECORDED_LINK | BATTLE_TYPE_EREADER_TRAINER))
         {
             LoadCompressedPalette(gBattleEnvironmentPalette_Frontier, BG_PLTT_ID(2), 3 * PLTT_SIZE_4BPP);
         }
@@ -1374,7 +1372,7 @@ bool8 LoadChosenBattleElement(u8 caseId)
                 }
             }
 
-            switch (EbtBattleScene())
+            switch (GetCurrentMapBattleScene())
             {
             default:
             case MAP_BATTLE_SCENE_NORMAL:
@@ -1408,7 +1406,6 @@ bool8 LoadChosenBattleElement(u8 caseId)
         }
         break;
     case 6:
-        EbtLoadArena();
         LoadBattleMenuWindowGfx();
         break;
     default:

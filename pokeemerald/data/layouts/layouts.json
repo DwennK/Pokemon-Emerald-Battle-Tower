@@ -4410,26 +4410,6 @@
       "secondary_tileset": "gTileset_MysteryEventsHouse",
       "border_filepath": "data/layouts/SootopolisCity_MysteryEventsHouse_1F_StairsUnblocked/border.bin",
       "blockdata_filepath": "data/layouts/SootopolisCity_MysteryEventsHouse_1F_StairsUnblocked/map.bin"
-    },
-    {
-      "id": "LAYOUT_EBT_ISLAND",
-      "name": "EbtIsland_Layout",
-      "width": 58,
-      "height": 56,
-      "primary_tileset": "gTileset_General",
-      "secondary_tileset": "gTileset_BattleFrontierOutsideWest",
-      "border_filepath": "data/layouts/EbtIsland/border.bin",
-      "blockdata_filepath": "data/layouts/EbtIsland/map.bin"
-    },
-    {
-      "id": "LAYOUT_EBT_EAST",
-      "name": "EbtEast_Layout",
-      "width": 47,
-      "height": 56,
-      "primary_tileset": "gTileset_General",
-      "secondary_tileset": "gTileset_BattleFrontierOutsideEast",
-      "border_filepath": "data/layouts/EbtEast/border.bin",
-      "blockdata_filepath": "data/layouts/EbtEast/map.bin"
     }
   ]
 }

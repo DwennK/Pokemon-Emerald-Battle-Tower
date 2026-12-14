@@ -1,25 +1,25 @@
-AGBCC := pokeemerald/tools/agbcc
+AGBCC := game/tools/agbcc
 WARN := -Wall -Wextra -Werror
-CFLAGS_EBT := -std=c11 -O2 $(WARN) -Iinclude -iquote pokeemerald/include
-RULES := src/competition/rules.c build/cups.c
-HEADERS := $(wildcard include/ebt/*.h)
+CFLAGS_EBT := -std=c11 -O2 $(WARN) -iquote game/include
+RULES := game/src/ebt/rules.inc.c build/cups.c
+HEADERS := $(wildcard game/include/ebt/*.h)
 OBJECTS := build/rules.o build/cups.o build/layout.o
 
-.PHONY: check reference smoke
+.PHONY: check reference reference-check smoke isolated-test
 .DELETE_ON_ERROR:
 
 check: build/test_rules build/test_groups build/test_progress build/test_tactics $(OBJECTS)
-	python3 -m unittest discover -s tools/tests
+	python3 -m unittest discover -s tests
 	./build/test_rules
 	./build/test_groups
 	./build/test_progress
 	./build/test_tactics
 
-build/test_tactics: tools/tests/tactics.c pokeemerald/src/ebt/tactics.c pokeemerald/src/ebt/strategy.c $(GROUP_SRC) $(HEADERS) catalog | build
-	$(CC) $(CFLAGS_EBT) $< pokeemerald/src/ebt/tactics.c pokeemerald/src/ebt/strategy.c $(GROUP_SRC) -o $@
+build/test_tactics: tests/tactics.c game/src/ebt/tactics.c game/src/ebt/strategy.c $(GROUP_SRC) $(HEADERS) catalog | build
+	$(CC) $(CFLAGS_EBT) $< game/src/ebt/tactics.c game/src/ebt/strategy.c $(GROUP_SRC) -o $@
 
-PROGRESS_SRC := pokeemerald/src/ebt/progress.c pokeemerald/src/ebt/strategy.c
-build/test_progress: tools/tests/progress.c $(PROGRESS_SRC) $(GROUP_SRC) $(HEADERS) catalog | build
+PROGRESS_SRC := game/src/ebt/progress.c game/src/ebt/strategy.c
+build/test_progress: tests/progress.c $(PROGRESS_SRC) $(GROUP_SRC) $(HEADERS) catalog | build
 	$(CC) $(CFLAGS_EBT) $< $(PROGRESS_SRC) $(GROUP_SRC) -o $@
 
 .PHONY: catalog
@@ -30,54 +30,63 @@ catalog:
 	python3 tools/arenas.py
 	python3 tools/posters.py
 
-GROUP_SRC := pokeemerald/src/ebt/defs.c pokeemerald/src/ebt/selection.c
-build/test_groups: tools/tests/groups.c $(GROUP_SRC) src/competition/rules.c $(HEADERS) catalog | build
+GROUP_SRC := game/src/ebt/defs.c game/src/ebt/selection.c
+build/test_groups: tests/groups.c $(GROUP_SRC) game/src/ebt/rules.inc.c $(HEADERS) catalog | build
 	$(CC) $(CFLAGS_EBT) $< $(GROUP_SRC) -o $@
 
 build:
 	mkdir -p $@
 
-build/cups.c: data/cups.json tools/generate.py | build
+build/cups.c: game/data/ebt/source/cups.json tools/generate.py | build
 	python3 tools/generate.py $< $@
 
-build/test_rules: tools/tests/rules_test.c $(RULES) $(HEADERS) | build
+build/test_rules: tests/rules_test.c $(RULES) $(HEADERS) | build
 	$(CC) $(CFLAGS_EBT) $< $(RULES) -o $@
 
-build/rules.o: src/competition/rules.c
+build/rules.o: game/src/ebt/rules.inc.c
 build/cups.o: build/cups.c
-build/layout.o: tools/tests/layout.c
+build/layout.o: tests/layout.c
 $(OBJECTS): $(HEADERS) $(AGBCC)/bin/agbcc Makefile | build
-	arm-none-eabi-cpp -Iinclude -I$(AGBCC)/include -nostdinc -undef -std=gnu89 $(filter %.c,$^) -o $@.i
+	arm-none-eabi-cpp -Igame/include -I$(AGBCC)/include -nostdinc -undef -std=gnu89 $(filter %.c,$^) -o $@.i
 	$(AGBCC)/bin/agbcc -mthumb-interwork -Wimplicit -Wparentheses -Werror -O2 -fhex-asm -o $@.s < $@.i
 	arm-none-eabi-as -mcpu=arm7tdmi -mthumb -o $@ $@.s
+
+reference-check:
+	python3 tools/check_reference.py
 
 reference:
 	cd pokeemerald && shasum -c rom.sha1
 
-.local/runner: tools/tests/mgba_runner.c .local/lib/libmgba.a Makefile
+.local/runner: tests/mgba_runner.c .local/lib/libmgba.a Makefile
 	$(CC) -std=c11 -O2 $(WARN) -I.local/lib/include -I.local/mgba/include $< .local/lib/libmgba.a -o $@ -framework CoreFoundation
 
-.local/lab-runner: tools/tests/mgba_runner.c .local/lib/libmgba.a Makefile
+.local/lab-runner: tests/mgba_runner.c .local/lib/libmgba.a Makefile
 	$(CC) -std=c11 -O2 $(WARN) -DEBT_HEADLESS -I.local/lib/include -I.local/mgba/include $< .local/lib/libmgba.a -o $@ -framework CoreFoundation
 
 smoke: check reference .local/runner
-	python3 tools/tests/reference.py
+	python3 tests/reference.py
 
 .PHONY: game island-test rental-test battle-test series-test
 game: check
-	$(MAKE) -C pokeemerald
+	$(MAKE) -C game
+	mkdir -p dist
+	cp game/build/emerald_battle_tower.gba dist/emerald_battle_tower.gba.tmp
+	mv dist/emerald_battle_tower.gba.tmp dist/emerald_battle_tower.gba
+
+isolated-test: game .local/runner
+	python3 tools/rebuild.py --mgba
 
 island-test: game .local/runner
-	python3 tools/tests/island.py
+	python3 tests/island.py
 
 rental-test: game .local/runner
-	python3 tools/tests/rental.py
+	python3 tests/rental.py
 
 battle-test: game .local/runner
-	python3 tools/tests/outcomes.py
+	python3 tests/outcomes.py
 
 series-test: game .local/runner
-	python3 tools/tests/series.py --retry --replay
+	python3 tests/series.py --retry --replay
 
 .PHONY: coast
 coast:
@@ -92,43 +101,43 @@ atlas:
 
 .PHONY: coast-test
 coast-test: game .local/runner
-	python3 tools/tests/coast.py --talk --doors $(COAST_ARGS)
+	python3 tests/coast.py --talk --doors $(COAST_ARGS)
 
 .PHONY: vistas-test
 vistas-test: game .local/runner
-	python3 tools/tests/vistas.py $(VISTA_ARGS)
+	python3 tests/vistas.py $(VISTA_ARGS)
 
 .PHONY: entry-test party-test music-test postgame-test campaign-report
 entry-test: game .local/runner
-	python3 tools/tests/entry.py $(ENTRY_ARGS)
+	python3 tests/entry.py $(ENTRY_ARGS)
 
 party-test: game .local/runner
-	python3 tools/tests/party.py
+	python3 tests/party.py
 
 CAMPAIGN ?= .local/qualification
 music-test: game .local/runner
-	python3 tools/tests/music.py "$(CAMPAIGN)"
+	python3 tests/music.py "$(CAMPAIGN)"
 
 postgame-test: game .local/runner
-	python3 tools/tests/postgame.py "$(CAMPAIGN)"
+	python3 tests/postgame.py "$(CAMPAIGN)"
 
 campaign-report:
-	python3 tools/tests/qualify.py "$(CAMPAIGN)"
+	python3 tests/qualify.py "$(CAMPAIGN)"
 
 .PHONY: fair-test
 fair-test: game .local/runner
-	python3 tools/tests/fair.py
+	python3 tests/fair.py
 
 .PHONY: tempo-test
 tempo-test: game .local/runner
-	python3 tools/tests/tempo.py
+	python3 tests/tempo.py
 
 .PHONY: archive-test
 archive-test: game .local/runner
-	python3 tools/tests/archive.py
+	python3 tests/archive.py
 
 .PHONY: venues-test gates-test
 venues-test: game .local/runner
-	python3 tools/tests/venues.py
+	python3 tests/venues.py
 gates-test: game .local/runner
-	python3 tools/tests/progression.py
+	python3 tests/progression.py

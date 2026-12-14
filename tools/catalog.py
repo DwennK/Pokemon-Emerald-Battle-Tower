@@ -8,8 +8,8 @@ else:
     import gen3 as g
     import generate, encounters
 
-PRICES = json.loads((g.ROOT / 'data/eligibility.json').read_text())
-CUPS = json.loads((g.ROOT / 'data/cups.json').read_text(), object_pairs_hook=generate.unique_fields)
+PRICES = json.loads((g.SOURCE / 'eligibility.json').read_text())
+CUPS = json.loads((g.SOURCE / 'cups.json').read_text(), object_pairs_hook=generate.unique_fields)
 PROFILES = {
     # HP, Atk, Def, Spe, SpA, SpD
     "runner": ("JOLLY",   (12, 244, 0, 252, 0, 0)),

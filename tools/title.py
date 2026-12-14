@@ -110,7 +110,7 @@ box(81,147,78,2,9)
 for x,y in [(27,18),(211,36),(38,115),(202,123),(150,118)]:
     box(x-2,y,5,1,10)
     box(x,y-2,1,5,10)
-dest=Path(__file__).resolve().parents[1]/'pokeemerald/graphics/ebt'
+dest=Path(__file__).resolve().parents[1]/'game/graphics/ebt'
 dest.mkdir(exist_ok=True)
 
 

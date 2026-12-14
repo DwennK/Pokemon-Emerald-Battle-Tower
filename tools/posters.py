@@ -8,7 +8,7 @@ import sys
 from arenas import write
 
 ROOT = Path(__file__).resolve().parents[1]
-OUT = ROOT/'pokeemerald/data/ebt/stage'
+OUT = ROOT/'game/data/ebt/stage'
 CLEAR, INK, DARK, ROW, CYAN, TEAL, MINT, ICE, SAND, GOLD, WHITE, BLUE, BAY, RED, SHADE, GRAY = range(16)
 PAL = [(0,2,6),(1,4,9),(2,7,13),(3,10,16),(2,14,19),(0,20,22),(7,28,24),(21,31,29),
        (31,26,17),(31,20,7),(31,31,29),(6,15,20),(2,11,13),(31,12,10),(11,7,7),(18,23,26)]

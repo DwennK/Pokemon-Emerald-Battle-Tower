@@ -1,5 +1,4 @@
 #include "global.h"
-#include "ebt_event.h"
 #include "battle_tower.h"
 #include "apprentice.h"
 #include "event_data.h"
@@ -1404,8 +1403,6 @@ void PutNewBattleTowerRecord(struct EmeraldBattleTowerRecord *newRecordEm)
 
 u8 GetFrontierTrainerFrontSpriteId(u16 trainerId)
 {
-    if (EbtInBattle())
-        return gFacilityClassToPicIndex[EbtRivalClass()];
     SetFacilityPtrsGetLevel();
 
     if (trainerId == TRAINER_EREADER)
@@ -1439,8 +1436,6 @@ u8 GetFrontierTrainerFrontSpriteId(u16 trainerId)
 u8 GetFrontierOpponentClass(u16 trainerId)
 {
     u8 trainerClass = 0;
-    if (EbtInBattle())
-        return gFacilityClassToTrainerClass[EbtRivalClass()];
     SetFacilityPtrsGetLevel();
 
     if (trainerId == TRAINER_EREADER)
@@ -1519,11 +1514,6 @@ static u8 GetFrontierTrainerFacilityClass(u16 trainerId)
 void GetFrontierTrainerName(u8 *dst, u16 trainerId)
 {
     s32 i = 0;
-    if (EbtInBattle())
-    {
-        StringCopy(dst, EbtRivalName());
-        return;
-    }
     SetFacilityPtrsGetLevel();
 
     if (trainerId == TRAINER_EREADER)

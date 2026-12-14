@@ -6,7 +6,7 @@ from pathlib import Path
 from random import Random
 
 ROOT = Path(__file__).resolve().parents[1]
-OUT = ROOT/'pokeemerald/data/ebt/arena'
+OUT = ROOT/'game/data/ebt/arena'
 W, H = 256, 32
 FRAMES = 8
 # Colours 1..5 sky, 6..9 landscape, 10..12 trim, 13 ink, 14 light,

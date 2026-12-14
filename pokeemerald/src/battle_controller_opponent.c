@@ -1,6 +1,4 @@
 #include "global.h"
-#include "ebt_event.h"
-#include "constants/abilities.h"
 #include "battle.h"
 #include "battle_ai_script_commands.h"
 #include "battle_anim.h"
@@ -1541,29 +1539,7 @@ static void OpponentHandlePrintSelectionString(void)
 
 static void OpponentHandleChooseAction(void)
 {
-    if (EbtInBattle())
-    {
-        u8 next = EbtOpponentSwitch(gActiveBattler, FALSE);
-        // Adjudicate a proposed switch after the CPU commits. The scorer
-        // does not learn an unannounced ability from this legality check.
-        if (next < PARTY_SIZE && (ABILITY_ON_OPPOSING_FIELD(gActiveBattler, ABILITY_SHADOW_TAG)
-            || (ABILITY_ON_OPPOSING_FIELD(gActiveBattler, ABILITY_ARENA_TRAP)
-                && !IS_BATTLER_OF_TYPE(gActiveBattler, TYPE_FLYING)
-                && gBattleMons[gActiveBattler].ability != ABILITY_LEVITATE)
-            || (ABILITY_ON_OPPOSING_FIELD(gActiveBattler, ABILITY_MAGNET_PULL)
-                && IS_BATTLER_OF_TYPE(gActiveBattler, TYPE_STEEL))))
-            next = PARTY_SIZE;
-        gBattleStruct->AI_monToSwitchIntoId[gActiveBattler] = next;
-        if (next < PARTY_SIZE)
-        {
-            gBattleStruct->monToSwitchIntoId[gActiveBattler] = next;
-            BtlController_EmitTwoReturnValues(B_COMM_TO_ENGINE, B_ACTION_SWITCH, 0);
-        }
-        else
-            BtlController_EmitTwoReturnValues(B_COMM_TO_ENGINE, B_ACTION_USE_MOVE, BATTLE_OPPOSITE(gActiveBattler) << 8);
-    }
-    else
-        AI_TrySwitchOrUseItem();
+    AI_TrySwitchOrUseItem();
     OpponentBufferExecCompleted();
 }
 
@@ -1587,16 +1563,8 @@ static void OpponentHandleChooseMove(void)
         if (gBattleTypeFlags & (BATTLE_TYPE_TRAINER | BATTLE_TYPE_FIRST_BATTLE | BATTLE_TYPE_SAFARI | BATTLE_TYPE_ROAMER))
         {
 
-            if (EbtInBattle())
-            {
-                chosenMoveId = EbtOpponentMove(gActiveBattler);
-                gBattlerTarget = BATTLE_OPPOSITE(gActiveBattler);
-            }
-            else
-            {
-                BattleAI_SetupAIData(ALL_MOVES_MASK);
-                chosenMoveId = BattleAI_ChooseMoveOrAction();
-            }
+            BattleAI_SetupAIData(ALL_MOVES_MASK);
+            chosenMoveId = BattleAI_ChooseMoveOrAction();
 
             switch (chosenMoveId)
             {
@@ -1656,7 +1624,7 @@ static void OpponentHandleChoosePokemon(void)
 
     if (*(gBattleStruct->AI_monToSwitchIntoId + gActiveBattler) == PARTY_SIZE)
     {
-        chosenMonId = EbtInBattle() ? EbtOpponentSwitch(gActiveBattler, TRUE) : GetMostSuitableMonToSwitchInto();
+        chosenMonId = GetMostSuitableMonToSwitchInto();
 
         if (chosenMonId == PARTY_SIZE)
         {
@@ -1990,7 +1958,7 @@ static void OpponentHandleDrawPartyStatusSummary(void)
 
 static void EndDrawPartyStatusSummary(void)
 {
-    if (gBattleSpritesDataPtr->healthBoxesData[gActiveBattler].partyStatusDelayTimer++ >= 93 / EbtTempo())
+    if (gBattleSpritesDataPtr->healthBoxesData[gActiveBattler].partyStatusDelayTimer++ > 92)
     {
         gBattleSpritesDataPtr->healthBoxesData[gActiveBattler].partyStatusDelayTimer = 0;
         OpponentBufferExecCompleted();

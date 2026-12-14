@@ -4,7 +4,7 @@ import struct
 import subprocess
 
 ROOT = Path(__file__).resolve().parents[1]
-COAST = ROOT / 'pokeemerald/data/ebt/coast'
+COAST = ROOT / 'game/data/ebt/coast'
 WIDTH, HEIGHT = 105, 56
 FRAMES = 8
 

@@ -7183,6 +7183,3 @@ u8 *MonSpritesGfxManager_GetSpritePtr(u8 managerId, u8 spriteNum)
         return gfx->spritePointers[spriteNum];
     }
 }
-
-// Keep the fixed rental constructor beside the native substructure accessors.
-#include "ebt/mon.inc"

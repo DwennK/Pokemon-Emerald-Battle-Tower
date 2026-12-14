@@ -1,5 +1,4 @@
 #include "global.h"
-#include "ebt_event.h"
 #include "frontier_util.h"
 #include "event_data.h"
 #include "battle_setup.h"
@@ -1695,11 +1694,6 @@ u8 GetFrontierBrainStatus(void)
 
 void CopyFrontierTrainerText(u8 whichText, u16 trainerId)
 {
-    if (EbtInBattle())
-    {
-        StringCopy(gStringVar4, EbtRivalSpeech(whichText));
-        return;
-    }
     switch (whichText)
     {
     case FRONTIER_BEFORE_TEXT:

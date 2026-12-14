@@ -316,19 +316,19 @@ static void loadTileset(Tileset *set, bool right)
     const char *names[] = {"primary/general", right ? "secondary/battle_frontier_outside_east"
                                                     : "secondary/battle_frontier_outside_west"};
     set->width = right ? 72 : 56;
-    snprintf(path, sizeof(path), "pokeemerald/data/layouts/BattleFrontier_Outside%s/map.bin",
+    snprintf(path, sizeof(path), "game/data/layouts/BattleFrontier_Outside%s/map.bin",
              right ? "East" : "West");
     readWords(path, set->blocks, 72 * set->width);
     for (int s = 0; s < 2; s++)
     {
-        snprintf(path, sizeof(path), "pokeemerald/data/tilesets/%s/metatiles.bin", names[s]);
+        snprintf(path, sizeof(path), "game/data/tilesets/%s/metatiles.bin", names[s]);
         readWords(path, set->tiles + s * 512 * 8, (s ? 510 : 512) * 8);
-        snprintf(path, sizeof(path), "pokeemerald/build/assets/data/tilesets/%s/%s", names[s],
+        snprintf(path, sizeof(path), "game/build/assets/data/tilesets/%s/%s", names[s],
                  s ? "tiles.png_num_tiles_508__Wnum_tiles.4bpp" : "tiles.png.4bpp");
         readFile(path, set->gfx + s * 512 * 32, (s ? 508 : 512) * 32);
         for (int i = s ? 6 : 0; i < (s ? 13 : 6); i++)
         {
-            snprintf(path, sizeof(path), "pokeemerald/data/tilesets/%s/palettes/%02d.pal", names[s], i);
+            snprintf(path, sizeof(path), "game/data/tilesets/%s/palettes/%02d.pal", names[s], i);
             readPalette(path, set->colors[i]);
         }
     }
@@ -367,9 +367,9 @@ static Mon milotic, wingull, azurill, bellossom, lotad, machop, makuhita;
 static void loadMon(Mon *mon, const char *name)
 {
     char path[256];
-    snprintf(path, sizeof(path), "pokeemerald/build/assets/graphics/pokemon/%s/front.png.4bpp", name);
+    snprintf(path, sizeof(path), "game/build/assets/graphics/pokemon/%s/front.png.4bpp", name);
     readFile(path, mon->tiles, sizeof(mon->tiles));
-    snprintf(path, sizeof(path), "pokeemerald/graphics/pokemon/%s/normal.pal", name);
+    snprintf(path, sizeof(path), "game/graphics/pokemon/%s/normal.pal", name);
     readPalette(path, mon->colors);
 }
 static void drawMon(const Mon *mon, int x, int y, int size, bool mirror, bool stone)

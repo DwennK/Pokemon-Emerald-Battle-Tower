@@ -1,5 +1,4 @@
 #include "global.h"
-#include "ebt_coast.h"
 #include "graphics.h"
 #include "palette.h"
 #include "util.h"
@@ -587,11 +586,6 @@ void InitSecondaryTilesetAnimation(void)
 void UpdateTilesetAnimations(void)
 {
     ResetTilesetAnimBuffer();
-    if (EbtOnCoast())
-    {
-        EbtAnimateCoast(AppendTilesetAnimToBuffer);
-        return;
-    }
     if (++sPrimaryTilesetAnimCounter >= sPrimaryTilesetAnimCounterMax)
         sPrimaryTilesetAnimCounter = 0;
     if (++sSecondaryTilesetAnimCounter >= sSecondaryTilesetAnimCounterMax)

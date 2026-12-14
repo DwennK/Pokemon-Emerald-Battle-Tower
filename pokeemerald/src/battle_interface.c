@@ -1,5 +1,4 @@
 #include "global.h"
-#include "ebt_language.h"
 #include "battle.h"
 #include "pokemon.h"
 #include "battle_controllers.h"
@@ -973,7 +972,7 @@ u8 CreateSafariPlayerHealthboxSprites(void)
 
 static const u8 *GetHealthboxElementGfxPtr(u8 elementId)
 {
-    return EbtHealthBadge(elementId, gHealthboxElementsGfxTable[elementId]);
+    return gHealthboxElementsGfxTable[elementId];
 }
 
 // Syncs the position of healthbar accordingly with the healthbox.
@@ -1111,16 +1110,8 @@ static void UpdateLvlInHealthbox(u8 healthboxSpriteId, u8 lvl)
     u32 xPos;
     u8 *objVram;
 
-    if (EbtFrenchBattle())
-    {
-        text[0] = CHAR_N;
-        text[1] = CHAR_PERIOD;
-    }
-    else
-    {
-        text[0] = CHAR_EXTRA_SYMBOL;
-        text[1] = CHAR_LV_2;
-    }
+    text[0] = CHAR_EXTRA_SYMBOL;
+    text[1] = CHAR_LV_2;
 
     objVram = ConvertIntToDecimalStringN(text + 2, lvl, STR_CONV_MODE_LEFT_ALIGN, 3);
     xPos = 5 * (3 - (objVram - (text + 2)));
@@ -2250,21 +2241,11 @@ s32 MoveBattleBar(u8 battler, u8 healthboxSpriteId, u8 whichBar, u8 unused)
 
     if (whichBar == HEALTH_BAR) // health bar
     {
-        u8 ticks = EbtTempo();
-        // Retain the final visible value for one frame, including fractional
-        // bars at low levels. Submit only the last group of tiles to VRAM.
-        currentBarValue = -1;
-        do
-        {
-            s32 value = CalcNewBarValue(gBattleSpritesDataPtr->battleBars[battler].maxValue,
-                        gBattleSpritesDataPtr->battleBars[battler].oldValue,
-                        gBattleSpritesDataPtr->battleBars[battler].receivedValue,
-                        &gBattleSpritesDataPtr->battleBars[battler].currValue,
-                        B_HEALTHBAR_PIXELS / 8, 1);
-            if (value == -1)
-                break;
-            currentBarValue = value;
-        } while (--ticks);
+        currentBarValue = CalcNewBarValue(gBattleSpritesDataPtr->battleBars[battler].maxValue,
+                    gBattleSpritesDataPtr->battleBars[battler].oldValue,
+                    gBattleSpritesDataPtr->battleBars[battler].receivedValue,
+                    &gBattleSpritesDataPtr->battleBars[battler].currValue,
+                    B_HEALTHBAR_PIXELS / 8, 1);
     }
     else // exp bar
     {

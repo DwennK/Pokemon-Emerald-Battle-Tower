@@ -1,5 +1,4 @@
 #include "global.h"
-#include "ebt_event.h"
 #include "battle.h"
 #include "battle_anim.h"
 #include "decompress.h"
@@ -922,7 +921,7 @@ static void SpriteCB_PlayerMonSendOut_1(struct Sprite *sprite)
 
 #define HIBYTE(x) (((x) >> 8) & 0xFF)
 
-static void StepThrowArc(struct Sprite *sprite)
+static void SpriteCB_PlayerMonSendOut_2(struct Sprite *sprite)
 {
     u32 r6;
     u32 r7;
@@ -980,16 +979,6 @@ static void StepThrowArc(struct Sprite *sprite)
 
 #undef HIBYTE
 
-static void SpriteCB_PlayerMonSendOut_2(struct Sprite *sprite)
-{
-    // Traverse the same ballistic arc. When it ends, the release, cry and
-    // palette tasks start on a subsequent frame at their native timing.
-    u8 steps = EbtTempo();
-    do
-        StepThrowArc(sprite);
-    while (sprite->callback == SpriteCB_PlayerMonSendOut_2 && --steps);
-}
-
 static void SpriteCB_ReleaseMon2FromBall(struct Sprite *sprite)
 {
     if (sprite->data[0]++ > 24)
@@ -1001,7 +990,7 @@ static void SpriteCB_ReleaseMon2FromBall(struct Sprite *sprite)
 
 static void SpriteCB_OpponentMonSendOut(struct Sprite *sprite)
 {
-    sprite->data[0] += EbtTempo();
+    sprite->data[0]++;
     if (sprite->data[0] > 15)
     {
         sprite->data[0] = 0;
@@ -1282,17 +1271,10 @@ static void SpriteCB_HealthboxSlideInDelayed(struct Sprite *sprite)
 
 static void SpriteCB_HealthboxSlideIn(struct Sprite *sprite)
 {
-    u8 steps = EbtTempo();
-    do
-    {
-        sprite->x2 -= sprite->sSpeedX;
-        sprite->y2 -= sprite->sSpeedY;
-        if (sprite->x2 == 0 && sprite->y2 == 0)
-        {
-            sprite->callback = SpriteCallbackDummy;
-            break;
-        }
-    } while (--steps);
+    sprite->x2 -= sprite->sSpeedX;
+    sprite->y2 -= sprite->sSpeedY;
+    if (sprite->x2 == 0 && sprite->y2 == 0)
+        sprite->callback = SpriteCallbackDummy;
 }
 
 #undef sSpeedX

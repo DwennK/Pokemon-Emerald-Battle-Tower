@@ -1,5 +1,4 @@
 #include "global.h"
-#include "ebt_event.h"
 #include "battle.h"
 #include "battle_message.h"
 #include "battle_anim.h"
@@ -2168,7 +2167,7 @@ static void Cmd_waitmessage(void)
         else
         {
             u16 toWait = T2_READ_16(gBattlescriptCurrInstr + 1);
-            if ((gPauseCounterBattle += EbtTempo()) >= toWait)
+            if (++gPauseCounterBattle >= toWait)
             {
                 gPauseCounterBattle = 0;
                 gBattlescriptCurrInstr += 3;
@@ -3917,7 +3916,7 @@ static void Cmd_pause(void)
     if (gBattleControllerExecFlags == 0)
     {
         u16 value = T2_READ_16(gBattlescriptCurrInstr + 1);
-        if ((gPauseCounterBattle += EbtTempo()) >= value)
+        if (++gPauseCounterBattle >= value)
         {
             gPauseCounterBattle = 0;
             gBattlescriptCurrInstr += 3;

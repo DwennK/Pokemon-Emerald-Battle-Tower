@@ -1,5 +1,4 @@
 #include "global.h"
-#include "ebt.h"
 #include "battle_setup.h"
 #include "bike.h"
 #include "coord_event_weather.h"
@@ -141,12 +140,6 @@ int ProcessPlayerFieldInput(struct FieldInput *input)
     gSpecialVar_LastTalked = LOCALID_NONE;
     gSelectedObjectEvent = 0;
 
-    if (EbtSuspended())
-    {
-        ScriptContext_SetupScript(Ebt_EventScript_Resume);
-        return TRUE;
-    }
-
     playerDirection = GetPlayerFacingDirection();
     GetPlayerPosition(&position);
     metatileBehavior = MapGridGetMetatileBehaviorAt(position.x, position.y);
@@ -189,14 +182,11 @@ int ProcessPlayerFieldInput(struct FieldInput *input)
     if (input->pressedStartButton)
     {
         PlaySE(SE_WIN_OPEN);
-        ScriptContext_SetupScript(Ebt_EventScript_Menu);
+        ShowStartMenu();
         return TRUE;
     }
-    if (input->pressedSelectButton)
-    {
-        ScriptContext_SetupScript(Ebt_EventScript_Rental);
+    if (input->pressedSelectButton && UseRegisteredKeyItemOnField() == TRUE)
         return TRUE;
-    }
 
     return FALSE;
 }
@@ -256,10 +246,6 @@ static const u8 *GetInteractionScript(struct MapPosition *position, u8 metatileB
     script = GetInteractedBackgroundEventScript(position, metatileBehavior, direction);
     if (script != NULL)
         return script;
-
-    // On the island, only explicit signs and NPCs offer interactions.
-    if (gSaveBlock1Ptr->location.mapGroup == MAP_GROUP(MAP_EBT_ISLAND))
-        return NULL;
 
     script = GetInteractedMetatileScript(position, metatileBehavior, direction);
     if (script != NULL)
@@ -500,8 +486,6 @@ static bool8 TryStartStepBasedScript(struct MapPosition *position, u16 metatileB
         return TRUE;
     if (TryStartWarpEventScript(position, metatileBehavior) == TRUE)
         return TRUE;
-    if (gSaveBlock1Ptr->location.mapGroup == MAP_GROUP(MAP_EBT_ISLAND))
-        return FALSE;
     if (TryStartMiscWalkingScripts(metatileBehavior) == TRUE)
         return TRUE;
     if (TryStartStepCountScript(metatileBehavior) == TRUE)

@@ -3,7 +3,8 @@ from pathlib import Path
 import re
 
 ROOT = Path(__file__).resolve().parents[1]
-GAME = ROOT / "pokeemerald"
+GAME = ROOT / "game"
+SOURCE = GAME / "data/ebt/source"
 OUT = GAME / "src/data/ebt"
 
 
@@ -37,7 +38,7 @@ def field(src, name, default=None):
 def write(name, body):
     path = OUT / name
     path.parent.mkdir(parents=True, exist_ok=True)
-    s = "// Generated from project data. Edit the sources under data/ and tools/.\n" + body + "\n"
+    s = "// Generated from project data. Edit the sources under game/data/ebt/source/ and tools/.\n" + body + "\n"
     if not path.exists() or path.read_text() != s:
         path.write_text(s)
 
@@ -96,7 +97,7 @@ def talents(key):
 
 
 def rows(name):
-    for line in (ROOT / "data" / name).read_text().splitlines():
+    for line in (SOURCE / name).read_text().splitlines():
         content = line.partition("#")[0].strip()
         if content:
             yield content

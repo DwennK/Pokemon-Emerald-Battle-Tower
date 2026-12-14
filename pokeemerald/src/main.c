@@ -1,6 +1,5 @@
 #include "global.h"
 #include "crt0.h"
-#include "ebt.h"
 #include "malloc.h"
 #include "link.h"
 #include "link_rfu.h"
@@ -116,7 +115,8 @@ void AgbMain(void)
 
     gSoftResetDisabled = FALSE;
 
-    // EBT presents a read-only error screen if Flash is unavailable.
+    if (gFlashMemoryPresent != TRUE)
+        SetMainCallback2(NULL);
 
     gLinkTransferringData = FALSE;
     sUnusedVar = 0xFC0;
@@ -180,7 +180,7 @@ static void InitMainCallbacks(void)
     gTrainerHillVBlankCounter = NULL;
     gMain.vblankCounter2 = 0;
     gMain.callback1 = NULL;
-    SetMainCallback2(CB2_EbtBoot);
+    SetMainCallback2(CB2_InitCopyrightScreenAfterBootup);
     gSaveBlock2Ptr = &gSaveblock2.block;
     gPokemonStoragePtr = &gPokemonStorage.block;
 }

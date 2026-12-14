@@ -9,7 +9,7 @@ import json
 import struct
 
 ROOT = Path(__file__).resolve().parents[1]
-DATA = ROOT / "pokeemerald/data"
+DATA = ROOT / "game/data"
 W, H, SEAM = 105, 56, 58
 DOCK = (47, 39)
 DOORS = [(19,20,'RECEPTION'),(30,20,'STADIUM'),(45,20,'SELECTION'),(8,19,'SEVIPER'),

@@ -1,19 +1,21 @@
 """Rebuild the working tree in a disposable directory, offline.
 
-The local installation of agbcc is the only ignored input. Keep the reference
-cartridge, private campaigns, emulator binaries and all save data out of it.
+Only agbcc is added to the build inputs. Optional mGBA checks use the local
+runner after compilation, with disposable saves and no reference tree.
 """
+from argparse import ArgumentParser
 from hashlib import sha256
 from pathlib import Path
 import os
 import shutil
 import subprocess
+import sys
 import tempfile
 
 
 ROOT = Path(__file__).resolve().parents[1]
-AGBCC = Path('pokeemerald/tools/agbcc')
-ROM = Path('pokeemerald/emerald_battle_tower.gba')
+AGBCC = Path('game/tools/agbcc')
+ROM = Path('dist/emerald_battle_tower.gba')
 
 
 def cartridge(path):
@@ -24,7 +26,7 @@ def cartridge(path):
         raise ValueError(f'Invalid GBA checksum in {path}')
     if data[0xa0:0xac].rstrip(b'\0') != b'EMERALD BT' or b'FLASH1M_V' not in data:
         raise ValueError(f'Unexpected title or missing 1 Mbit Flash driver in {path}')
-    coast = path.parent / 'data/ebt/coast'
+    coast = path.parents[1] / 'game/data/ebt/coast'
     banks = ['confetti.bin'] + [f'{route}.{kind}.bin' for route in ('sun', 'moon')
                                 for kind in ('tiles', 'pal', 'index')]
     for name in banks:
@@ -35,7 +37,7 @@ def cartridge(path):
 
 def copy_sources(destination):
     paths = subprocess.check_output(
-        ['git', 'ls-files', '-co', '--exclude-standard', '-z'], cwd=ROOT
+        ['git', 'ls-files', '-co', '--exclude-standard', '-z', '--', 'Makefile', 'game', 'tests', 'tools'], cwd=ROOT
     )
     count = 0
     for name in set(paths.split(b'\0')) - {b''}:
@@ -46,7 +48,7 @@ def copy_sources(destination):
         if source.is_symlink() or rel.is_absolute() or '..' in rel.parts:
             raise ValueError(f'Unexpected source path {rel}')
         # The base's three small multiboot payloads are linked as data.
-        multiboot = rel.match('pokeemerald/data/mb_*.gba')
+        multiboot = rel.match('game/data/mb_*.gba')
         if (rel.suffix in ('.gba', '.sav', '.elf') and not multiboot) or rel.parts[0] == '.local':
             raise ValueError(f'Unexpected local artifact {rel}')
         target = destination / rel
@@ -57,7 +59,7 @@ def copy_sources(destination):
     print(f'{count} source files plus local agbcc', flush=True)
 
 
-def verify():
+def verify(mgba):
     expected = cartridge(ROOT / ROM)
     digest = sha256(expected).hexdigest()
     print(f'Expected SHA-256 {digest}', flush=True)
@@ -66,13 +68,15 @@ def verify():
     with tempfile.TemporaryDirectory(prefix='rebuild-', dir=scratch) as tmp:
         directory = Path(tmp)
         copy_sources(directory)
+        if (directory / "pokeemerald").exists():
+            raise ValueError("Reference tree in isolated build")
         for cmd in (['make', '-j6', 'game'], ['make', 'coast'], ['make', '-j6', 'game']):
             print('Running', *cmd, flush=True)
             subprocess.run(cmd, cwd=directory, check=True)
             if cmd[-1] == 'coast':
                 for rel in ('data/ebt/coast', 'data/layouts/EbtIsland',
                             'data/layouts/EbtEast', 'data/maps/EbtIsland', 'data/maps/EbtEast'):
-                    for generated in (directory / 'pokeemerald' / rel).iterdir():
+                    for generated in (directory / 'game' / rel).iterdir():
                         if generated.suffix in ('.bin', '.json'):
                             if generated.read_bytes() != (ROOT / generated.relative_to(directory)).read_bytes():
                                 raise ValueError(f'Changed coastal resource {generated.name}')
@@ -81,8 +85,18 @@ def verify():
             if actual != expected:
                 raise ValueError(f'Rebuilt cartridge differs, SHA-256 {sha256(actual).hexdigest()}')
             print(f'Identical cartridge, SHA-256 {digest}', flush=True)
+        if mgba:
+            env = os.environ.copy()
+            env.pop('EBT_QUALIFIED_ROM', None)
+            env['EBT_QUALIFIED_RUNNER'] = str(ROOT / '.local/runner')
+            (directory / '.local').mkdir(exist_ok=True)
+            for script in ('island.py', 'outcomes.py'):
+                subprocess.run([sys.executable, 'tests/' + script], cwd=directory,
+                               env=env, check=True)
     print('PASS clean tree, regenerated coast, embedded graphics, GBA header, Flash and cartridge')
 
 
 if __name__ == '__main__':
-    verify()
+    parser = ArgumentParser(description=__doc__)
+    parser.add_argument('--mgba', action='store_true', help='Test the isolated ROM with .local/runner')
+    verify(parser.parse_args().mgba)

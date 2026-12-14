@@ -540,13 +540,3 @@ gSpecials::
 	def_special RemoveRecordsWindow
 	def_special CloseDeptStoreElevatorWindow
 	def_special TrySetBattleTowerLinkType
-	def_special EbtLanguage
-	def_special EbtSupport
-	def_special EbtOpenMenu, waitstate=1
-	def_special EbtOpenRental, waitstate=1
-	def_special EbtOpenGear, waitstate=1
-	def_special EbtOpenCups, waitstate=1
-	def_special EbtOpenFree, waitstate=1
-	def_special EbtOpenRecords, waitstate=1
-	def_special EbtOpenTower, waitstate=1
-	def_special EbtOpenFang, waitstate=1

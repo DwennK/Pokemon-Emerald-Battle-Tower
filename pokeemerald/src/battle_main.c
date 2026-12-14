@@ -1,5 +1,4 @@
 #include "global.h"
-#include "ebt_event.h"
 #include "battle.h"
 #include "battle_anim.h"
 #include "battle_ai_script_commands.h"
@@ -670,7 +669,7 @@ static void CB2_InitBattleInternal(void)
     gBattle_BG3_X = 0;
     gBattle_BG3_Y = 0;
 
-    gBattleEnvironment = EbtInBattle() ? EbtEnvironment() : BattleSetup_GetEnvironmentId();
+    gBattleEnvironment = BattleSetup_GetEnvironmentId();
     if (gBattleTypeFlags & BATTLE_TYPE_RECORDED)
         gBattleEnvironment = BATTLE_ENVIRONMENT_BUILDING;
 
@@ -2103,7 +2102,6 @@ void VBlankCB_Battle(void)
     LoadOam();
     ProcessSpriteCopyRequests();
     TransferPlttBuffer();
-    EbtAnimateArena();
     ScanlineEffect_InitHBlankDmaTransfer();
 }
 
