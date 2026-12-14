@@ -1,4 +1,5 @@
 #include "global.h"
+#include "ebt_settings.h"
 #include "ebt.h"
 #include "constants/characters.h"
 #include "agb_flash.h"
@@ -1227,7 +1228,7 @@ u8 EbtCheckFlash(void)
     for (i = SECTOR_ID_HOF_1; i < SECTORS_COUNT; i++)
     {
         ReadFlashSector(i, s);
-        if (!EbtErased(s))
+        if (i >= SECTOR_ID_TRAINER_HILL ? !EbtOptionsSector(s->data) : !EbtErased(s))
             return SAVE_STATUS_CORRUPT;
     }
     sCheckedGeneration = best;

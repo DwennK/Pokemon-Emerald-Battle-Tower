@@ -1,4 +1,6 @@
 #include "global.h"
+#include "ebt_settings.h"
+#include "field_message_box.h"
 #include "ebt_event.h"
 #include "battle.h"
 #include "battle_main.h"
@@ -321,20 +323,34 @@ bool16 AddTextPrinter(struct TextPrinterTemplate *printerTemplate, u8 speed, Tex
 // A battle message can consume several glyph or delay ticks per frame.
 // Never advance a prompt, scroll or sound wait twice for one pad sample.
 // Batch the VRAM copy even if the last tick does not draw a glyph.
-static u16 PrintBattleMessage(struct TextPrinter *printer)
+static u16 PrintMessage(struct TextPrinter *printer, bool8 field)
 {
-    u8 ticks = EbtTempo();
+    u16 ticks = field ? 1 : EbtTempo();
     bool8 dirty = FALSE;
+    u8 speed = printer->textSpeed;
     u16 command;
+    // Stop at the first prompt. The input that revealed this page cannot
+    // acknowledge it as well, even on the fastest preset.
+    if (printer->state == RENDER_STATE_HANDLE_CHAR)
+    {
+        if ((field && (PREF(DIALOG) == 3 || JOY_NEW(A_BUTTON) || JOY_HELD(B_BUTTON)))
+         || (!field && PREF(BATTLE_TEXT) == 2))
+        {
+            ticks = 512;
+            printer->delayCounter = 0;
+            printer->textSpeed = 0;
+        }
+    }
     do
     {
         command = RenderFont(printer);
         if (command == RENDER_PRINT)
             dirty = TRUE;
-        if (command == RENDER_FINISH
+        if (command == RENDER_FINISH || (ticks > 4 && printer->state != RENDER_STATE_HANDLE_CHAR)
          || (printer->state != RENDER_STATE_HANDLE_CHAR && printer->state != RENDER_STATE_PAUSE))
             break;
     } while (--ticks);
+    printer->textSpeed = speed;
     if (dirty && command != RENDER_PRINT)
         CopyWindowToVram(printer->printerTemplate.windowId, COPYWIN_GFX);
     return command;
@@ -352,7 +368,9 @@ void RunTextPrinters(void)
             {
                 u16 renderCmd;
                 if (i == B_WIN_MSG && gMain.callback2 == BattleMainCB2 && sTextPrinters[i].callback == NULL)
-                    renderCmd = PrintBattleMessage(&sTextPrinters[i]);
+                    renderCmd = PrintMessage(&sTextPrinters[i], FALSE);
+                else if (i == 0 && GetFieldMessageBoxMode() == FIELD_MESSAGE_BOX_NORMAL && !gMain.inBattle)
+                    renderCmd = PrintMessage(&sTextPrinters[i], TRUE);
                 else
                     renderCmd = RenderFont(&sTextPrinters[i]);
                 switch (renderCmd)
@@ -894,7 +912,8 @@ bool16 TextPrinterWaitWithDownArrow(struct TextPrinter *textPrinter)
     else
     {
         TextPrinterDrawDownArrow(textPrinter);
-        if (JOY_NEW(A_BUTTON | B_BUTTON))
+        if (JOY_NEW(A_BUTTON | B_BUTTON)
+         || (!gMain.inBattle && GetFieldMessageBoxMode() == FIELD_MESSAGE_BOX_NORMAL && JOY_REPEAT(B_BUTTON)))
         {
             result = TRUE;
             PlaySE(SE_SELECT);
@@ -1209,8 +1228,10 @@ static u16 RenderText(struct TextPrinter *textPrinter)
     case RENDER_STATE_SCROLL:
         if (textPrinter->scrollDistance)
         {
-            int scrollSpeed = GetPlayerTextSpeed();
+            int scrollSpeed = gMain.inBattle ? GetPlayerTextSpeed() : min(PREF(DIALOG),OPTIONS_TEXT_SPEED_FAST);
             int speed = sWindowVerticalScrollSpeeds[scrollSpeed];
+            if (!gMain.inBattle && (PREF(DIALOG) == 3 || JOY_HELD(B_BUTTON)))
+                speed = textPrinter->scrollDistance;
             if (textPrinter->scrollDistance < speed)
             {
                 ScrollWindow(textPrinter->printerTemplate.windowId, 0, textPrinter->scrollDistance, PIXEL_FILL(textPrinter->printerTemplate.bgColor));

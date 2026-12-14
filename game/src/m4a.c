@@ -1,4 +1,5 @@
 #include "global.h"
+#include "ebt_settings.h"
 #include "gba/m4a_internal.h"
 
 extern const u8 gCgb3Vol[];
@@ -762,6 +763,19 @@ void FadeOutBody(struct MusicPlayerInfo *mplayInfo)
     }
 }
 
+// Refresh current voices without overwriting the engine's fade and ducking gains.
+void EbtRefreshMix(void)
+{
+    int i, j;
+    for (i = 0; i < 4 + MAX_POKEMON_CRIES; i++)
+    {
+        struct MusicPlayerInfo *player = i < 4 ? gMPlayTable[i].info : &gPokemonCryMusicPlayers[i-4];
+        for (j = 0; j < player->trackCount; j++)
+            if (player->tracks[j].flags & MPT_FLG_EXIST)
+                player->tracks[j].flags |= MPT_FLG_VOLCHG;
+    }
+}
+
 void TrkVolPitSet(struct MusicPlayerInfo *mplayInfo, struct MusicPlayerTrack *track)
 {
     if (track->flags & MPT_FLG_VOLSET)
@@ -773,6 +787,13 @@ void TrkVolPitSet(struct MusicPlayerInfo *mplayInfo, struct MusicPlayerTrack *tr
 
         if (track->modT == 1)
             x = (u32)(x * (track->modM + 128)) >> 7;
+
+        if (mplayInfo == &gMPlayInfo_BGM)
+            x = (x * gEbtGain[0]) >> 7;
+        else if (mplayInfo == &gMPlayInfo_SE1 || mplayInfo == &gMPlayInfo_SE2 || mplayInfo == &gMPlayInfo_SE3)
+            x = (x * gEbtGain[1]) >> 7;
+        else
+            x = (x * gEbtGain[2]) >> 7;
 
         y = 2 * track->pan + track->panX;
 
@@ -919,6 +940,10 @@ void CgbModVol(struct CgbChannel *chan)
     }
 
     chan->sustainGoal = (chan->envelopeGoal * chan->sustain + 15) >> 4;
+    // A zero envelope can still click when a PSG voice retriggers.
+    // Disconnect silent voices from both speakers without stopping the song.
+    if (!chan->leftVolume && !chan->rightVolume)
+        chan->pan = 0;
     chan->pan &= chan->panMask;
 }
 

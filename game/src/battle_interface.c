@@ -1,4 +1,5 @@
 #include "global.h"
+#include "ebt_settings.h"
 #include "ebt_language.h"
 #include "battle.h"
 #include "pokemon.h"
@@ -2250,7 +2251,7 @@ s32 MoveBattleBar(u8 battler, u8 healthboxSpriteId, u8 whichBar, u8 unused)
 
     if (whichBar == HEALTH_BAR) // health bar
     {
-        u8 ticks = EbtTempo();
+        u16 ticks = PREF(HP) == 2 ? 1024 : PREF(HP) ? 4 : 1;
         // Retain the final visible value for one frame, including fractional
         // bars at low levels. Submit only the last group of tiles to VRAM.
         currentBarValue = -1;

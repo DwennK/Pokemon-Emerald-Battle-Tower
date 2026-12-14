@@ -1,4 +1,5 @@
 #include "global.h"
+#include "ebt_settings.h"
 #include "battle.h"
 #include "battle_controllers.h"
 #include "battle_ai_script_commands.h"
@@ -1097,7 +1098,12 @@ void HandleLowHpMusicChange(struct Pokemon *mon, u8 battler)
         if (!gBattleSpritesDataPtr->battlerData[battler].lowHpSong)
         {
             if (!gBattleSpritesDataPtr->battlerData[BATTLE_PARTNER(battler)].lowHpSong)
-                PlaySE(SE_LOW_HEALTH);
+            {
+                if (PREF(ALERT) == 0)
+                    PlaySE(SE_LOW_HEALTH);
+                else if (PREF(ALERT) == 1)
+                    PlaySE(SE_PIN);
+            }
             gBattleSpritesDataPtr->battlerData[battler].lowHpSong = 1;
         }
     }

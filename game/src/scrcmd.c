@@ -1321,7 +1321,7 @@ bool8 ScrCmd_closemessage(struct ScriptContext *ctx)
 
 static bool8 WaitForAorBPress(void)
 {
-    if (JOY_NEW(A_BUTTON))
+    if (JOY_NEW(A_BUTTON) || JOY_REPEAT(B_BUTTON))
         return TRUE;
     if (JOY_NEW(B_BUTTON))
         return TRUE;

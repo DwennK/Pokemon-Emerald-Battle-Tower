@@ -49,7 +49,7 @@ def check_run():
         path = output / str(result)
         path.mkdir()
         with tempfile.TemporaryDirectory(dir=path) as temp, closing(Journey(Path(temp),path)) as game:
-            game.inputs(BOOT + (' s 24 d a b 45 ' if result!=4 else ' ') + STADIUM)
+            game.inputs(BOOT + (' s 24 a 64 y d d a b 190 ' if result!=4 else ' ') + STADIUM)
             game.capture('registration')
             game.enter(team)
             game.capture('brief')
@@ -57,6 +57,9 @@ def check_run():
                 preview(game)
             else:
                 game.order(order)
+            if result == 3:
+                # The settings detour changes the timer. Start the double KO on a fixed frame.
+                game.inputs('1')
             game.begin()
             if result==4:
                 actual = forfeit(game,True)

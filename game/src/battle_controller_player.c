@@ -1,4 +1,5 @@
 #include "global.h"
+#include "ebt_settings.h"
 #include "ebt_language.h"
 #include "battle.h"
 #include "battle_anim.h"
@@ -2620,6 +2621,8 @@ static void PlayerHandleChooseMove(void)
     }
     else
     {
+        if (!PREF(CURSOR))
+            gMoveSelectionCursor[gActiveBattler] = 0;
         InitMoveSelectionsVarsAndStrings();
         gBattlerControllerFuncs[gActiveBattler] = HandleChooseMoveAfterDma3;
     }
@@ -3017,7 +3020,7 @@ static void PlayerHandleDrawPartyStatusSummary(void)
 
 static void EndDrawPartyStatusSummary(void)
 {
-    if (gBattleSpritesDataPtr->healthBoxesData[gActiveBattler].partyStatusDelayTimer++ >= 93 / EbtTempo())
+    if (gBattleSpritesDataPtr->healthBoxesData[gActiveBattler].partyStatusDelayTimer++ >= (PREF(INTRO) ? 9 : 93 / EbtTempo()))
     {
         gBattleSpritesDataPtr->healthBoxesData[gActiveBattler].partyStatusDelayTimer = 0;
         PlayerBufferExecCompleted();

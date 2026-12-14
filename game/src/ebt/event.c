@@ -1,4 +1,5 @@
 #include "global.h"
+#include "ebt_settings.h"
 #include "ebt_event.h"
 #include "ebt_ui.h"
 #include "ebt_archive.h"
@@ -24,6 +25,11 @@ static void DrawBrief(void)
     }
     else
         UiPrint(93, 80, I_ICE, EbtText(ET_VENUE_FIRST + SERIES.arena));
+    if (PREF(HINT))
+    {
+        static const u8 settings[][23] = {_("SELECT  Paramètres"),_("SELECT  Settings")};
+        UiRight(228,93,I_SAND,settings[EBT_LANGUAGE]);
+    }
     UiCard(5, 107, 230, 32, I_ROW);
     UiFit(11, 115, 219, I_WHITE, r->intro[EBT_LANGUAGE]);
 }

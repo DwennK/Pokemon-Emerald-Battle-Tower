@@ -62,7 +62,7 @@ def settings(game,source,lang,night):
     else:
         game.inputs(BOOT)
     if game.state()['lang']!=lang:
-        game.inputs('s 22 a b 45')
+        game.inputs('s 24 a 64 d d a b 190')
     check(game.state()['lang']==lang,'settings')
 
 

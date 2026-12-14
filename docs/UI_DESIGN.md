@@ -28,7 +28,7 @@ Dans les menus sportifs, le curseur est doré avec une flèche. Les choix du tri
 | Aperçu | Deux groupes de six, trois numéros de sélection, total et plafond | Examiner les deux camps, corriger, confirmer puis lancer le VS |
 | Résultat | Issue, K.O., crédits, prochaine manche | Présenter le gain, confirmer la revanche ou suspendre à une étape autorisée |
 | Finale | Composition gagnante, trophée, records et déblocage | Cérémonie puis retour à l’île, ou fin et générique selon le défi |
-| Paramètres | Langue, vitesse, animations et son | Changer la langue sans perdre le contexte, aperçu des options et retour sûr |
+| Paramètres | Jeu, Combat, Audio, Affichage | L/R par onglet, aperçu des textes et du cadre, SELECT pour écouter, B ou START pour enregistrer et revenir |
 
 ## Catalogue et fiche
 

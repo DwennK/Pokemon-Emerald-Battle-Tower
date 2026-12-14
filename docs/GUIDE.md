@@ -8,6 +8,31 @@ Ouvre `dist/emerald_battle_tower.gba` dans mGBA. Appuie sur **START** à l’éc
 
 **Sauvegarde avant de fermer le jeu.** Sur l’île, ouvre **START → Sauvegarder** et confirme. Attends le message de réussite. La sauvegarde est manuelle. Conserve le fichier `.sav` associé à cette ROM. Si un fichier est signalé comme incompatible, mets-en une copie à l’abri avant de commencer avec un fichier vierge.
 
+## Régler le jeu
+
+Ouvre **START → Paramètres** sur l’île ou appuie sur **SELECT** au titre ou à la présentation du rival. Passe d’un onglet à l’autre avec **L/R**. Haut et bas choisissent une ligne, gauche et droite changent sa valeur. **B** ou **START** enregistre les réglages modifiés et revient au jeu. Ta progression se sauvegarde toujours manuellement.
+
+| Jeu | Combat |
+|:---:|:---:|
+| ![Jeu](guide/parametres.png) | ![Combat](guide/parametres-combat.png) |
+| **Audio** | **Affichage** |
+| ![Audio](guide/parametres-audio.png) | ![Affichage](guide/parametres-affichage.png) |
+
+| Profil | Dialogues | Texte de combat | Vitesse | Intro | Barre de PV | Attaques |
+|---|---|---|---|---|---|---|
+| **Classique** par défaut | Rapide | Rapide | ×1 | Complète | Normale | Animées |
+| Rapide | Instantané | Instantané | ×2 | Courte | Rapide | Animées |
+| Turbo | Instantané | Instantané | ×4 | Courte | Instantanée | Sans animation |
+
+Les trois profils réinitialisent le curseur des attaques et gardent l’alerte sonore continue à PV bas. Turbo raccourcit aussi les annonces et les transitions. Tu peux régler chaque option séparément, y compris choisir ×3. **Personnel** indique une combinaison personnalisée. Le rythme de combat laisse les commandes et la musique à leur cadence habituelle.
+
+- **Jeu** propose quatre vitesses de dialogue. Appuie sur A pour compléter le texte en cours ou maintiens B pour accélérer la lecture. B inverse aussi l’allure choisie sur l’île. La liste des locations peut retenir ta position et se trier par numéro, nom, type ou niveau.
+- **Combat** permet aussi de modifier la confirmation d’abandon, les secousses et les flashs.
+- **Audio** sépare volume général, musique, effets et cris. Appuie sur SELECT pour écouter un extrait. Choisis le mode automatique, aléatoire ou l’un des six morceaux de combat.
+- **Affichage** propose cinq thèmes et vingt cadres de dialogue. La remise à zéro demande confirmation et garde ta langue et ta progression.
+
+**Avant de changer de ROM**, conserve une copie de ton ancien fichier `.sav` si tu veux pouvoir revenir à la version précédente. Elle exigeait que les deux secteurs utilisés pour les réglages soient vierges.
+
 ## Ton premier match
 
 1. **Rejoins le stade.** Remonte le quai, contourne la fontaine Milobellus par la gauche, puis suis la promenade vers le nord-ouest jusqu’aux supporters. Tu cours automatiquement. Maintiens B pour marcher et utilise A pour parler au guichet.
@@ -66,6 +91,6 @@ Au **dojo**, choisis un réglage avec haut ou bas, puis modifie-le avec gauche o
 
 À la **galerie**, L et R parcourent les vingt épreuves. A ouvre les statistiques du parcours. Une fois Lune débloquée, utilise gauche ou droite sur les statistiques pour consulter l’autre parcours. B retourne aux records de chaque épreuve. Cette consultation laisse ton parcours de jeu inchangé.
 
-**Rythme et langue.** START sur l’île donne accès à la langue, au son, aux animations et à la vitesse de combat. Les réglages ×1 à ×4 raccourcissent les textes et certains délais. Les commandes et la musique gardent leur cadence. Les animations d’attaque se désactivent séparément. Pense à enregistrer tes réglages.
+**Rythme et langue.** Consulte [Régler le jeu](#régler-le-jeu) pour les profils, les commandes et les préférences audio.
 
 [Les quatre règlements](COMPETITION_RULES.md) · [Les locations et les objets](RENTAL_SYSTEM.md) · [Retour au projet](../README.md)

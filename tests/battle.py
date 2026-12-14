@@ -310,7 +310,7 @@ def demo():
     output = Path(tempfile.mkdtemp(prefix='battle-',dir=ROOT/'.local'))
     print(output,flush=True)
     with tempfile.TemporaryDirectory(dir=output) as temp, closing(Journey(Path(temp),output)) as game:
-        game.inputs(BOOT + ' s 24 d a b 45 ' + STADIUM)
+        game.inputs(BOOT + ' s 24 a 64 y d d a b 190 ' + STADIUM)
         game.capture('cup')
         game.enter(PILOT)
         game.capture('brief')

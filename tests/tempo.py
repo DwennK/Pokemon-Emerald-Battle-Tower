@@ -50,14 +50,14 @@ def listen(game, tag):
 
 def test_game(game,ratio,animations,english):
     tag=f"{'en' if english else 'fr'}-{ratio}-{'on' if animations else 'off'}"
-    game.inputs(BOOT+' s 24 '+('a ' if english else '')+'d '+('' if animations else 'a ')+'d d d d d ')
+    game.inputs(BOOT+' s 24 a 64 '+('d d a ' if english else '')+'y '+('' if animations else 'd d a u u '))
     check(pace(game)==1,'default speed')
     game.inputs('l')
     check(pace(game)==4,'wrap left')
     game.inputs('r '*ratio)
     check(pace(game)==ratio,'slot selection')
     game.capture(tag+'-panel')
-    game.inputs('b 45 '+STADIUM)
+    game.inputs('b 190 '+STADIUM)
     game.enter(PILOT)
     game.order([0,3,4])
     begin = frames(game)
@@ -102,7 +102,7 @@ def test_game(game,ratio,animations,english):
 def persistence(output):
     with tempfile.TemporaryDirectory(dir=output) as path:
         with closing(Journey(Path(path),output)) as game:
-            game.inputs(BOOT+' s 24 d a d d d d d l u u u a a 480')
+            game.inputs(BOOT+' s 24 a 64 y l d d a b 190 s 24 d d d a a 480')
             check(pace(game)==4 and game.state()['counter']==1,'speed save')
         with closing(Journey(Path(path),output)) as game:
             game.inputs('205 s a 260 s 24')

@@ -1,4 +1,5 @@
 #include "global.h"
+#include "ebt_settings.h"
 #include "ebt_ui.h"
 #include "ebt_event.h"
 #include "ebt_archive.h"
@@ -29,10 +30,40 @@ static u8 TypeFilter(void)
     return type >= TYPE_MYSTERY ? type + 1 : type;
 }
 
+// Counting sort, with dex number as the stable tie breaker. Unavailable
+// rentals have no level and sort last when showing every species.
+static u8 SortKey(u16 number)
+{
+    const struct EbtSet *set;
+    if (UI.sort == 2)
+        return gSpeciesInfo[gEbtSpecies[number]].types[0];
+    set = EbtGetSet(EBT_ID(UI.rule,number));
+    return set ? set->level : 101;
+}
+
+static void SortList(void)
+{
+    u16 ends[102] = {0};
+    u16 numbers[EBT_DEX];
+    u16 i;
+    for (i = 0; i < UI.count; i++)
+    {
+        numbers[i] = UI.list[i];
+        ends[SortKey(numbers[i])]++;
+    }
+    for (i = 1; i < ARRAY_COUNT(ends); i++)
+        ends[i] += ends[i-1];
+    for (i = UI.count; i; i--)
+    {
+        u16 n = numbers[i-1];
+        UI.list[--ends[SortKey(n)]] = n;
+    }
+}
+
 void UiList(u16 number)
 {
     u16 i;
-    u16 index = UI.sort ? 1 + EBT_LANGUAGE : 0;
+    u16 index = UI.sort == 1 ? 1 + EBT_LANGUAGE : 0;
     u16 best = EBT_DEX + 1;
     UI.count = UI.pos = 0;
     for (i = 0; i < EBT_DEX; i++)
@@ -55,7 +86,21 @@ void UiList(u16 number)
         UI.list[UI.count++] = n;
     }
     if (UI.count)
+    {
         UI.number = UI.list[UI.pos];
+        if (UI.sort >= 2)
+        {
+            SortList();
+            for (i = 0; i < UI.count; i++)
+                if (UI.list[i] == UI.number)
+                    UI.pos = i;
+        }
+        if (!number)
+        {
+            UI.pos = 0;
+            UI.number = UI.list[0];
+        }
+    }
     UiScene(ST_LIST);
 }
 
@@ -63,7 +108,8 @@ void EbtOpenRental(void)
 {
     UI.start = 0;
     UI.target = EBT_ROSTER;
-    UiList(UI.number);
+    UI.sort = PREF(SORT);
+    UiList(PREF(POSITION) && UI.count ? UI.number : 0);
     UiOpen(ST_LIST);
 }
 
@@ -148,7 +194,7 @@ static void DrawFilters(void)
         u8 color = UI.cursor == i ? I_INK : I_MINT;
         UiOption(9, y, 222, UI.cursor == i, EbtText(ids[i]));
         if (i == FILTER_SORT)
-            UiRight(222, y, color, UI.sort ? L(ALPHA) : L(NUMBER));
+            UiRight(222, y, color, EbtSortLabel(UI.sort));
         else if (i == FILTER_TYPE)
             UiRight(222, y, color, UI.filter ? EbtType(TypeFilter()) : L(ALL));
         else if (i == FILTER_VALID)
@@ -395,7 +441,8 @@ static void ListInput(void)
     else if (KEY(SELECT_BUTTON))
     {
         UI.cursor = 0;
-        UI.old = UI.sort | (UI.showAll << 1) | (UI.filter << 3);
+        UI.old = UI.showAll | (UI.filter << 2);
+        UI.step = UI.sort;
         UiScene(ST_FILTER);
     }
     else if (KEY(START_BUTTON))
@@ -417,7 +464,9 @@ static void ListInput(void)
         {
             if (UI.held < 120)
                 UI.held++;
-            if (UI.held > 35 && (UI.held & 3) == 0)
+            if (PREF(SCROLL) == 2 && UI.held > 12 && !(UI.held & 1))
+                delta = (JOY_HELD(DPAD_UP) ? -1 : 1) * (UI.held >= 45 ? 4 : 1);
+            else if (PREF(SCROLL) == 1 && UI.held > 35 && (UI.held & 3) == 0)
                 delta = (JOY_HELD(DPAD_UP) ? -1 : 1) * (UI.held >= 88 ? 3 : 1);
         }
         else
@@ -442,9 +491,9 @@ static void FilterInput(void)
     s8 v = UiVertical(), h = UiHorizontal();
     if (KEY(B_BUTTON))
     {
-        UI.filter = UI.old >> 3;
-        UI.sort = UI.old & 1;
-        UI.showAll = (UI.old >> 1) & 3;
+        UI.filter = UI.old >> 2;
+        UI.sort = UI.step;
+        UI.showAll = UI.old & 3;
         UiScene(ST_LIST);
     }
     else if (KEY(START_BUTTON | SELECT_BUTTON) || (KEY(A_BUTTON) && UI.cursor == FILTER_APPLY))
@@ -459,7 +508,7 @@ static void FilterInput(void)
         if (UI.cursor == FILTER_TYPE)
             UI.filter = UiNext(UI.filter, h ? h : 1, NUMBER_OF_MON_TYPES);
         else if (UI.cursor == FILTER_SORT)
-            UI.sort ^= 1;
+            UI.sort = UiNext(UI.sort, h ? h : 1, 4);
         else if (UI.cursor == FILTER_VALID)
             UI.showAll = UiNext(UI.showAll, h ? h : 1, 3);
         else if (UI.cursor == FILTER_CLEAR && KEY(A_BUTTON))

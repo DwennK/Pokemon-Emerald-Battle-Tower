@@ -1,4 +1,5 @@
 #include "global.h"
+#include "ebt_settings.h"
 #include "ebt_event.h"
 #include "battle.h"
 #include "battle_message.h"
@@ -2140,6 +2141,13 @@ static void Cmd_printstring(void)
     if (gBattleControllerExecFlags == 0)
     {
         u16 var = T2_READ_16(gBattlescriptCurrInstr + 1);
+        if (PREF(BRIEF) && var == STRINGID_RETURNMON)
+        {
+            // The recall is already shown. Always retain the incoming name.
+            gBattleCommunication[MSG_DISPLAY] = 0;
+            gBattlescriptCurrInstr += 3;
+            return;
+        }
         PrepareStringBattle(var, gBattlerAttacker);
         gBattlescriptCurrInstr += 3;
         gBattleCommunication[MSG_DISPLAY] = 1;
@@ -2168,6 +2176,9 @@ static void Cmd_waitmessage(void)
         else
         {
             u16 toWait = T2_READ_16(gBattlescriptCurrInstr + 1);
+            // Keep tactical messages in order, shortening only their dwell.
+            if (PREF(BRIEF) && toWait > 12)
+                toWait = 12;
             if ((gPauseCounterBattle += EbtTempo()) >= toWait)
             {
                 gPauseCounterBattle = 0;

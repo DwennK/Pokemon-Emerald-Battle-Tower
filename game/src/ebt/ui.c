@@ -1,4 +1,5 @@
 #include "global.h"
+#include "ebt_settings.h"
 #include "ebt_ui.h"
 #include "ebt_event.h"
 #include "ebt_archive.h"
@@ -29,6 +30,26 @@ static const u16 sPalette[] = {
     RGB(31,26,17), RGB(31,20,7), RGB(31,31,29), RGB(6,15,20),
     RGB(2,11,13), RGB(31,12,10), RGB(11,7,7), RGB(18,23,26)
 };
+// Palette slots used by the shell. Keep white, dark ink and warnings legible.
+static const u16 sThemes[][7] = {
+    {RGB(1,5,12),RGB(2,9,17),RGB(3,13,21),RGB(2,20,26),RGB(8,28,31),RGB(31,22,8),RGB(2,14,22)},
+    {RGB(1,6,6),RGB(1,9,8),RGB(1,13,10),RGB(2,20,13),RGB(12,31,20),RGB(31,24,9),RGB(2,13,9)},
+    {RGB(3,3,9),RGB(5,5,13),RGB(8,8,17),RGB(13,12,22),RGB(21,20,31),RGB(31,17,22),RGB(7,6,16)},
+    {RGB(6,4,3),RGB(10,7,4),RGB(14,10,5),RGB(22,15,8),RGB(31,24,13),RGB(31,21,6),RGB(12,8,4)}
+};
+
+void EbtApplyTheme(u16 offset)
+{
+    static const u8 slots[] = {I_INK,I_DARK,I_ROW,I_CYAN,I_MINT,I_GOLD,I_BAY};
+    u16 colors[16];
+    u8 i;
+    memcpy(colors,sPalette,sizeof(colors));
+    if (PREF(THEME))
+        for (i = 0; i < ARRAY_COUNT(slots); i++)
+            colors[slots[i]] = sThemes[PREF(THEME)-1][i];
+    LoadPalette(colors,offset,sizeof(colors));
+}
+
 static const struct BgTemplate sBg = {.bg = 0, .mapBaseIndex = 31, .priority = 1};
 static const struct WindowTemplate sWindows[] = {{0, 0, 0, 30, 20, 0, 1}, DUMMY_WIN_TEMPLATE};
 
@@ -87,7 +108,8 @@ static void AnimatePoster(void)
     };
     if (!gPaletteFade.active)
     {
-        gPlttBufferFaded[I_GOLD] = focus[(sGlint++ >> 3) & 7];
+        if (!PREF(THEME) && UI.scene != ST_SETTINGS)
+            gPlttBufferFaded[I_GOLD] = focus[(sGlint++ >> 3) & 7];
         if (sPoster == POSTER_VS && sPeopleCount == 2 && sArrival < ARRAY_COUNT(slide))
         {
             u8 x = slide[sArrival++];
@@ -301,7 +323,7 @@ void UiBegin(const u8 *title, const u8 *right, const u8 *hint)
         UiRight(235, 1, I_MINT, right);
     UiBox(0, 144, 240, 16, I_INK);
     UiBox(0, 144, 240, 1, I_BLUE);
-    if (hint)
+    if (hint && (PREF(HINT) || UI.scene == ST_SETTINGS || UI.scene == ST_WRITE))
         UiCenter(120, 145, I_ICE, hint);
 }
 
@@ -490,7 +512,11 @@ static void Draw(void)
     sPoster = POSTER_NONE;
     sArrival = sFilmTick = 0;
     ClearArt();
-    if (UI.scene == ST_NOTE || UI.scene == ST_CONFIRM)
+    if (UI.scene == ST_SETTINGS)
+        EbtSettingsDraw();
+    else if (UI.scene == ST_PROFILE)
+        EbtDrawProfile();
+    else if (UI.scene == ST_NOTE || UI.scene == ST_CONFIRM)
     {
         UiBegin(EbtRuleName(UI.rule), NULL, UI.scene == ST_NOTE ? L(NEXT_HINT) : L(MENU_HINT));
         UiCard(5, 31, 230, 72, I_ROW);
@@ -547,7 +573,7 @@ static void InitDesk(void)
     InitWindows(sWindows);
     DeactivateAllTextPrinters();
     PutWindowTilemap(0);
-    LoadPalette(sPalette, 0, sizeof(sPalette));
+    EbtApplyTheme(0);
     LoadMonIconPalettes();
     sPicture = 0xFFFF;
     sCount = sPeopleCount = 0;
@@ -556,7 +582,7 @@ static void InitDesk(void)
     AnimateSprites();
     AnimatePoster();
     BuildOamBuffer();
-    BeginNormalPaletteFade(PALETTES_ALL, 0, 16, 0, RGB_BLACK);
+    BeginNormalPaletteFade(PALETTES_ALL, EbtFadeDelay(), 16, 0, RGB_BLACK);
     EnableInterrupts(INTR_FLAG_VBLANK);
     SetVBlankCallback(VBlank);
     SetGpuReg(REG_OFFSET_DISPCNT, DISPCNT_OBJ_ON | DISPCNT_OBJ_1D_MAP);
@@ -574,7 +600,7 @@ void UiResume(u8 scene)
 void UiBattle(void)
 {
     UI.exit = 2;
-    BeginNormalPaletteFade(PALETTES_ALL, 2 - 2 * EbtSpeed(), 0, 16, RGB_BLACK);
+    BeginNormalPaletteFade(PALETTES_ALL, PREF(INTRO) ? -8 : 2 - 2 * EbtSpeed(), 0, 16, RGB_BLACK);
 }
 
 static void CB2_EnterDesk(void)
@@ -591,14 +617,14 @@ void UiOpen(u8 scene)
     UI.scene = scene;
     UI.held = 0;
     SetMainCallback1(NULL);
-    BeginNormalPaletteFade(PALETTES_ALL, 0, 0, 16, RGB_BLACK);
+    BeginNormalPaletteFade(PALETTES_ALL, EbtFadeDelay(), 0, 16, RGB_BLACK);
     SetMainCallback2(CB2_EnterDesk);
 }
 
 void UiExit(void)
 {
     UI.exit = 1;
-    BeginNormalPaletteFade(PALETTES_ALL, 0, 0, 16, RGB_BLACK);
+    BeginNormalPaletteFade(PALETTES_ALL, EbtFadeDelay(), 0, 16, RGB_BLACK);
 }
 
 void UiSave(u8 back)
@@ -644,7 +670,21 @@ static void CB2_Desk(void)
             SetMainCallback2(CB2_ReturnToFieldContinueScriptPlayMapMusic);
             return;
         }
-        if (UI.scene == ST_NOTE)
+        if (UI.scene == ST_SETTINGS)
+        {
+            if (EbtSettingsKey() && EbtSettingsInput())
+                UiRedraw();
+            if (!UI.exit && UI.scene == ST_SETTINGS)
+                EbtSettingsTick();
+        }
+        else if (UI.scene == ST_PROFILE)
+        {
+            if (KEY(B_BUTTON | A_BUTTON | START_BUTTON))
+                UiExit();
+        }
+        else if (UI.scene == ST_BRIEF && KEY(SELECT_BUTTON))
+            EbtShowSettings(SETTINGS_BREAK);
+        else if (UI.scene == ST_NOTE)
         {
             if (KEY(A_BUTTON | B_BUTTON))
                 UiScene(UI.back);
@@ -678,7 +718,8 @@ static void CB2_Desk(void)
             UiRentalInput();
         if (sDirty)
         {
-            UiBeep();
+            if (UI.scene != ST_SETTINGS)
+                UiBeep();
             Draw();
         }
     }

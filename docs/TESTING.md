@@ -1,5 +1,17 @@
 # Validation du jeu sur GBA
 
+## Paramètres · 14 décembre 2026
+
+La [ROM de travail](BUILD.md) porte le SHA-256 `cf25c39b37b10a70aaeb2aa5d5653d25877527ae33e55e85174d69ccbff2f080`. Journaux privés dans `.local/settings/`. Les essais de cette révision utilisent le cœur mGBA 0.10.5 avec des copies jetables. Aucun essai sur console physique. La qualification historique des deux campagnes reste distincte.
+
+- `make settings-test` vérifie les trois profils, les onglets dans les deux langues, la remise à zéro, les volumes et le silence, les préférences sans partie puis avec progression, le redémarrage, sept interruptions d’écriture, une valeur invalide avec CRC correct et une version future protégée. Le test compare le tri par type et par niveau au catalogue et vérifie la position à la réouverture. Il contrôle aussi les équipes engagées avant et après le menu puis l’abandon direct.
+- Sur la même réplique du quai, la fenêtre affiche son texte en 473 images en Lent, 237 en Normal, 60 en Rapide et 4 en Instantané, ouverture comprise. A affiche la page sans la valider. Le maintien de B accélère la lecture. Voir `options-final.log`.
+- Les tests de navigation couvrent 72 nouvelles parties, les deux anciennes rives et, par parcours et langue, 22 arrêts, 48 conversations et sept portes. Les 1 109 fiches de location, la consultation de l’équipe et 16 combinaisons de cadence, langue et animations passent.
+- Le détour par les réglages change la trame de départ et donc le tirage du combat de test. Pour le double K.O., le pilote attend une image de plus au face-à-face. Les équipes et les assertions de victoire, défaite, nul, abandon, crédits et K.O. sont inchangées.
+- Les pilotes privés vérifient une série de huit victoires avec reprise, 126 scénarios Flash et 80 étapes antérieures. Les archives de ces 80 sauvegardes sont inchangées après lecture. Voir `final-series.log`, `final-archive.log`, `final-checkpoints.log` et les deux journaux `final-postgame*.log`.
+
+## Version précédant les paramètres
+
 La [construction optimisée](BUILD.md) du 14 décembre 2026 a produit la ROM SHA-256 `676aecfdf46be1e30d2b7ccbe1c600b4e0e03cafbcf35b6a8a20ab61dc63d315`. Les essais de jeu utilisent le cœur GBA de mGBA 0.10.5 et des dossiers de sauvegarde jetables. Le pilote envoie les boutons de la console. Il lit les symboles de l’ELF associé, les compteurs et l’image vidéo pour ses contrôles.
 
 ## Optimisation de la mémoire

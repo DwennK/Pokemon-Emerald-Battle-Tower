@@ -174,7 +174,7 @@ def route(path,output,report,source,lang,talk,doors):
         else:
             game.inputs(NEW)
         if game.state()['lang']!=lang:
-            game.inputs('s 22 a b 50')
+            game.inputs('s 24 a 64 d d a b 190')
         check(game.state()['lang']==lang,tag)
         for label,point in TAGS:
             walk(game,{point})

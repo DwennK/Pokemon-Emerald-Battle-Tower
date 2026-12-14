@@ -109,7 +109,7 @@ def gallery(game, language, archive):
     # Turn at the gallery door, then face the clerk inside.
     game.inputs('d64 150')
     if game.state()['lang'] != language:
-        game.inputs('s 24 a b 45')
+        game.inputs('s 24 a 64 d d a b 190')
     x, y = next(p for p, label in DOORS.items() if label == 'records')
     walk(game, {(x, y+1)})
     game.inputs('u40 150 u6 18 l14 16 a 80')

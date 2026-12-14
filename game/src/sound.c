@@ -1,4 +1,5 @@
 #include "global.h"
+#include "ebt_settings.h"
 #include "gba/m4a_internal.h"
 #include "sound.h"
 #include "battle.h"
@@ -571,6 +572,8 @@ void PlayBGM(u16 songNum)
 
 void PlaySE(u16 songNum)
 {
+    if (!PREF(BEEP) && (songNum == SE_SELECT || songNum == SE_WIN_OPEN))
+        return;
     m4aSongNumStart(songNum);
 }
 

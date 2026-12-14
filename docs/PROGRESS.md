@@ -1,14 +1,18 @@
 # Emerald Battle Tower · État du projet
 
-**14 décembre 2026 · Les phases 0 à 10 sont terminées et vérifiées dans mGBA 0.10.5.** La version jouable est une cartouche de 16 Mio, autonome et hors ligne. La sauvegarde est manuelle. Ouvrir la ROM dans mGBA et appuyer sur START.
+**14 décembre 2026 · Les phases 0 à 10 sont terminées et vérifiées dans mGBA 0.10.5.** La version jouable est une cartouche de 16 Mio, autonome et hors ligne. La progression se sauvegarde manuellement. Les préférences sont enregistrées à la fermeture du menu. Ouvrir la ROM dans mGBA et appuyer sur START.
 
 [ROM GBA](../dist/emerald_battle_tower.gba) · [Guide de jeu](GUIDE.md) · [Plan de l’île](guide/carte-soleil.png) · [Vérifications](TESTING.md) · [Équilibrage](BALANCING.md)
 
-SHA-256 de la ROM `676aecfdf46be1e30d2b7ccbe1c600b4e0e03cafbcf35b6a8a20ab61dc63d315`. La [base fournie](../pokeemerald/) et le [brief](../PROMPT/EMERALD_BATTLE_TOWER.md) restent dans le dossier du projet. Le jeu et ses preuves ont été construits localement. Les ROM, les stratégies et le contenu de `.local/` restent privés. Le dépôt contient les sources et la documentation.
+SHA-256 de la ROM `cf25c39b37b10a70aaeb2aa5d5653d25877527ae33e55e85174d69ccbff2f080`. La [base fournie](../pokeemerald/) et le [brief](../PROMPT/EMERALD_BATTLE_TOWER.md) restent dans le dossier du projet. Le jeu et ses preuves ont été construits localement. Les ROM, les stratégies et le contenu de `.local/` restent privés. Le dépôt contient les sources et la documentation.
 
-## Mémoire · 14 décembre 2026
+## Paramètres · 14 décembre 2026
 
-Les neuf cartes jouables restent disponibles. La ROM occupe 11 579 276 octets avant remplissage. Il reste 5 197 940 octets dans les 16 Mio. La deuxième passe a retiré 3 648 988 octets supplémentaires, dont les écrans des concours, les boutiques et le casino. Les ressources communes aux combats et à l’île restent liées. Les boîtes PC ne sont plus réservées en RAM. Le [budget détaillé](TECHNICAL_ARCHITECTURE.md#15-budget-de-la-version-jouable) donne les mesures avant et après. Les fiches en combat laissent 55 720 octets de tas disponibles contre 14 524. Les [tests](TESTING.md) couvrent les anciennes sauvegardes, la reprise et une nouvelle Coupe Corail. La qualification intégrale de phase 10 ci-dessous correspond à la ROM antérieure.
+Le [guide](GUIDE.md#régler-le-jeu) présente les quatre onglets et les profils Classique, Rapide et Turbo. Une nouvelle partie démarre en Classique avec les deux textes rapides. Les anciennes parties conservent leurs préférences connues. Les paramètres ajoutent 14 516 octets de ROM et 76 octets d’EWRAM. Il reste 5 183 424 octets dans les 16 Mio. Voir les [contrôles sur copies isolées](TESTING.md).
+
+## Mémoire avant les paramètres · 14 décembre 2026
+
+Les neuf cartes jouables restent disponibles. La ROM occupait 11 579 276 octets avant remplissage. Il restait 5 197 940 octets dans les 16 Mio. La deuxième passe a retiré 3 648 988 octets supplémentaires, dont les écrans des concours, les boutiques et le casino. Les ressources communes aux combats et à l’île restent liées. Les boîtes PC ne sont plus réservées en RAM. Le [budget détaillé](TECHNICAL_ARCHITECTURE.md#15-budget-de-la-version-jouable) donne les mesures avant et après. Les fiches en combat laissent 55 720 octets de tas disponibles contre 14 524. Les [tests](TESTING.md) couvrent les anciennes sauvegardes, la reprise et une nouvelle Coupe Corail. La qualification intégrale de phase 10 ci-dessous correspond à la ROM antérieure.
 
 ## Séparation du jeu et de la référence · 14 décembre 2026
 

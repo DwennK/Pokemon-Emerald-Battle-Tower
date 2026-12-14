@@ -2,6 +2,12 @@
 
 **Phases 0 à 10 terminées et vérifiées sous mGBA.** [Version jouable et limites](PROGRESS.md) · [Guide](GUIDE.md) · [Résultats des tests](TESTING.md). Chaque étape ci-dessous décrit le critère de passage à la suivante.
 
+## Après la phase 10 · Paramètres
+
+- [x] Accès au titre, sur l’île et avant la sélection du trio, dans les deux langues.
+- [x] Profils, dialogues, combat, audio, navigation, affichage et réinitialisation.
+- [x] Préférences indépendantes et récupération après interruption dans mGBA.
+
 ## Après la phase 10 · Mémoire
 
 - [x] Écarter les écrans de concours et les commandes d’aventure inutilisées, sélectionner les personnages des neuf cartes et limiter les contrôleurs aux duels locaux.

@@ -279,7 +279,7 @@ La génération des [textes](../tools/language.py) vérifie les variables et les
 
 ## 15. Budget de la version jouable
 
-Le [script de liens](../game/ld_script.ld) enchaîne les banques graphiques puis les données EBT sans les deux intervalles à adresses fixes. La première passe a ramené la ROM à 15 228 264 octets. La seconde a économisé 3 648 988 octets de ROM, 6 092 d’EWRAM et 4 512 d’IWRAM supplémentaires. La cartouche de 16 Mio conserve 5 197 940 octets avant le prochain palier. Le tableau compare la version de départ à la version actuelle et indique la capacité maximale de chaque région. Voir [la reconstruction](BUILD.md).
+Le [script de liens](../game/ld_script.ld) enchaîne les banques graphiques puis les données EBT sans les deux intervalles à adresses fixes. La première passe a ramené la ROM à 15 228 264 octets. La seconde a économisé 3 648 988 octets de ROM, 6 092 d’EWRAM et 4 512 d’IWRAM supplémentaires. La cartouche de 16 Mio conserve 5 197 940 octets avant le prochain palier. Le tableau compare la version de départ à celle précédant les nouveaux paramètres et indique la capacité maximale de chaque région. Voir [la reconstruction](BUILD.md).
 
 | Région en octets | Avant | Après | Capacité | Marge après |
 |---|---:|---:|---:|---:|
@@ -303,3 +303,11 @@ La boucle de déplacement consulte les personnages, les panneaux et les passages
 - [Sauvegarde](../game/src/save.c) · Le retrait des 420 cases du PC, de l’index et de la réserve de déplacement économise 33 732 octets d’EWRAM. Les changements d’adresse des blocs 1 et 2 ne recopient plus le PC. La partie résidente conserve 140 octets de noms et de fonds pour la compatibilité, puis les 1 968 octets d’archive. Les secteurs 5 à 12 et le début du secteur 13 sont reconstruits à zéro. Le lecteur protège les données PC inattendues même si leur somme de contrôle est valide.
 - [Combat](../game/src/battle_util2.c) · Les deux tampons de liaison, la base secrète et les statistiques de montée de niveau sont inutiles en compétition. Leur allocation conditionnelle récupère 8 428 octets, en-têtes compris. Le [tas](../game/include/malloc.h) passe de 112 à 144 Kio. La [lecture de l’adresse des sprites](../game/src/pokemon_animation.c) traite la moitié basse comme non signée pour les animations.
 - La boucle principale et le VBlank ne traitent plus de transferts sans fil. Le pont de combat fournit les deux équipes aux contrôleurs joueur et adversaire. Le tampon radio et les copies des équipes destinées aux enregistrements vidéo ont disparu. Les structures partagées `gLink` et `gRfu` résident en EWRAM. La pile et les interruptions partagent la marge d’IWRAM. Le tas fait déjà partie de l’EWRAM réservée. Les [mesures sous mGBA](TESTING.md) distinguent les octets libres à l’exécution des marges de liaison.
+
+## 16. Paramètres et préférences
+
+[Les préférences](../game/src/ebt/preferences.c) utilisent les secteurs Flash 30 et 31 en alternance. Les deux sauvegardes de progression occupent toujours 0 à 27. Les secteurs 28 et 29 restent vierges. Chaque enregistrement de 42 octets contient la signature EBTP, la version 1, la génération modulo 256, le nombre de valeurs, un octet réservé, 30 valeurs bornées et un CRC32. La relecture vérifie chaque écriture. Une copie interrompue identifiable laisse la précédente disponible. Une signature étrangère ou une version inconnue bloque l’écriture. Les versions antérieures du jeu exigent des secteurs 30 et 31 vierges.
+
+Sans préférences séparées, la lecture d’une partie existante reprend langue, cadence, animations et sortie audio. Le [menu](../game/src/ebt/settings.c) écrit les changements à la fermeture. Un échec propose de réessayer ou de revenir aux valeurs initiales. La position dans la liste de location reste en mémoire pour la session.
+
+Avec ces changements, la ROM utilise 11 593 792 octets avant remplissage, l’EWRAM 244 271 octets dont 144 Kio de tas et l’IWRAM statique 19 004 octets. Les marges respectives sont de 5 183 424 octets sur la cartouche de 16 Mio, 17 873 et 13 764 octets.

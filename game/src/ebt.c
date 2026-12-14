@@ -1,5 +1,7 @@
 #include "global.h"
 #include "ebt_ui.h"
+#include "ebt_settings.h"
+#include "ebt_event.h"
 #include "bg.h"
 #include "constants/rgb.h"
 #include "constants/songs.h"
@@ -28,9 +30,9 @@
 #include "text.h"
 #include "window.h"
 
-enum { INTRO, TITLE, LANGUAGE, PROFILE, AVATAR, KEYBOARD, CONFIRM, BLOCKED, FADE };
+enum { INTRO, TITLE, LANGUAGE, PROFILE, AVATAR, KEYBOARD, CONFIRM, BLOCKED, FADE, SETTINGS };
 enum { NEW_PROFILE, CONTINUE_GAME, CHOOSE_AVATAR, PLAYER_NAME, SAIL, BACK, CHANGE,
-       MENU_LANGUAGE, MENU_ANIM, MENU_SOUND, MENU_SAVE, MENU_TITLE, MENU_ROUTE, MENU_SPEED, MENU_CLOSE,
+       MENU_SETTINGS, MENU_PROFILE, MENU_RECORDS, MENU_SAVE, MENU_TITLE, MENU_ROUTE, MENU_CLOSE,
        SAVE_CONFIRM, SAVE_OK, SAVE_ERROR, TITLE_CONFIRM, NO_SAVE, ERASE_WARNING,
        CHANGE_CASE, PRESS_START, NO_FLASH, NO_NAME, FULL_NAME, ENABLED, DISABLED, BACKUP_LOADED, BACK_TO_RUN };
 
@@ -43,13 +45,12 @@ static const u8 sLabels[][2][40] =
     [SAIL]         = {_("Cap sur l'île !"), _("Sail to the island!")},
     [BACK]         = {_("B  Retour"), _("B  Back")},
     [CHANGE]       = {_("A  Choisir"), _("A  Select")},
-    [MENU_LANGUAGE]= {_("Langue"), _("Language")},
-    [MENU_ANIM]    = {_("Animations"), _("Animations")},
-    [MENU_SOUND]   = {_("Son"), _("Sound")},
+    [MENU_SETTINGS]= {_("Paramètres"), _("Settings")},
+    [MENU_PROFILE] = {_("Profil"), _("Profile")},
+    [MENU_RECORDS] = {_("Records"), _("Records")},
     [MENU_SAVE]    = {_("Sauvegarder"), _("Save")},
     [MENU_TITLE]   = {_("Écran titre"), _("Title screen")},
     [MENU_ROUTE]   = {_("Parcours"), _("Route")},
-    [MENU_SPEED]   = {_("Vit. combat"), _("Battle speed")},
     [MENU_CLOSE]   = {_("Fermer"), _("Close")},
     [SAVE_CONFIRM] = {_("Sauvegarder ici ?"), _("Save here?")},
     [SAVE_OK]      = {_("Partie sauvegardée !"), _("Game saved!")},
@@ -73,7 +74,6 @@ static const u8 sKeys[2][41] = {
     _("ABCDEFGHIJKLMNOPQRSTUVWXYZÉÈÀÇ0123456789"),
     _("abcdefghijklmnopqrstuvwxyzéèàç0123456789")
 };
-static const u8 sSound[2][10] = {_("Mono"), _("Stereo")};
 static const u32 sTitle[] = INCBIN_U32("graphics/ebt/title.bin");
 static const u32 sMoonTitle[] = INCBIN_U32("graphics/ebt/moon.bin");
 static const u16 sMoonColors[] =
@@ -83,7 +83,6 @@ static const u16 sMoonColors[] =
     RGB(27,17,17), RGB(31,24,12), RGB(29,31,31), RGB(11,8,20),
     RGB(4,5,13), RGB(29,9,15), RGB(22,16,15), RGB(11,16,25)
 };
-static const u8 sSpeeds[][4] = {_("×1"), _("×2"), _("×3"), _("×4")};
 static const u8 sRoutes[2][2][9] = {{_("Soleil"),_("Sun")},{_("Lune"),_("Moon")}};
 static const u16 sColors[] =
 {
@@ -106,6 +105,11 @@ struct IslandUI
 EWRAM_DATA static struct IslandUI sUI = {0};
 static void CB2_EbtMenu(void);
 static void Task_EbtPanel(u8 taskId);
+
+void EbtSetLanguage(u8 language)
+{
+    EBT_LANGUAGE = sUI.lang = PREF(LANG) = language;
+}
 
 u16 EbtLanguage(void)
 {
@@ -141,6 +145,7 @@ static const u8 sMark[] = _("E   B   T");
 static const u8 sIsland[] = _("BATTLE ISLAND");
 static const u8 sTower[] = _("BATTLE TOWER");
 static const u8 sStart[] = _("START");
+static const u8 sShortcut[][30] = {_("SELECT  Paramètres"), _("SELECT  Settings")};
 static const u8 sLanguage[] = _("LANGUE   /   LANGUAGE");
 static const u8 sBrand[] = _("EMERALD BATTLE TOWER");
 static const u8 sDamageEn[] = _("Unknown or damaged data.");
@@ -206,7 +211,12 @@ static void DrawPage(void)
     case TITLE:
         CpuCopy32(sUI.saved && EbtRoute() ? sMoonTitle : sTitle, (void *)GetWindowAttribute(0, WINDOW_TILE_DATA), sizeof(sTitle));
         Center(120, 39, 10, sTower);
-        Center(120, 128, 10, sStart);
+        Center(120, 122, 10, sStart);
+        if (sUI.saved || gSaveFileStatus == SAVE_STATUS_EMPTY)
+        {
+            UiBox(62,142,116,16,1);
+            UiCenter(120,142,7,sShortcut[sUI.lang]);
+        }
         break;
     case LANGUAGE:
         Center(120, 16, 7, sLanguage);
@@ -288,7 +298,7 @@ void CB2_EbtBoot(void)
         gSaveFileStatus = SAVE_STATUS_CORRUPT;
     if (gSaveFileStatus != SAVE_STATUS_OK)
         Sav2_ClearSetDefault();
-    SetPokemonCryStereo(gSaveBlock2Ptr->optionsSound);
+    EbtLoadOptions(gSaveFileStatus == SAVE_STATUS_OK);
     InitHeap(gHeap, HEAP_SIZE);
     ResetBgsAndClearDma3BusyFlags(0);
     InitBgsFromTemplates(0, &sBg, 1);
@@ -302,6 +312,7 @@ void CB2_EbtBoot(void)
     memset(sUI.name, EOS, sizeof(sUI.name));
     sUI.saved = gSaveFileStatus == SAVE_STATUS_OK;
     sUI.lang = EBT_LANGUAGE;
+    UI.sort = PREF(SORT);
     for (i = 0; i < 2; i++)
     {
         id = CreateTrainerSprite(FacilityClassToPicIndex(i ? FACILITY_CLASS_MAY : FACILITY_CLASS_BRENDAN),
@@ -338,6 +349,7 @@ static void EnterField(void)
     {
         Sav2_ClearSetDefault();
         EbtSetProfile(sUI.lang);
+        PREF(LANG) = sUI.lang;
         gSaveBlock2Ptr->playerGender = sUI.gender;
         memcpy(gSaveBlock2Ptr->playerName, sUI.name, sizeof(sUI.name));
     }
@@ -383,6 +395,23 @@ static void NameInput(void)
 static void CB2_EbtMenu(void)
 {
     bool8 change = JOY_NEW(A_BUTTON | B_BUTTON | SELECT_BUTTON | START_BUTTON) || JOY_REPEAT(DPAD_ANY);
+    if (sUI.page == SETTINGS)
+    {
+        if (EbtSettingsKey())
+        {
+            if (!EbtSettingsInput())
+            {
+                sUI.page = TITLE;
+                StartTimer1();
+                DrawPage();
+                return;
+            }
+            EbtSettingsDraw();
+            CopyWindowToVram(0,COPYWIN_FULL);
+        }
+        EbtSettingsTick();
+        return;
+    }
     if (sUI.page == FADE)
     {
         if (!UpdatePaletteFade())
@@ -403,10 +432,17 @@ static void CB2_EbtMenu(void)
         if (phase > 15)
             phase = 31 - phase;
         gPlttBufferFaded[9] = RGB(31, 16 + phase / 2, 4 + phase / 2);
-        if (JOY_NEW(START_BUTTON | A_BUTTON))
+        if (JOY_NEW(SELECT_BUTTON) && (sUI.saved || gSaveFileStatus == SAVE_STATUS_EMPTY))
+        {
+            sUI.page = SETTINGS;
+            EbtShowSettings(SETTINGS_TITLE);
+            EbtSettingsDraw();
+            CopyWindowToVram(0,COPYWIN_FULL);
+        }
+        else if (JOY_NEW(START_BUTTON | A_BUTTON))
         {
             SeedRngAndSetTrainerId();
-            sUI.choice = 0;
+            sUI.choice = sUI.saved ? 0 : sUI.lang;
             sUI.page = sUI.saved ? PROFILE : gSaveFileStatus == SAVE_STATUS_EMPTY ? LANGUAGE : BLOCKED;
             PlaySE(SE_SELECT);
             DrawPage();
@@ -482,30 +518,39 @@ enum { PANEL, ASK_SAVE, ASK_QUIT, SAVED, FAILED, WRITING };
 
 static void FieldText(u8 window, u8 x, u8 y, const u8 *str)
 {
-    AddTextPrinterParameterized(window, FONT_NORMAL, str, x, y, TEXT_SKIP_DRAW, NULL);
+    u8 colors[3] = {I_CLEAR, I_WHITE, I_INK};
+    if (y <= 2)
+        colors[1] = I_MINT;
+    else if (x >= 99)
+        colors[1] = I_SAND;
+    AddTextPrinterParameterized3(window, FONT_NORMAL, x, y, colors, TEXT_SKIP_DRAW, str);
 }
 
 static void DrawPanel(u8 id)
 {
     s16 *d = gTasks[id].data;
     u8 win = d[0], row;
-    FillWindowPixelBuffer(win, PIXEL_FILL(1));
+    EbtApplyTheme(BG_PLTT_ID(15));
+    FillWindowPixelBuffer(win, PIXEL_FILL(I_DARK));
+    FillWindowPixelRect(win, PIXEL_FILL(I_BAY), 0, 0, 160, 20);
     FieldText(win, 8, 2, gSaveBlock2Ptr->playerName);
     FieldText(win, 117, 2, sBadge);
-    FillWindowPixelRect(win, PIXEL_FILL(3), 5, 20, 150, 1);
+    FillWindowPixelRect(win, PIXEL_FILL(I_TEAL), 0, 20, 160, 1);
     if (d[2] == PANEL)
     {
-        for (row = 0; row <= MENU_CLOSE - MENU_LANGUAGE; row++)
+        for (row = 0; row <= MENU_CLOSE - MENU_SETTINGS; row++)
         {
+            u8 y = 23+row*17;
             if (row == d[1])
-                FieldText(win, 3, 23+row*15, sArrow);
-            FieldText(win, 16, 23+row*15, Label(MENU_LANGUAGE+row));
+            {
+                FillWindowPixelRect(win, PIXEL_FILL(I_CYAN), 2, y, 156, 17);
+                FillWindowPixelRect(win, PIXEL_FILL(I_GOLD), 2, y, 3, 17);
+                FieldText(win, 7, y, sArrow);
+            }
+            FieldText(win, 18, y, Label(MENU_SETTINGS+row));
         }
         FieldText(win, 99, 23, sLanguages[sUI.lang]);
-        FieldText(win, 99, 38, Label(gSaveBlock2Ptr->optionsBattleSceneOff ? DISABLED : ENABLED));
-        FieldText(win, 99, 53, sSound[gSaveBlock2Ptr->optionsSound]);
-        FieldText(win, 99, 98, sRoutes[EbtRoute()][sUI.lang]);
-        FieldText(win, 99, 113, sSpeeds[EbtSpeed()-1]);
+        FieldText(win, 99, 108, sRoutes[EbtRoute()][sUI.lang]);
     }
     else if (d[2] == ASK_QUIT || d[2] == ASK_SAVE)
     {
@@ -534,6 +579,8 @@ bool8 EbtSaveProfile(void)
 {
     u32 before = gSaveCounter;
     if (EbtCheckFlash() != (sUI.saved ? SAVE_STATUS_OK : SAVE_STATUS_EMPTY) || !EbtGenerationIs(before))
+        return FALSE;
+    if (!EbtSyncLanguage())
         return FALSE;
     EbtSealArchive(before + 1);
     SaveMapView();
@@ -577,7 +624,7 @@ static void Task_EbtPanel(u8 taskId)
         else if (JOY_NEW(B_BUTTON))
             d[2] = PANEL;
     }
-    else if (JOY_NEW(B_BUTTON | START_BUTTON) || (d[1] == MENU_CLOSE - MENU_LANGUAGE && JOY_NEW(A_BUTTON)))
+    else if (JOY_NEW(B_BUTTON | START_BUTTON) || (d[1] == MENU_CLOSE - MENU_SETTINGS && JOY_NEW(A_BUTTON)))
     {
         ClearStdWindowAndFrameToTransparent(d[0], TRUE);
         RemoveWindow(d[0]);
@@ -586,37 +633,37 @@ static void Task_EbtPanel(u8 taskId)
         return;
     }
     else if (JOY_REPEAT(DPAD_UP))
-        d[1] = (d[1]+7)%8;
+        d[1] = (d[1]+6)%7;
     else if (JOY_REPEAT(DPAD_DOWN))
-        d[1] = (d[1]+1)%8;
+        d[1] = (d[1]+1)%7;
     else if (JOY_NEW(A_BUTTON | DPAD_LEFT | DPAD_RIGHT))
     {
-        switch (d[1])
+        if (!JOY_NEW(A_BUTTON))
+            return;
+        switch (d[1]+MENU_SETTINGS)
         {
-        case 0:
-            sUI.lang ^= 1;
-            EBT_LANGUAGE = sUI.lang;
-            break;
-        case 1:
-            gSaveBlock2Ptr->optionsBattleSceneOff ^= 1;
-            break;
-        case 2:
-            gSaveBlock2Ptr->optionsSound ^= 1;
-            SetPokemonCryStereo(gSaveBlock2Ptr->optionsSound);
-            break;
-        case 6:
-            EbtSetSpeed(1 + ((EbtSpeed() + (JOY_NEW(DPAD_LEFT) ? 2 : 0)) & 3));
-            break;
-        case 5:
+        case MENU_SETTINGS:
+        case MENU_PROFILE:
+        case MENU_RECORDS:
+        case MENU_ROUTE:
+        {
+            u8 action = d[1]+MENU_SETTINGS;
             ClearStdWindowAndFrameToTransparent(d[0], TRUE);
             RemoveWindow(d[0]);
             DestroyTask(taskId);
-            EbtOpenRoute();
+            if (action == MENU_SETTINGS)
+                EbtShowSettings(SETTINGS_FIELD);
+            else if (action == MENU_PROFILE)
+                UiOpen(ST_PROFILE);
+            else if (action == MENU_RECORDS)
+                EbtOpenRecords();
+            else
+                EbtOpenRoute();
             return;
-        case 3:
-        case 4:
-            if (JOY_NEW(A_BUTTON))
-                d[2] = d[1] == 3 ? ASK_SAVE : ASK_QUIT;
+        }
+        case MENU_SAVE:
+        case MENU_TITLE:
+            d[2] = d[1]+MENU_SETTINGS == MENU_SAVE ? ASK_SAVE : ASK_QUIT;
             break;
         }
     }

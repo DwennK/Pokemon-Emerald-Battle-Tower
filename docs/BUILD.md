@@ -25,7 +25,7 @@ python3 tools/rebuild.py
 
 Le [contrôle de reconstruction](../tools/rebuild.py) copie le Makefile racine et les entrées de `game/`, `tests/` et `tools/` recensées par Git, y compris les nouveaux fichiers non ignorés, et l’installation locale d’agbcc dans un dossier temporaire vide. Il reconstruit le jeu, régénère le littoral, contrôle les données produites puis recompile. Il vérifie l’en-tête GBA, sa somme de contrôle, le titre, le pilote Flash 1 Mbit et la présence de chaque banque graphique de l’île en un exemplaire. Le contrôle des symboles de l’ELF exige les deux contrôleurs de combat et les points d’entrée de l’île. Il détecte aussi le retour des écrans de concours, de la boutique, du casino et des tampons de liaison ou de copie des équipes. Il compare les 16 777 216 octets de chacune des deux ROM avec le binaire de travail. Il retire ensuite son propre dossier.
 
-Après optimisation, les deux reconstructions isolées ont produit la même ROM que le dossier de travail, SHA-256 `676aecfdf46be1e30d2b7ccbe1c600b4e0e03cafbcf35b6a8a20ab61dc63d315`. Le journal de `python3 tools/rebuild.py --mgba` est dans `.local/trim/rebuild.log`. La taille de 16 Mio est contrôlée. Une extension au-delà de cette taille demandera de réévaluer le budget et le contrôle de reconstruction.
+Avec les nouveaux réglages, les deux reconstructions isolées ont produit la même ROM que le dossier de travail, SHA-256 `cf25c39b37b10a70aaeb2aa5d5653d25877527ae33e55e85174d69ccbff2f080`. Le journal de `python3 tools/rebuild.py --mgba` est dans `.local/settings/rebuild.log`. La taille de 16 Mio est contrôlée. Une extension au-delà de cette taille demandera de réévaluer le budget et le contrôle de reconstruction.
 
 Le 14 décembre après séparation, avant optimisation, le contrôle a copié 11 684 entrées de compilation et de test avec agbcc. Le journal privé se trouve dans `.local/separation/isolated.log`. Les deux constructions ont produit le même SHA-256 `0c453ba6aa0c33c49b4a5474f44733f804164abfd18c60c90a27d35ae50e4fb6`. La compilation complète retrouve les quatre avertissements historiques détaillés plus bas. La seconde liaison réémet celui du segment RWX. Aucun avertissement supplémentaire lié à EBT.
 
@@ -50,6 +50,7 @@ Les cibles mGBA exigent le cœur statique local décrit plus bas. Les captures e
 | Commande | Couverture |
 |---|---|
 | `make entry-test` | 72 créations de profil, deux langues, deux personnages, trois cadences de frappe |
+| `make settings-test` | Profils, onglets FR/EN, dialogues, audio et préférences Flash sur copies isolées |
 | `make island-test` et `make coast-test` | Démarrage, profil, Flash, navigation, portes et dialogues |
 | `make rental-test` et `make battle-test` | Locations, filtres, équipement, aperçu puis quatre issues d’un combat |
 | `make party-test` | Fiches en combat, numéros nationaux, détails, verrouillage des capacités et sortie |
@@ -104,6 +105,7 @@ git -C .local/mgba rev-parse HEAD
 cmake -G Ninja -S .local/mgba -B .local/lib -DCMAKE_POLICY_VERSION_MINIMUM=3.5 -DCMAKE_BUILD_TYPE=Release -DLIBMGBA_ONLY=ON -DM_CORE_GB=OFF -DM_CORE_GBA=ON -DBUILD_LTO=OFF
 cmake --build .local/lib --target mgba -j4
 make island-test
+make settings-test
 ```
 
 ## Reproductibilité et avertissements de phase 1

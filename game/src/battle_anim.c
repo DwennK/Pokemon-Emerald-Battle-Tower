@@ -1,4 +1,5 @@
 #include "global.h"
+#include "ebt_settings.h"
 #include "ebt_event.h"
 #include "battle.h"
 #include "battle_anim.h"
@@ -412,6 +413,26 @@ static void Cmd_createsprite(void)
     gAnimVisualTaskCount++;
 }
 
+extern void AnimTask_HorizontalShake(u8 taskId);
+extern void AnimTask_ShakeBattlePlatforms(u8 taskId);
+extern void AnimTask_ShakeMon(u8 taskId);
+extern void AnimTask_ShakeMon2(u8 taskId);
+extern void AnimTask_ShakeMonInPlace(u8 taskId);
+extern void AnimTask_ShakeTargetBasedOnMovePowerOrDmg(u8 taskId);
+extern void AnimTask_ShakeTargetInPattern(u8 taskId);
+extern void AnimTask_Flash(u8 taskId);
+
+static bool8 IsShake(TaskFunc func)
+{
+    return func == AnimTask_HorizontalShake
+        || func == AnimTask_ShakeBattlePlatforms
+        || func == AnimTask_ShakeMon
+        || func == AnimTask_ShakeMon2
+        || func == AnimTask_ShakeMonInPlace
+        || func == AnimTask_ShakeTargetBasedOnMovePowerOrDmg
+        || func == AnimTask_ShakeTargetInPattern;
+}
+
 static void Cmd_createvisualtask(void)
 {
     TaskFunc taskFunc;
@@ -437,6 +458,8 @@ static void Cmd_createvisualtask(void)
         sBattleAnimScriptPtr += 2;
     }
 
+    if ((!PREF(SHAKE) && IsShake(taskFunc)) || (PREF(FLASH) && taskFunc == AnimTask_Flash))
+        return;
     taskId = CreateTask(taskFunc, taskPriority);
     taskFunc(taskId);
     gAnimVisualTaskCount++;

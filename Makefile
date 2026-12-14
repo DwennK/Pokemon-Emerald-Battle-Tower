@@ -128,6 +128,10 @@ campaign-report:
 fair-test: game .local/runner
 	python3 tests/fair.py
 
+.PHONY: settings-test
+settings-test: game .local/runner
+	python3 tests/settings.py
+
 .PHONY: tempo-test
 tempo-test: game .local/runner
 	python3 tests/tempo.py

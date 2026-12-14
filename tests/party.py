@@ -33,7 +33,7 @@ def summary(game, label, commands, member, page, move=None):
 
 
 def inspect(game, english):
-    game.inputs(BOOT + ' s 24 ' + ('a ' if english else '') + 'd a b 45 ' + STADIUM)
+    game.inputs(BOOT + ' s 24 a 64 ' + ('d d a ' if english else '') + 'y d d a b 190 ' + STADIUM)
     check(game.state()['lang'] == english, 'language')
     game.enter(PILOT)
     game.order([0, 3, 4])

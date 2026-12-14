@@ -1,4 +1,6 @@
 #include "global.h"
+#include "main.h"
+#include "ebt_settings.h"
 #include "palette.h"
 #include "util.h"
 #include "decompress.h"
@@ -157,6 +159,8 @@ bool8 BeginNormalPaletteFade(u32 selectedPalettes, s8 delay, u8 startY, u8 targe
 {
     u8 temp;
     u16 color = blendColor;
+    if (PREF(FLASH) && gMain.inBattle && (color & 0x7fff) == 0x7fff)
+        color = RGB(16,16,16);
 
     if (gPaletteFade.active)
     {
@@ -830,6 +834,8 @@ static bool8 IsSoftwarePaletteFadeFinishing(void)
 void BlendPalettes(u32 selectedPalettes, u8 coeff, u16 color)
 {
     u16 paletteOffset;
+    if (PREF(FLASH) && gMain.inBattle && (color & 0x7fff) == 0x7fff)
+        coeff = min(coeff, 5);
 
     for (paletteOffset = 0; selectedPalettes; paletteOffset += 16)
     {

@@ -1,4 +1,5 @@
 #include "global.h"
+#include "ebt_settings.h"
 #include "ebt_ui.h"
 #include "ebt_archive.h"
 #include "constants/trainers.h"
@@ -18,7 +19,7 @@ static const u16 sFloorSongs[10][2] =
     {MUS_ENCOUNTER_CHAMPION, MUS_VS_ELITE_FOUR}, {MUS_CAVE_OF_ORIGIN, MUS_RG_VS_DEOXYS}
 };
 
-u16 EbtTourMusic(bool8 battle)
+static u16 TourMusic(bool8 battle)
 {
     if (RUN.mode == EBT_FREE)
         return battle ? MUS_RG_VS_TRAINER : MUS_B_ARENA;
@@ -27,6 +28,12 @@ u16 EbtTourMusic(bool8 battle)
     if (battle && RUN.division < 9 && RUN.round+1 == SERIES.length)
         return RUN.division == 8 ? MUS_RG_VS_CHAMPION : MUS_VS_CHAMPION;
     return sFloorSongs[RUN.division][battle];
+}
+
+u16 EbtTourMusic(bool8 battle)
+{
+    u16 music = TourMusic(battle);
+    return battle ? EbtMusicChoice(music, FALSE) : music;
 }
 
 static u8 CountTitles(u8 from, u8 to)

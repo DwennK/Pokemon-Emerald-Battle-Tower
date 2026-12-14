@@ -1,4 +1,5 @@
 #include "global.h"
+#include "ebt_settings.h"
 #include "ebt_language.h"
 #include "battle.h"
 #include "battle_anim.h"
@@ -3022,7 +3023,7 @@ void BattlePutTextOnWindow(const u8 *text, u8 windowId)
         else if (gBattleTypeFlags & BATTLE_TYPE_RECORDED)
             speed = sRecordedBattleTextSpeeds[GetTextSpeedInRecordedBattle()];
         else
-            speed = GetPlayerTextSpeedDelay();
+            speed = EbtInBattle() && PREF(BATTLE_TEXT) ? 1 : GetPlayerTextSpeedDelay();
 
         gTextFlags.canABSpeedUpPrint = 1;
     }

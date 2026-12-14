@@ -70,6 +70,7 @@ Open `dist/emerald_battle_tower.gba` in mGBA.
 ## Running checks
 
 - `make check` validates the game data and competition rules.
+- `make settings-test` checks both languages, dialogue speed, audio and independent Flash preferences in mGBA.
 - `make island-test` tests island navigation using the mGBA core.
 - `make isolated-test` rebuilds the game without the reference tree, regenerates both shores, compares the ROMs byte for byte and runs the game in mGBA.
 - `make reference-check` verifies the original source files separately.

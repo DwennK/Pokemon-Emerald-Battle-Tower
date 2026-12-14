@@ -210,8 +210,8 @@ def run():
         visit("reception", RECEPTION, zone=1)
         visit("desk", "u12 14 r18 14 a 300", zone=1)
         visit("profile", "a 65", zone=1)
-        visit("settings-en", "a d a d a", zone=1, lang=1)
-        returned = visit("exit-west", "b 40 d45 145", zone=0, lang=1)
+        visit("settings-en", "a 70 d d a y d d a y d d d d a", lang=1)
+        returned = visit("exit-west", "b 190 d45 145", zone=0, lang=1)
         check(returned["heapFree"] == samples["arrival"]["heapFree"], "panel memory")
         game.close()
 
@@ -232,7 +232,7 @@ def run():
         game.close()
 
         resume("settings", first)
-        visit("saved-en", "s 20 a d a d a d a a 480", zone=0, lang=1)
+        visit("saved-en", "s 20 a 70 d d a y d d a y d d d d a b 190 s 24 d d d a a 480", zone=0, lang=1)
         check(game.read("gSaveCounter") == 2, "save 2")
         visit("quit-cancel", "a b 35 s 20 d d d d a b", zone=0)
         visit("title-return", "a a 210", 1)
