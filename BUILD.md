@@ -1,21 +1,74 @@
-# Environnement Mac et compilation de référence
+# Compiler Emerald Battle Tower sur Mac
 
-**Phase 2 · 14 décembre 2026.** Les commandes partent de la racine du projet. Les sources et ressources du jeu sont dans `pokeemerald/`. Son Makefile fonctionne directement dans le chemin avec espaces.
+**14 décembre 2026.** Lancer les commandes à la racine du projet, dans le dossier qui contient `pokeemerald/`. Le chemin peut contenir des espaces. La chaîne de compilation fonctionne hors ligne une fois les dépendances installées.
 
-## Compiler et tester
+## Construire et jouer
 
 ```sh
 make -j6 game
-make island-test
+shasum -a 256 pokeemerald/emerald_battle_tower.gba
 ```
 
-- `make check` génère `build/cups.c`, lance les tests C et Python et compile les objets ARM EBT avec agbcc. Les structures sont contrôlées à la compilation. Les tables des coupes seront reliées au jeu lors de leur utilisation.
-- `make game` lance ces contrôles puis construit [emerald_battle_tower.gba](pokeemerald/emerald_battle_tower.gba), 16 Mio. Les fichiers ELF et MAP de même nom servent aux tests et aux mesures. Le fichier Flash a un nom distinct de la référence. Conserver les sauvegardes séparées.
-- `make island-test` lance les [contrôles mGBA](TESTING.md). Journaux locaux dans `.local/phase2.log` et `.local/phase2-clean.log`.
-- Pour modifier le décor, éditer les générateurs puis lancer `python3 tools/island.py` et `python3 tools/title.py`. Ils régénèrent respectivement les blocs et la bordure de la carte extérieure et le fond de titre GBA. Les ressources générées font partie des sources du jeu. Les événements et coordonnées de la carte restent dans `data/maps/EbtIsland/map.json` sous la racine du jeu.
-- `make reference` vérifie uniquement l’empreinte historique du binaire de phase 1 déjà construit. `make smoke` utilise ce binaire et son ELF d’origine. Ces fichiers locaux sont ignorés par Git. Une installation neuve peut construire et tester la phase 2 sans eux.
+Ouvrir [emerald_battle_tower.gba](pokeemerald/emerald_battle_tower.gba) dans mGBA. La cartouche fait **32 Mio** après remplissage. L’ELF et le fichier MAP servent au développement. La ROM se suffit à elle-même pour jouer. La Flash de 128 Kio porte son propre nom. Ne pas réutiliser la sauvegarde du jeu historique. Voir le [guide](GUIDE.md).
 
-## Vérification de phase 2
+`make game` exécute d’abord `make check`. Celui-ci génère les données de location et de rencontre, les textes bilingues, les insignes, les panoramas et les illustrations de compétition. Il lance les tests Python et C et vérifie les contrats de taille avec agbcc et l’assembleur ARM. Le Makefile de la base compile ensuite le jeu.
+
+## Vérification de la version jouable
+
+```sh
+python3 tools/rebuild.py
+```
+
+Le [contrôle de reconstruction](tools/rebuild.py) copie les sources du dossier de travail recensées par Git, y compris les nouveaux fichiers non ignorés, et l’installation locale d’agbcc dans un dossier temporaire vide. Il reconstruit le jeu, régénère le littoral, contrôle les données produites puis recompile. Il vérifie l’en-tête GBA, sa somme de contrôle, le titre, le pilote Flash 1 Mbit et la présence de chaque banque graphique de l’île en un exemplaire. Il compare les 33 554 432 octets de chacune des deux ROM avec le binaire de travail. Il retire ensuite son propre dossier.
+
+Le 14 décembre, le contrôle a copié 11 735 fichiers de travail ainsi que l’installation locale d’agbcc. Les deux constructions ont produit le même SHA-256 `0c453ba6aa0c33c49b4a5474f44733f804164abfd18c60c90a27d35ae50e4fb6`. Le journal privé est dans `.local/qualification-clean.log`. La compilation complète retrouve les quatre avertissements historiques détaillés plus bas. La seconde liaison réémet celui du segment RWX. Aucun avertissement supplémentaire lié à EBT.
+
+Les deux listes d’empreintes locales permettent de vérifier les sources de cette version ainsi que les principaux fichiers de preuve, les pilotes et les binaires. À lancer depuis la racine du projet. Une modification ultérieure d’un document, d’un test ou d’un fichier généré apparaîtra aussi dans le contrôle.
+
+```sh
+shasum -a 256 --check --quiet --strict .local/qualification/sources.sha256
+shasum -a 256 --check --quiet --strict .local/qualification/proofs.sha256
+```
+
+## Régénérer le décor
+
+- Après un premier `make -j6 game`, `make coast` compile [le générateur de l’île](tools/coast/island.c) en C11 puis lance [le générateur de cartes](tools/island.py). Il utilise les fichiers 4 bpp préparés par la base. Les banques graphiques et les deux cartes extérieures sont livrées avec les sources.
+- `make atlas` décode les banques compilées de l’île dans `build/atlas/sun.png` et `build/atlas/moon.png`. Cette commande nécessite FFmpeg. Elle permet de voir les deux parcours en entier, sans les personnages du moteur.
+- `python3 tools/title.py` régénère les illustrations des deux titres. Après une modification des données du jeu, reconstruire la ROM.
+
+## Vérifier en émulation
+
+Les cibles mGBA exigent le cœur statique local décrit plus bas. Les captures et rapports de test vont dans de nouveaux dossiers privés sous `.local/`. Les [scénarios détaillés](TESTING.md) distinguent les essais sur fichiers de contrôle et les séries jouées depuis le début.
+
+| Commande | Couverture |
+|---|---|
+| `make entry-test` | 72 créations de profil, deux langues, deux personnages, trois cadences de frappe |
+| `make island-test` et `make coast-test` | Démarrage, profil, Flash, navigation, portes et dialogues |
+| `make rental-test` et `make battle-test` | Locations, filtres, équipement, aperçu puis quatre issues d’un combat |
+| `make party-test` | Fiches en combat, numéros nationaux, détails, verrouillage des capacités et sortie |
+| `make vistas-test` et `make tempo-test` | Arènes, public, vitesse, son, animations et préférences |
+| `make series-test`, `make archive-test` | Séries et reprises, modèles, interruptions d’écriture. Pilotes privés requis |
+| `make venues-test`, `make gates-test`, `make fair-test` | Dojo, galerie, progression, fins et décisions de l’IA. Pilotes privés requis |
+| `make music-test`, `make postgame-test` | Thèmes et galerie sur copies des points de passage réels |
+| `make campaign-report` | Contrôle des journaux, relectures et sauvegardes Flash des 40 titres |
+
+Les trois dernières commandes utilisent le registre privé de la partie complète. Par défaut, `CAMPAIGN=.local/qualification`. Pour vérifier une autre version, donner le chemin de son dossier privé avec `CAMPAIGN=.local/nom-du-dossier`. Les tests de musique et de galerie exigent la même ROM que la campagne. Le rapport fonctionne sans lancer l’émulateur.
+
+Pour vérifier localement le second profil avec ses propres contrôles et ses propres sauvegardes, utiliser les mêmes cibles avec le paramètre de campagne anglais.
+
+```sh
+make -s campaign-report CAMPAIGN=.local/qualification-en
+make postgame-test CAMPAIGN=.local/qualification-en
+make music-test CAMPAIGN=.local/qualification-en
+```
+
+Les essais de nuit, de fin de jeu et de migration acceptent des copies locales. Utiliser `COAST_ARGS="--night chemin/fin.sav --legacy chemin/anciens"` avec `coast-test`, et `VISTA_ARGS="--champion chemin/fin.sav"` avec `vistas-test`. Le profil de fin doit être enregistré au pavillon après Lune. Le dossier des anciens profils contient `west.sav` et `east.sav`.
+
+`make reference` vérifie seulement l’empreinte du binaire historique déjà construit. `make smoke` exige le fichier `pokeemerald/pokeemerald.gba` et son ELF d’origine. Ces deux fichiers locaux sont ignorés par Git et ne sont pas nécessaires pour construire le jeu actuel.
+
+## Archives de compilation
+
+### Vérification de phase 2
 
 Une seconde compilation en répertoire vide à partir des 11 571 entrées de travail et de la chaîne agbcc produit une ROM identique octet par octet. Son SHA-256 est `f101d47b380365f5602b6c739142245378b2997a3c7bb890dabc0306a5e9eaef`. Les quatre avertissements de phase 1 restent présents. Aucun nouvel avertissement dans cette compilation.
 

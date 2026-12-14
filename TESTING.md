@@ -1,6 +1,108 @@
-# Validation et preuves attendues
+# Validation du jeu sur GBA
 
-**Phase 1 · 14 décembre 2026.** `make check` valide les données, les accès C et les tailles sur ARM. `make smoke` rejoue aussi la référence historique via le cœur mGBA 0.10.5. Les prérequis sont dans [BUILD](BUILD.md).
+La [construction locale](BUILD.md) du 14 décembre 2026 a produit la ROM SHA-256 `0c453ba6aa0c33c49b4a5474f44733f804164abfd18c60c90a27d35ae50e4fb6`. Les essais de jeu utilisent le cœur GBA de mGBA 0.10.5 et des dossiers de sauvegarde jetables. Le pilote envoie les boutons de la console. Il lit les symboles de l’ELF associé, les compteurs et l’image vidéo pour ses contrôles.
+
+## Campagnes et portée
+
+- [Équilibrage et faisabilité](BALANCING.md) détaille les séries gagnées depuis une Flash vierge, les relectures de commandes et les simulations de phase 9. Une rencontre est comptée une fois par combat joué, même après une défaite.
+- Les [40 titres français](.local/qualification/qualification.json) et les [40 titres anglais](.local/qualification-en/qualification.json) ont été obtenus puis reproduits avec les boutons enregistrés. Les 1 010 combats totalisent 7 153 tours. Les 80 comparaisons de la Flash concordent sur les 131 072 octets de la cartouche. Les 84 combats d’un essai français distinct sont décrits séparément dans le bilan.
+- Pour tester indépendamment une porte, une fin ou une interruption d’écriture, certains scénarios créent une copie de contrôle avec un état précis. Ces copies sont exclues des preuves de faisabilité. Les premiers essais de nuit du littoral et des arènes utilisent une copie de la victoire finale de phase 9. Les contrôles de retour sur l’île exploitent ensuite les deux parties gagnées sur la ROM de phase 10.
+- Le [guide](GUIDE.md) reprend des captures réelles et deux plans tirés des données graphiques. Chaque exécution avec captures produit des PNG natifs de 240 × 160 et des agrandissements de 960 × 640 par plus proche voisin. Le dossier de résultats est indiqué à la première ligne du journal du pilote concerné.
+- Le [contrôle des images](.local/qualification/frames.json) vérifie les dimensions de 2 208 paires de captures, dont 1 394 vues distinctes. Il décode les images, répète chaque pixel natif sur un carré de 4 × 4 et compare l’empreinte des pixels RGB à celle de l’agrandissement. Les 2 208 paires concordent. Les 80 messages confirmant la sauvegarde sont aussi visibles dans la langue attendue. Les deux cartes du guide sont identiques aux plans reconstruits par `make atlas`.
+
+### Retour à la galerie après le dernier titre
+
+Le [contrôle de fin de partie](tools/tests/postgame.py) démarre sur une copie de la quarantième sauvegarde de chaque partie. Pour chacune, il rejoint la galerie à pied et parcourt les 40 fiches et les deux bilans en français puis en anglais. Une nouvelle sauvegarde, un redémarrage dans la galerie et le passage à Soleil conservent les 384 octets des statistiques et des records. La sauvegarde de départ reste intacte.
+
+Le test compare aussi les pixels de la sortie vidéo aux données de la Flash. Il lit les glyphes de la petite police latine dans la ROM. Les intitulés viennent de la [table bilingue](data/strings.txt). Les nombres attendus viennent des secteurs enregistrés. Pour chaque fiche, le test contrôle le parcours, le numéro d’épreuve, les cinq intitulés et les cinq valeurs. Pour chaque bilan, il vérifie le parcours, le nombre de titres et les huit statistiques avec leurs libellés. Sur 48 captures des deux parties, la vérification a détecté chacun des 408 écarts provoqués en mémoire sur des copies. Les essais inversent la langue ou le parcours, modifient un compteur ou effacent le dernier chiffre.
+
+Les quatre visites valident **1 032 valeurs ou rapports chiffrés** sur les images, en plus des intitulés. La vérification des 384 octets porte sur les deux écritures successives, dans la galerie puis après le changement de parcours. Les journaux sont `.local/qualification-postgame.log` et `.local/qualification-en-postgame.log`. Les captures ci-dessous viennent de la partie initialement jouée en français.
+
+| Choix du parcours après réouverture | Soleil | Lune |
+|:---:|:---:|:---:|
+| ![Les deux parcours à 20 sur 20](docs/guide/parcours.png) | ![Statistiques de Soleil](docs/guide/bilan-soleil.png) | ![Statistiques de Lune](docs/guide/bilan-lune.png) |
+
+### Retour sur l’île après Lune
+
+Les deux profils ont quitté le pavillon après le quarantième titre. Chaque visite nocturne a été répétée en français et en anglais sur des copies. Ces quatre visites couvrent 88 arrêts, 192 conversations et 28 allers-retours par les sept portes. Les tuiles, les palettes et la cadence des animations ont été contrôlées à chaque arrêt. Le [jardin de nuit](docs/guide/seviper-lune-4x.png) et le [dojo](docs/guide/dojo.png) correspondent exactement aux captures de la partie française terminée.
+
+Le contrôle des douze arènes a ensuite été relancé dans les deux langues pour chaque profil. Les dix terrains du dojo sont visités depuis un nouveau profil le jour et depuis une copie de la partie terminée la nuit. Les essais de Haute Ligue et du pavillon repartent des 40 titres en changeant de parcours pour la partie diurne. Les dix combats libres consécutifs laissent les 1 968 octets de progression inchangés. Chaque visite vérifie les huit phases du décor, la transition VS et les sorties. Les deux sauvegardes sources ont la même empreinte avant et après les contrôles. Les journaux sont `.local/qualification-end-checks.log` et `.local/qualification-en-end-checks.log`.
+
+## Contrôles de la version jouable
+
+| Scénario | Résultat observé |
+|---|---|
+| Compilation isolée | [Deux cartouches identiques](BUILD.md), avant et après régénération du littoral. En-tête et somme de contrôle GBA vérifiés. |
+| `make check` | 23 tests Python et quatre exécutables C. Règles, 2 985 984 masques de trios, 1 728 transitions de série, 77 760 situations tactiques, tailles ARM, données des deux parcours et banques du littoral. |
+| [Contrôle des preuves](tools/tests/test_proof.py) | Deux banques synthétiques. 140 altérations de secteurs, une troncature, une permutation conservant la somme native et 15 incohérences de journal sont rejetées. Une série perdue est comptée à part et ne peut pas justifier un titre. Aucun de ces cas n’entre dans le décompte des victoires. |
+| `make smoke` | SHA-1 du binaire de référence intact, démarrage, sauvegarde native, recharge, premier combat et retour. Essai séparé de la ROM EBT. |
+| [Entrées rapides](tools/tests/entry.py) | Six moments de départ, deux langues, deux personnages et trois cadences. Le nom complet de sept lettres avec changement de casse, le personnage, la langue et les coordonnées correspondent dans les 72 essais. |
+| Île | Français puis anglais, création de deux profils, limites du clavier, retours et réglages. Deux sauvegardes, reprise et cinq profils protégés. |
+| [Littoral](tools/tests/coast.py) | 22 points de passage, 48 interactions et sept allers-retours par les portes pour chacune des quatre combinaisons langue/parcours. Les 88 observations retrouvent les bons blocs et palettes. Ancien extérieur sur chaque rive, nouvelle écriture et redémarrage. Révisions futures protégées. |
+| [Locations](tools/tests/rental.py) | 53 écrans, 1 109 formations individuelles comparées aux données du moteur. Listes vides ou pleines, limites 255/256, deux types, ordre alphabétique, changements rapides, compatibilité des objets, permutation, annulation, remplacement et refus. |
+| [Équipe en combat](tools/tests/party.py) | FR et EN, trois Pokémon, trois pages, quatre descriptions de capacités et numéros nationaux 025, 252 et 074. Retour par les trois menus. Équipe, six verrouillés, état du duel et taille du tas libre dans le menu retrouvés. |
+| [Premier duel](tools/tests/outcomes.py) et série | Aperçu des deux équipes, ordre, retour depuis le VS, sac bloqué, victoire, défaite, nul et forfait. Série de huit victoires avec une revanche, expiration des crédits, titre, fermeture puis lecture des statistiques. |
+| Modèles et Flash | 40 modèles nommés et relus, ordre et objets, annulation et confirmation des actions destructives. Reprise et débit unique de la revanche. Migration v1 vers v2 après confirmation. 126 cas Flash, dont les 112 interruptions décrites plus bas. |
+| Dojo et galerie | Dix terrains, six niveaux d’IA, retour au terrain et compteurs officiels inchangés. Sauvegarde en intérieur et réouverture. |
+| Accès et fins | Les vingt accès de chaque parcours, prérequis des divisions, de la Haute Ligue et du pavillon. Combats de fin sur profils préparés, générique, sauvegarde, redémarrage et indépendance des deux historiques. |
+| [Arènes](tools/tests/vistas.py) | 12 décors × 2 parcours × 2 langues. Les dix environnements libres, la Haute Ligue et le pavillon, leurs entrées et sorties, l’animation du public et la présentation VS. |
+| Loyauté de l’IA | Huit situations jouées trois fois avec la même graine au premier choix. Un changement de réserve cachée laisse la décision inchangée. Modifier la capacité sélectionnée ne change pas l’intention déjà fixée. L’action publique peut modifier le tour suivant. |
+
+Les 13 scénarios ont terminé sans erreur. Le journal local `.local/qualification-regression.log` recense chaque essai. Les rapports de progression, de rythme et d’arènes sont repérés par `.local/qualification-progression.log`, `.local/qualification-tempo.log` et `.local/qualification-vistas.log`. Les autres suivent le même nommage.
+
+Le [générateur du littoral](tools/coast/island.c) a aussi été exécuté sous AddressSanitizer et UndefinedBehaviorSanitizer. Les sept banques graphiques et la grille de collisions sont identiques octet par octet à celles du générateur de référence de cette étape. Les deux cartes jouables et les neuf descriptions de cartes sont restées inchangées.
+
+## Réactivité du démarrage
+
+La préparation des fonds du menu bloquait parfois la lecture suivante. Le premier essai de profil en anglais a signalé un personnage et un nom inattendus avant toute inscription. L’outil de reproduction envoie des impulsions de deux images et mesure le registre des touches lues par la boucle principale. Il compare l’écran atteint et le contenu du profil après le débarquement. Chaque cadence couvre six instants de départ avec les deux personnages et les deux langues.
+
+| Intervalle entre deux pressions | Ancien dessin pixel par pixel | Remplissage par rangées de tuiles |
+|---|---:|---:|
+| 13 images | 17 / 24 | 24 / 24 |
+| 8 images | 0 / 24 | 24 / 24 |
+| 6 images | Non testé | 24 / 24 |
+
+Le titre utilise désormais le même dessin que les menus de compétition. Sur les nouveaux relevés, la durée observée entre la détection de la pression et celle du relâchement atteint au plus trois images sur le choix du personnage et cinq sur le clavier. Le pilote a également lu la sortie vidéo. Les deux portraits et le cadre du personnage choisi sont apparus avant la commande suivante dans les 108 vues contrôlées. Les journaux privés sont `.local/release-entry-reference.log` et `.local/qualification-entry-screen.log`.
+
+## Rythme et son
+
+[tempo.py](tools/tests/tempo.py) contrôle les quatre réglages dans les deux langues, avec et sans animations, et vérifie une sauvegarde puis une reprise du réglage ×4. Le même premier coup est sélectionné par les boutons. Le test vérifie le curseur et le débit d’un seul PP. Il échantillonne le menu à chaque image pendant les mesures d’ouverture et de premier tour, sans maintenir A ou B. Une impulsion B toutes les 160 itérations permet de passer un éventuel arrêt de dialogue.
+
+Les valeurs ci-dessous comptent des **images GBA**. Chaque cellule donne l’entrée jusqu’au premier menu, le premier tour depuis la sélection de l’attaque, puis le combat entier de quatre tours. Le total inclut les commandes du pilote et retire les 192 images de mesure audio. Tous les essais de ce tableau ont duré quatre tours. Le premier tour est plus directement comparable que le combat complet, dont le déroulement dépend aussi de l’aléatoire.
+
+| Langue et effets | ×1 | ×2 | ×3 | ×4 |
+|---|---:|---:|---:|---:|
+| Français, animations | 780 / 1 211 / 4 780 | 673 / 937 / 3 679 | 637 / 741 / 3 231 | 621 / 721 / 3 087 |
+| Français, sans animations | 681 / 948 / 3 650 | 570 / 524 / 2 443 | 535 / 492 / 2 172 | 516 / 474 / 2 027 |
+| Anglais, animations | 965 / 1 247 / 5 073 | 684 / 955 / 3 672 | 642 / 752 / 3 259 | 625 / 729 / 3 111 |
+| Anglais, sans animations | 868 / 983 / 3 812 | 579 / 542 / 2 446 | 541 / 504 / 2 226 | 520 / 483 / 2 052 |
+
+Au réglage ×4, le combat français prend environ 51,7 s au lieu de 80,0 s avec animations, et 33,9 s au lieu de 61,1 s sans animations, sur la base de 59,73 images/s. Les facteurs mesurés sont 1,55 et 1,80. Le réglage agit sur des délais ciblés. Une accélération globale modifierait la cadence des commandes et du mixage.
+
+Sur les 16 mesures audio de 192 images au menu de combat, le [pilote mGBA](tools/tests/mgba_runner.c) relève toujours 210 672 paires d’échantillons à 65 536 Hz. Le compteur musical avance de 253 ou 254 unités. Aucun échantillon n’atteint le seuil d’écrêtage du contrôle. Les huit phases du décor défilent pendant l’écoute instrumentée. Cela contrôle le signal et la cadence du thème testé. L’appréciation du mixage à l’oreille reste ouverte.
+
+### Musiques de l’île, des rencontres et des fins
+
+Le [test des thèmes](tools/tests/music.py) recharge les points de passage des deux campagnes. Il reproduit les commandes jusqu’au face-à-face, vérifie l’adversaire et la graine, puis laisse jouer la musique de présentation et celle du combat. Les autres extraits couvrent le titre, l’île le jour et la nuit, l’arrivée au bar Ludicolo et le retour au quai, la victoire et la défaite, le trophée du Crochet d’or et le générique. Le test vérifie l’adresse du morceau, la progression du lecteur musical et la sortie stéréo de mGBA. Ses commandes supplémentaires de mesure sont exclues des relectures.
+
+| Profil de départ | Extraits de 192 images | Thèmes distincts | Paires d’échantillons | Crête maximale | Écrêtages détectés |
+|---|---:|---:|---:|---:|---:|
+| Français | 46 | 35 | 9 690 912 | 24 528 | 0 |
+| Anglais | 46 | 35 | 9 690 912 | 24 528 | 0 |
+
+Les deux contrôles retrouvent la même liste de 35 thèmes dans le même ordre. Chacun des 92 extraits contient un signal variable et 210 672 paires d’échantillons à 65 536 Hz. Le seuil contrôlé est de 32 767 en valeur absolue. Les journaux `.local/qualification-music.log` et `.local/qualification-en-music.log` indiquent les répertoires contenant les rapports `audio.json`.
+
+## Mémoire et limites
+
+La liaison utilise 18 600 208 octets de ROM avant remplissage, 254 143 octets d’EWRAM et 30 892 octets d’IWRAM. Les deux campagnes complètes retrouvent les mêmes valeurs minimales observées pour le tas aux menus de combat et la pile en fin d’image.
+
+Dans les relevés du littoral, les 88 fenêtres initiales puis les 88 fenêtres de retour nocturne ont chacune fait avancer le compteur du décor de 96 unités en 96 images. Les rapports des écrans de combat, d’arène, d’archives et de sélection mesurent le tas par lecture de la liste des blocs. Le minimum aux menus de combat et aux résultats est de 23 188 octets libres. La fiche d’équipe ouverte en combat laisse 14 524 octets libres aux points contrôlés. Les allocations de la fiche ont été rendues au retour. Le registre de pile échantillonné en fin d’image descend à `0x03007BDC`, soit 816 octets au-dessus de la fin de l’allocation statique IWRAM. Ces points de mesure peuvent manquer des pointes transitoires au sein d’une image.
+
+Les contrôles automatiques et visuels ont été effectués en émulation. Aucun essai sur console ou cartouche physique, ni écoute humaine de l’ensemble des thèmes. Les tests couvrent les parcours et interfaces décrits. Ils n’épuisent pas toutes les combinaisons d’actions et d’effets du moteur.
+
+## Archives par phase
+
+Les sections suivantes conservent les essais antérieurs et leur périmètre d’origine. La version finale du littoral et les chiffres de la campagne courante figurent plus haut.
 
 ## Phase 2 · Démarrage, île et Flash
 

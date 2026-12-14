@@ -1,6 +1,6 @@
 # Registre des décisions
 
-**14 décembre 2026 · Phase 2.** Architecture du [projet](PROMPT/EMERALD_BATTLE_TOWER.md) approuvée. Les arbitrages de gameplay restent classés par échéance.
+**14 décembre 2026 · Phases 1 à 10.** Architecture du [projet](PROMPT/EMERALD_BATTLE_TOWER.md) approuvée. Les arbitrages de gameplay restent classés par échéance.
 
 ## Décisions acquises
 
@@ -17,7 +17,7 @@
 | D09 | Utiliser directement le dossier complet `./pokeemerald/` fourni par le propriétaire | Conserver le code et toutes les ressources. Aucun second clone ni ROM de diagnostic. |
 | D10 | Utiliser agbcc pour le témoin et contrôler les modules de compétition séparément | Deux ROM identiques et essai mGBA reproductible. Conserver cette référence pour les comparaisons. |
 
-- **D11 · 14 décembre 2026.** Le propriétaire demande de conserver le bâtiment Séviper. Le jardin et le bâtiment proviennent des blocs fournis. Le pavillon est accessible à l’ouest. Sa fonction actuelle de conseil reste réversible.
+- **D11 · 14 décembre 2026.** Le propriétaire demande de conserver le bâtiment Séviper. Le jardin et le bâtiment proviennent des blocs fournis. Le pavillon est accessible à l’ouest. Le hall abrite les conseils et le défi final du Crochet d’or.
 - **D12 · 14 décembre 2026.** La ROM de travail a un nom distinct pour isoler sa sauvegarde. La version 1 du profil utilise la zone réservée du bloc 2. Une sauvegarde partielle, inconnue ou endommagée bloque l’écriture. La restauration d’une autre génération reste un chantier de phase 6.
 - **D13 · 14 décembre 2026.** Quatre intérieurs réutilisent des plans fournis avec leurs propres événements EBT. Le stade et le centre présentent les futurs services. Aucun lancement de compétition avant les phases suivantes.
 - **D14 · 14 décembre 2026.** Le propriétaire valide les [deux maquettes de l’île](docs/island/TODO.md) pour la phase 10. Conserver le pavillon Séviper de D11. Intégrer le ferry Wailord, le bar Ludicolo, la fontaine Milobellus, le dojo Hariyama et le phare Pharamp sur une île aux côtes irrégulières. Garder la même géographie pour Soleil et Lune.
@@ -31,7 +31,7 @@
 | Sauvegarde | Essayer une extension versionnée en fin de stockage dans les deux copies complètes. Réserver un budget et tester le pilote avant adoption. | Un format de compétition dédié offre davantage de liberté mais nécessite un chargeur, des migrations et une campagne de résistance aux coupures plus lourds. |
 | Premier jalon jouable | Commencer par le bas niveau pour valider immédiatement le plafond, une division et les huit combats | La catégorie suprême simplifie les niveaux, mais reporte les tests des choix impossibles. |
 
-**Stockage.** Le rapport de liens confirme les 1 968 octets disponibles en fin de stockage. Le format reste à tester avant adoption. Les tailles natives sont inchangées. Le profil de phase 2 est distinct des futurs modèles d’équipe.
+**Stockage.** Les 1 968 octets disponibles en fin de stockage contiennent l’archive v2. Les tailles natives restent inchangées. Le profil v1 de phase 2 migre lors de la prochaine sauvegarde manuelle.
 
 ## Hypothèses réversibles · 14 décembre 2026
 
@@ -55,7 +55,15 @@ Le propriétaire a demandé de poursuivre les phases jusqu’au jeu complet. Les
 | Phase 7 | Niveaux adverses en suprême, accès aux divisions et conditions du défi | Niveau 100 symétrique et déblocage par victoire précédente sont simples à lire. Des exceptions peuvent diversifier les défis et doivent être explicites. |
 | Phase 8 | Frontières des séries de champions | Verrouillage par groupe ou pour toute la tour, gestion de l’élite, règles de défaite, crédits et éventuelle distinction entre champion final et défi général changent fortement la difficulté et le nombre de preuves. |
 
-Les noms publics, emblèmes, personnages, musique et détails des décors restent à créer dans les phases correspondantes. Pour chaque décision future, consigner date, choix validé, raison, données ou sauvegardes concernées et tests à rejouer.
+## Choix techniques de phase 10
+
+- **D15** · Les sept services restent accessibles à pied sur le même relief dans Soleil et Lune. Deux rives connectées partagent une caméra et des banques de tuiles propres à l’éclairage. Les anciens profils extérieurs retrouvent le quai ou la place de la tour selon la rive enregistrée. Une case intérieure reste inchangée. Les anciennes coordonnées ne sont remplacées sur Flash qu’après confirmation.
+- **D16** · Les vitesses ×1 à ×4 agissent sur les délais visuels, les textes, les déplacements de présentation et les PV. La simulation, les boutons, la musique et les cris gardent leur cadence. Une avance globale des tâches risquerait de doubler une commande et de désynchroniser les sons. Les [mesures](TESTING.md) donnent les durées réelles.
+- **D17** · La scène de combat garde les fenêtres et sprites du moteur. Les 32 pixels du haut du terrain accueillent les panoramas et les tribunes. Les décors des attaques restent prioritaires. Les deux parcours partagent les règles et les commandes.
+- **D18** · Les outils de test et leurs journaux restent sur le poste de développement. Aucune composition gagnante, graine ou séquence de boutons n’est proposée dans les écrans de jeu.
+- **D19** · Le catalogue et la fiche d’équipe en combat utilisent le numéro national pour maintenir le même repère parmi les 386 espèces. L’affichage ne dépend plus de l’activation du Pokédex de l’aventure. Les identifiants internes et les données de sauvegarde ne changent pas.
+- **D20** · Le générateur du littoral s’exécute en C11 sur le poste de développement. Les cartes et les sept banques sont livrées avec le jeu. Python contrôle les chemins et copie les données générées après validation. Les cartes de référence se reconstruisent depuis les banques du jeu.
+- **D21** · Le démarrage partage les fonctions de dessin des guichets. Les deux utilisent une fenêtre de 30 × 20 tuiles. Le dessin par rangées de huit pixels évite les pressions manquées observées pendant le choix du personnage. Voir [les cadences testées](TESTING.md#réactivité-du-démarrage).
 
 ## Application · persistance
 

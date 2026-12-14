@@ -1,12 +1,18 @@
 # Direction artistique et navigation GBA
 
-**Intention de conception à valider sur matériel émulé.** Les écrans de démarrage et du profil sont jouables en phase 2. Voir les [captures](PROGRESS.md). Le français est prioritaire pour les contrôles visuels. La version anglaise a les mêmes exigences.
+Le [guide illustré](GUIDE.md) et les [contrôles mGBA](TESTING.md) montrent la version jouable. Chaque capture native mesure 240 × 160 pixels. Les agrandissements privés utilisent le plus proche voisin.
 
 ## Identité et lisibilité
 
-Un événement sportif sur une île tropicale. Proposer une base bleu profond pour la lisibilité, des zones claires couleur sable, du turquoise pour les repères de navigation et un accent chaud pour le choix actif. Distinguer chaque coupe par une silhouette d’emblème, un motif de bord et un timbre sonore, en plus de la couleur. La nuit du second parcours conserve le contraste des textes. Les éléments définitifs seront originaux ou fournis.
+Le titre montre le stade depuis la baie. Sur l’île, l’arrivée se fait au quai du ferry Wailord. L’ouest conserve le jardin de Séviper et son escalier. Les [plans de jour](docs/guide/carte-soleil.png) et [de nuit](docs/guide/carte-lune.png) utilisent les tuiles GBA assemblées sans les visiteurs. L’éclairage change avec le parcours, les confettis avec le palmarès.
 
-Composer sur 30 × 20 tuiles de 8 pixels. Employer des cadres nets, ombres courtes, dégradés par paliers et curseurs animés. Une sélection reste lisible sur une image fixe. Afficher chiffres, formes et libellés en complément des couleurs. Éviter les motifs sous les textes et les longues animations bloquantes. La barre d’aide indique les commandes réellement disponibles. Garder l’interface de combat native de la base fournie.
+Au démarrage, le [contrôle des portraits](tools/tests/entry.py) vérifie les deux personnages et le cadre de sélection directement dans la sortie vidéo. Le dessin est commun au clavier et aux guichets.
+
+Dans les menus sportifs, le curseur est doré avec une flèche. Les choix du trio portent chacun un numéro sur fond turquoise. Les conseils de navigation restent au bas de l’écran. Les quatre coupes ont des emblèmes distincts. Les deux dresseurs entrent par les côtés à l’écran VS. A permet de lancer le combat ou B de corriger le trio. Les panoramas animés occupent le haut du terrain, en laissant le HUD et les commandes de combat natifs en place.
+
+| Sur le quai | Les locations | Combat |
+|:---:|:---:|:---:|
+| ![Wailord](docs/guide/ferry.png) | ![Catalogue](docs/guide/locations.png) | ![Tribunes](docs/guide/combat.png) |
 
 ## Parcours des écrans
 
@@ -14,7 +20,7 @@ Composer sur 30 × 20 tuiles de 8 pixels. Employer des cadres nets, ombres court
 |---|---|---|
 | Introduction et titre | Identité, variante du parcours, reprise | Passage rapide, choix de langue initial et retour au titre sans contourner la vérification Flash |
 | Profil | Personnage puis clavier de nom | Prévisualisation, accents, effacement et confirmation |
-| Île | Lieux distincts, portes, signalétique, PNJ utiles | Croix directionnelle, course par défaut, B marche, A interagit, Start donne accès aux services prévus |
+| Île | Lieux distincts, portes, signalétique, PNJ utiles | Croix directionnelle, course par défaut, B marche, A interagit, START ouvre les options, SELECT les locations |
 | Coupe et division | Trophée, progression, verrou et condition d’accès | Consulter le règlement avant l’inscription, revenir sans perdre le brouillon |
 | Centre des équipes | Dix modèles pour la règle, six membres, objets | Charger, consulter, renommer, remplacer ou effacer avec confirmation des opérations destructrices |
 | Catalogue | Liste, filtre, position et six places | Détail et édition, retour au même ID et à la même position visible |
@@ -26,18 +32,28 @@ Composer sur 30 × 20 tuiles de 8 pixels. Employer des cadres nets, ombres court
 
 ## Catalogue et fiche
 
-**Hypothèse de découpage à mesurer.** Bandeau de 16 px, zone centrale de 96 px pour six lignes de 16 px, rangée permanente des six emplacements de 32 px, aide de 16 px. Largeur centrale possible de 144 px pour la liste et 96 pour la synthèse. Tester les noms et icônes avant de figer ces dimensions. Si le détail est trop long, ouvrir une page dédiée.
+La [liste de locations](pokeemerald/src/ebt/rental.c) place six lignes de 137 × 14 pixels à gauche avec un pas de 15 pixels. Le compteur, le numéro national et le niveau restent visibles. Un volet de 91 × 87 pixels à droite contient le portrait et les types. Un bandeau permanent de six places montre la composition. Quand un filtre ne renvoie aucun résultat, un rappel SELECT remplace la liste et le portrait.
 
-- Haut et bas déplacent d’une entrée avec répétition progressive. L/R déplacent d’une page en liste, changent de page sur la fiche. Select ouvre tri et filtres, Start atteint le groupe des six, A ouvre les actions, B remonte d’un niveau. Ce schéma est proposé, hors commandes natives de combat.
+- Haut et bas déplacent d’une entrée avec répétition progressive. L/R déplacent d’une page en liste, changent de page sur la fiche. SELECT ouvre tri et filtres, START atteint le groupe des six, A ouvre les actions, B remonte d’un niveau. Ce schéma est proposé, hors commandes natives de combat.
 - Numéro ou alphabet localisé, filtre par type simple ou secondaire et compatibilité. Préserver la position par identifiant stable. Après filtre, revenir à l’entrée la plus proche disponible. En liste vide, laisser les filtres et le retour accessibles.
 - Conserver les six places dans le mode de sélection. Distinguer vide, choisi, inéligible, objet déjà attribué et groupe complet. Permettre retrait, remplacement, réorganisation et inspection avant confirmation. Toute erreur doit nommer la contrainte et permettre de la corriger.
-- Fiche d’identité avec illustration, nom, numéro, niveau, types, nature et objet. Page des statistiques avec six valeurs et talent décrit. Page des attaques listant les quatre choix, puis puissance, précision, PP et description de l’attaque survolée. Aucun accès à une édition des caractéristiques.
+- La fiche présente d’abord le portrait, le numéro, les types, le niveau, la nature, le talent, sa description et l’objet. La deuxième page contient six statistiques. La troisième montre les capacités apprises avec puissance, précision, PP et description du choix actif. Les emplacements réellement vides restent en dehors de la navigation.
 
 ## Avant-match
 
-Proposition de grille verticale à tester à 240 × 160. Deux colonnes de 120 px. En hauteur, 16 px de titres, 6 × 16 px de lignes en regard, 32 px d’inspection et 16 px de somme et commandes. Garder les douze membres identifiables. Utiliser des miniatures dédiées ou des tuiles de fond si les icônes natives de 32 px se chevauchent. Niveaux, types et objets doivent être consultables pour chaque membre sans quitter l’aperçu. Le volet d’inspection développe les symboles et noms longs. Tester une alternative à deux rangées de six si les noms ne tiennent pas.
+L’[aperçu](pokeemerald/src/ebt/event.c) aligne deux colonnes de 116 pixels sur six lignes. Les noms et niveaux restent affichés pour les douze membres. Le panneau de 236 × 32 pixels indique les types et l’objet du membre survolé, la somme des niveaux, le plafond éventuel et le nombre de sélections.
 
-Afficher les rangs 1, 2 et 3 sur les membres retenus. Le premier commence. Le curseur peut examiner le camp opposé mais ne peut pas ouvrir ses données privées. A ajoute ou retire un membre du joueur, B annule le dernier choix, confirmation distincte après trois. Aucun indice sur les trois choix adverses, y compris dans les changements d’animation, le tri ou le temps de calcul.
+Gauche et droite changent de camp. Seule la colonne du joueur accepte A. B annule le dernier choix ou ramène le curseur sur la colonne du joueur. START ouvre le face-à-face après trois choix. L’adversaire a déjà fixé sa sélection. Les numéros 1 à 3 apparaissent uniquement chez le joueur.
+
+## Textes bilingues
+
+Les identifiants EBT sont regroupés dans [strings.txt](data/strings.txt), les lexiques dans [data](data/) et les textes de combat et de résumé dans [battle-fr.txt](data/battle-fr.txt) et [party-fr.txt](data/party-fr.txt). [language.py](tools/language.py) associe les noms de symboles anglais aux traductions françaises et vérifie les variables et les sauts de page. Les largeurs sont lues dans les polices de la base.
+
+- Les 354 noms de capacités tiennent dans 64 pixels avec la police étroite. Les descriptions de capacités, talents et objets du catalogue occupent au plus 230 pixels.
+- Le plus long des 1 416 textes de rival mesure 186 pixels en petite police étroite pour une limite de 212. Les 86 dialogues des cartes EBT contiennent 172 lignes, de largeur maximale 179 pixels pour une limite de 208.
+- La fiche de combat et le catalogue partagent le numéro national. Le [test des fiches](tools/tests/party.py) vérifie en mémoire les tuiles affichées pour les numéros 025, 252 et 074 en français et en anglais.
+- Les 369 identifiants de la table de combat sont couverts, y compris les entrées vides. Le dictionnaire français compte 503 symboles de combat et 43 libellés de groupe et de résumé. Les substitutions sont vérifiées à la génération. La boîte de combat adapte les retours à la ligne après substitution.
+- Voir [les tests du contenu](tools/tests/test_content.py). La validation automatique des largeurs complète les contrôles visuels et ne préjuge pas du rendu de toute combinaison dynamique possible.
 
 ## Budget et vérification
 

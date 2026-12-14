@@ -1,8 +1,37 @@
 # Emerald Battle Tower · État du projet
 
-**14 décembre 2026 · Phase 8 terminée, phase 9 en cours.** Le propriétaire a validé l’architecture GBA. Le dossier [pokeemerald](pokeemerald/) fourni localement est la base de travail. Le [brief](PROMPT/EMERALD_BATTLE_TOWER.md) est intact.
+**14 décembre 2026 · Les phases 0 à 10 sont terminées et vérifiées dans mGBA 0.10.5.** La version jouable est une cartouche de 32 Mio, autonome et hors ligne. La sauvegarde est manuelle. Ouvrir la ROM dans mGBA et appuyer sur START.
 
-La [refonte de l’île](docs/island/TODO.md) est validée pour la phase 10. Les maquettes Soleil et Lune restent à intégrer au jeu. Les liens vers `.local/` et les ROM dans les bilans ci-dessous désignent des fichiers de travail privés.
+[ROM GBA](pokeemerald/emerald_battle_tower.gba) · [Guide de jeu](GUIDE.md) · [Plan de l’île](docs/guide/carte-soleil.png) · [Vérifications](TESTING.md) · [Équilibrage](BALANCING.md)
+
+SHA-256 de la ROM `0c453ba6aa0c33c49b4a5474f44733f804164abfd18c60c90a27d35ae50e4fb6`. La [base fournie](pokeemerald/) et le [brief](PROMPT/EMERALD_BATTLE_TOWER.md) restent dans le dossier du projet. Le jeu et ses preuves ont été construits localement. Les ROM, les stratégies et le contenu de `.local/` restent privés. Aucun envoi ou déploiement.
+
+## Phase 10 · Version jouable
+
+L’île réunit le stade, la Tour, les locations, la galerie et le dojo. Le [pavillon Séviper](docs/guide/seviper-lune-4x.png) garde son jardin, l’escalier dans la gueule et son pont à l’ouest. Le Crochet d’or s’y joue à la fin de chaque parcours. Les [deux cartes](docs/island/TODO.md) partagent les mêmes chemins. Les 88 contrôles du littoral couvrent les deux langues et les deux éclairages. Les deux profils terminés ont ensuite servi à 88 nouveaux contrôles de nuit. Les anciens profils extérieurs ont retrouvé leur rive et conservé leur progression.
+
+Le catalogue propose 1 109 configurations fixes, 386 espèces et 60 objets. Chaque parcours comprend dix épreuves de coupe, huit étages, la Haute Ligue et le Crochet d’or. Les 118 dresseurs de Soleil reviennent sur Lune avec six autres espèces. Le dojo permet d’essayer les quatre règlements, six niveaux d’IA et dix terrains sans modifier les résultats officiels.
+
+| Partie depuis une Flash vierge | Soleil | Lune | Combats | Tours | Relectures avec Flash identique |
+|---|---:|---:|---:|---:|---:|
+| Français, ×1 sans animations | 20/20 | 20/20 | 554 | 3 939 | 40/40 |
+| Anglais, ×4 avec animations | 20/20 | 20/20 | 456 | 3 214 | 40/40 |
+
+Les deux parties ont été jouées par commandes GBA dans mGBA. Les 1 010 combats incluent les défaites et les revanches sauvegardées. Le [bilan](BALANCING.md) documente aussi 84 combats sur une copie séparée de la partie française. Chaque série gagnée garde les mêmes six locations et les mêmes objets. Les relectures comparent les deux trios, les crédits, les résultats, les compteurs et les 128 Kio de Flash après chaque titre. Les deux sauvegardes finales ont été rouvertes en français et en anglais dans la galerie.
+
+La [compilation propre](BUILD.md) reproduit les 33 554 432 octets avant et après régénération du littoral. Les [tests](TESTING.md) comprennent 23 tests Python, quatre exécutables C, 13 scénarios de régression sous mGBA, 72 créations de profil à différentes cadences, les campagnes, les galeries et le contrôle instrumental de 35 thèmes. Les vitesses raccourcissent les délais ciblés. Le réglage ×4 donne un facteur de 1,55 avec animations et 1,80 sans animations sur le combat français mesuré.
+
+### Limites et suite
+
+Les [choix de conception](DECISIONS.md) indiquent les seuils retenus, les exceptions de capacités, les nuls et le verrouillage par série. Le prochain contrôle utile est un essai par des joueurs pour apprécier la difficulté et le mixage. Les performances sur cartouche physique et la résistance matérielle aux coupures restent à vérifier sur console. Les essais de corruption et d’interruption ont été réalisés sur des copies jetables. Les essais ont utilisé uniquement les sauvegardes des profils de test.
+
+## Archives des phases 1 à 9
+
+Les mesures, les points encore ouverts et les liens privés ci-dessous décrivent l’état à la fin de chaque phase. Pour la version jouable, consulter le tableau ci-dessus et la [feuille de route](ROADMAP.md).
+
+## Phase 9 · Locations et faisabilité
+
+Les quatre règlements proposent 1 109 configurations fixes pour 386 espèces. Les 236 compositions adverses comprennent 118 revanches sans espèce commune avec le premier passage. Les 40 séries ont été gagnées sous mGBA sur la version de phase 9 depuis un profil vierge, avec sauvegarde puis redémarrage après chaque titre. Les relectures et les campagnes comparatives sont détaillées dans [équilibrage](BALANCING.md). Les deux parties de phase 10 ont ensuite confirmé ces résultats sur la version jouable.
 
 ## Phase 8 · Champions, Séviper et Lune
 
@@ -17,7 +46,7 @@ Dix épreuves au stade et 80 adversaires du parcours Soleil écrits à la main. 
 
 - 256 espèces, 682 configurations. Compilation et tests hôtes réussis. À cette étape, EWRAM 253 095 octets, IWRAM 30 892 et SHA-256 `8a2d606031ced8bb800d18421ef7c4b49d011595f991447ceb10c31f463eb0a5`.
 - mGBA, tests des dix premiers combats et des verrous sur fichiers isolés de contrôle, en français et anglais. Les droits d'accès simulés servent seulement à tester les menus. Le test du dojo a lancé les dix décors, comparé l'environnement en mémoire et vérifié la neutralité du libre. Aller-retour à pied, galerie, sauvegarde intérieure, relecture des résultats. Journaux `.local/p7-{access,overworld,series}.log`.
-- Coupe Corail gagnée et reproduite depuis un démarrage à froid en 51 014 images. Les neuf autres séries demandent encore une preuve de victoire complète. Les deux parcours et leurs témoins feront l'objet d'une vérification finale après équilibrage.
+- Coupe Corail gagnée et reproduite depuis un démarrage à froid en 51 014 images. Les preuves des neuf autres séries et de l’ensemble des deux parcours figurent aux phases 9 et 10.
 
 ## Phase 6 · Sauvegarde native et reprise
 
@@ -68,11 +97,9 @@ La tranche initiale contient 74 configurations au premier règlement et 60 objet
 - **Données EBT.** [Quatre règlements](data/cups.json), identifiants stables, libellés de travail FR/EN, dix divisions et 80 rencontres prévues par parcours. Génération C, six tests Python, vérifications C sur Mac et compilation ARM avec contrôle des tailles des [structures](include/ebt/). Les adversaires restent à concevoir.
 - **Mémoire.** 12 444 octets d’EWRAM disponibles hors réservations actuelles. Le plus grand bloc libre du tas passe de 102 944 à 23 188 octets au menu de combat et retrouve 102 944 au retour. Voir [architecture §10](TECHNICAL_ARCHITECTURE.md).
 
-## Suite
+## Rappel de l’audit de phase 0
 
-Consulter la [feuille de route](ROADMAP.md) pour les critères de chaque phase. Les mesures de chaque étape sont historiques.
-
-## Fonctions de référence potentiellement réutilisables
+### Fonctions de référence étudiées
 
 | Ensemble | Preuve dans la référence | Condition |
 |---|---|---|
@@ -83,7 +110,7 @@ Consulter la [feuille de route](ROADMAP.md) pour les critères de chaque phase. 
 | Navigation et affichage | Sélection de l’Usine, ordre du menu d’équipe, fiche verrouillée, cartes du Dôme | Adapter à 386 entrées et à l’aperçu simultané des deux groupes de six |
 | Sauvegarde | Pilote Flash 1 Mbit, rotation, sommes et copies de secours | Vérifier tailles, cohérence des générations, compatibilité et coupures |
 
-## Fonctions à concevoir ou à adapter
+### Fonctions développées ou adaptées
 
 | Livrable | Nature du travail | Première preuve |
 |---|---|---|

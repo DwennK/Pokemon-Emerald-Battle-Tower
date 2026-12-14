@@ -1,6 +1,6 @@
 # Plan de développement
 
-**Architecture validée, phase 8 terminée.** [Résultats et limites](PROGRESS.md). Le propriétaire a autorisé les phases 3 à 10 jusqu’à la fin du jeu. La validation d’une phase précède l’extension du contenu. Les critères de [TESTING](TESTING.md) s’appliquent après chaque phase d’implémentation.
+**Phases 0 à 10 terminées et vérifiées sous mGBA.** [Version jouable et limites](PROGRESS.md) · [Guide](GUIDE.md) · [Résultats des tests](TESTING.md). Chaque étape ci-dessous décrit le critère de passage à la suivante.
 
 ## Phase 0 · Audit
 
@@ -77,9 +77,9 @@
 
 ## Phase 9 · Contenu et équilibrage
 
-- [ ] Compléter les locations disponibles selon les ressources fournies et les règles. Revoir manuellement les six adverses de chaque rencontre.
-- [ ] Affiner l’IA jusqu’au niveau extrême, contrôler les informations privées et comparer plusieurs agents.
-- [ ] Produire les témoins complets par série, champions et défis. Traiter les compositions dominantes, inutilisables ou dépendantes du hasard.
+- [x] Compléter les locations disponibles selon les ressources fournies et les règles. Revoir manuellement les six adverses de chaque rencontre.
+- [x] Affiner l’IA jusqu’au niveau extrême, contrôler les informations privées et comparer plusieurs agents.
+- [x] Produire les témoins complets par série, champions et défis. Traiter les compositions dominantes, inutilisables ou dépendantes du hasard.
 
 **Sortie attendue.** Registre de faisabilité complet et reproductible selon [BALANCING](BALANCING.md).
 
@@ -87,12 +87,12 @@
 
 ### Refonte de l’île
 
-- [ ] Réaliser la [refonte tropicale validée et ses cinq nouveaux repères](docs/island/TODO.md) en préservant le pavillon Séviper et son accès à pied. Suivre les maquettes [Soleil](docs/island/soleil.png) et [Lune](docs/island/lune.png).
+- [x] Réaliser la [refonte tropicale validée et ses cinq nouveaux repères](docs/island/TODO.md) en préservant le pavillon Séviper et son accès à pied. Suivre les maquettes [Soleil](docs/island/soleil.png) et [Lune](docs/island/lune.png).
 
 ### Qualification finale
 
-- [ ] Finaliser graphismes, décors, tribunes, personnages, transitions, générique, sons, musiques et traductions.
-- [ ] Qualifier vitesses natives, animations indépendantes, durée réelle par segment, mémoire et cadence.
-- [ ] Rejouer l’ensemble des tests, examiner chaque écran FR/EN et revalider les témoins après toute modification de comportement.
+- [x] Finaliser graphismes, décors, tribunes, personnages, transitions, générique, sons, musiques et traductions.
+- [x] Qualifier vitesses natives, animations indépendantes, durée réelle par segment, mémoire et cadence.
+- [x] Rejouer l’ensemble des tests, examiner chaque écran FR/EN et revalider les témoins après toute modification de comportement.
 
-**Sortie attendue.** ROM locale qualifiée, dossier de preuves et limites résiduelles explicites. Publication soumise à autorisation séparée.
+**Résultat du 14 décembre 2026.** [ROM locale](pokeemerald/emerald_battle_tower.gba) reconstruite à l’identique dans un dossier vierge. Les deux [parties complètes](BALANCING.md) ont été reproduites depuis une Flash vierge. Les 80 contrôles des titres et les 1 010 combats concordent. Les [essais](TESTING.md) couvrent les écrans et parcours décrits en français et en anglais. Les tests ne couvrent pas toutes les combinaisons de capacités et d’effets du moteur. Aucun test sur cartouche physique ni évaluation humaine complète du mixage ou de la difficulté. La publication reste soumise à autorisation séparée.

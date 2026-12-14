@@ -1,12 +1,12 @@
 # Emerald Battle Tower · Cahier des charges
 
-**Version de cadrage du 14 décembre 2026.** Ce document décrit le jeu cible. Le [brief intégral](PROMPT/EMERALD_BATTLE_TOWER.md) conserve toutes les exigences d’origine. Les arbitrages à venir sont consignés dans [DECISIONS](DECISIONS.md). Voir [la progression](PROGRESS.md) pour le périmètre jouable.
+**Version de cadrage du 14 décembre 2026.** Ce document décrit le jeu cible. Le [brief intégral](PROMPT/EMERALD_BATTLE_TOWER.md) conserve toutes les exigences d’origine. Les choix de réalisation sont consignés dans [DECISIONS](DECISIONS.md). Voir [la progression](PROGRESS.md) pour le périmètre jouable.
 
 ## Promesse
 
 Un joueur arrive sur une île de compétition, compose une équipe de location et tente de gagner une série par ses choix. Il peut revenir avec exactement les mêmes moyens après sa première défaite ou sa centième victoire. Les trophées témoignent d’une réussite. Ils n’augmentent jamais la puissance de l’équipe.
 
-Le modèle de compétition s’inspire de Pokémon Stadium 1 européen. La génération III sur GBA sert de référence aux combats, aux commandes et à l’esprit graphique. Les lieux, personnages, textes, habillages, emblèmes, trophées et créations sonores ont une identité propre. Seules les ressources originales ou directement fournies sont utilisables.
+Le modèle de compétition s’inspire de Pokémon Stadium 1 européen. La génération III sur GBA sert de référence aux combats, aux commandes et à l’esprit graphique. Les lieux, personnages, textes, habillages, emblèmes et trophées ont une identité propre. Les thèmes et effets sonores proviennent de la base fournie. Seules les ressources originales ou directement fournies sont utilisables.
 
 ## Cadre de jeu
 
@@ -19,10 +19,10 @@ Le modèle de compétition s’inspire de Pokémon Stadium 1 européen. La gén�
 
 Introduction originale courte → titre personnalisé → langue au premier lancement → nouvelle partie ou reprise → profil → choix du personnage → nom → embarcadère. Permettre une reprise directe de la série suspendue. Aide facultative par des dialogues brefs.
 
-| Lieu | Service à rendre | Identité proposée |
+| Lieu | Service | Repère |
 |---|---|---|
 | Embarcadère et réception | Arrivée, orientation, aide, paramètres | Pontons, fanions, vue sur le stade |
-| Pavillon Séviper | Conseils de composition dans le hall | Jardin à l’ouest, gueule ouverte et escalier rouge à conserver |
+| Pavillon Séviper | Conseils de composition et défi final du Crochet d’or | Jardin à l’ouest, gueule ouverte et escalier rouge à conserver |
 | Place centrale | Accès court aux services et rendez-vous des spectateurs | Fontaine, chemins pavés et panneaux |
 | Stade | Règlements, divisions, inscriptions et remise des coupes | Gradins, écrans et grandes portes |
 | Tour | Groupes spécialisés, élite et champion | Silhouette verticale, signes par groupe |
@@ -36,11 +36,11 @@ L’île s’explore librement en vue de dessus. Course automatique, B pour marc
 
 **Coupes.** Quatre règlements, dix divisions et huit rencontres par division. Les deux parcours représentent 160 positions officielles. Chaque coupe possède nom, emblème, trophée, ambiance et musique distincts. Voir [règlements](COMPETITION_RULES.md).
 
-**Champions.** Huit groupes de trois adversaires et un champion chacun. Chaque groupe associe stratégie, environnement visuel, terrain et ambiance musicale. L’élite de quatre précède le champion final. Les équipes spécialisées doivent savoir répondre aux contres évidents. Distinguer cette conclusion du défi final général jusqu’à arbitrage.
+**Champions.** Huit groupes de trois adversaires et un champion chacun. Chaque groupe associe stratégie, environnement visuel, terrain et ambiance musicale. L’élite de quatre précède le champion final. Les équipes spécialisées doivent savoir répondre aux contres évidents. La Haute Ligue comprend ces cinq rencontres. Le défi final se déroule ensuite au pavillon Séviper.
 
 **Libre.** Lancer rapidement une rencontre contre l’IA, avec choix des six, adversaire, difficulté, règlement et terrain disponible. Réutiliser la préparation et la restauration. Les records officiels, crédits, déblocages et séries suspendues ne changent pas.
 
-**Progression.** Gagner les coupes, ouvrir les divisions et terminer les champions donne accès au défi final selon les conditions à préciser. Le succès apporte une récompense visuelle importante, la fin et le générique, puis le second parcours. Ce dernier dispose de nouvelles équipes conçues manuellement, d’une IA plus exigeante, de stratégies, dialogues et distinctions propres. Conserver séparément les deux progressions. Retour au premier parcours libre.
+**Progression.** Les dix titres de coupe, les huit groupes et la Haute Ligue du même parcours donnent accès au défi final. Le succès apporte une récompense visuelle importante, la fin et le générique, puis le second parcours. Ce dernier dispose de nouvelles équipes conçues manuellement, d’une IA plus exigeante, de stratégies, dialogues et distinctions propres. Conserver séparément les deux progressions. Retour au premier parcours libre.
 
 ## Parcours complet d’une coupe
 
@@ -57,7 +57,7 @@ Aucun changement des six ou des objets après inscription. Aucun échange avec u
 
 ## Combattants et adversaires
 
-Le [système de location](RENTAL_SYSTEM.md) prévoit jusqu’aux 386 espèces des trois premières générations dès fourniture des ressources correspondantes. Accès immédiat à chaque espèce éligible. Quatre attaques, niveau par règlement, nature, talent, IV et EV sont imposés. Seul l’objet est personnalisable. Dix modèles nommés par règlement. Les configurations valorisent aussi les formes moins puissantes par la couverture, le soutien et la complémentarité.
+Le [système de location](RENTAL_SYSTEM.md) réunit les 386 espèces des trois premières générations. Accès immédiat à chaque espèce éligible. Quatre attaques, niveau par règlement, nature, talent, IV et EV sont imposés. Seul l’objet est personnalisable. Dix modèles nommés par règlement. Les configurations valorisent aussi les formes moins puissantes par la couverture, le soutien et la complémentarité.
 
 Chaque adversaire officiel possède un identifiant durable, un nom, une apparence, une personnalité, une stratégie, une introduction, des répliques de victoire et défaite, un profil d’IA et six configurations fixes. Il peut disposer d’autres configurations légales que les locations. Seuls son trio et son ordre peuvent varier selon les informations permises. Les attaques, talent, nature, IV, EV, statistiques et choix privés restent masqués avant la rencontre.
 
@@ -75,4 +75,4 @@ Toutes les surfaces sont disponibles en français et anglais, choix initial modi
 
 Restituer identité, personnage, langue, options, emplacement, modèles, progression des coupes et champions, divisions, trophées, records, statistiques des deux parcours, suspension, six verrouillés, objets, adversaire et crédits. Sauvegarder et quitter entre deux combats. Versionner, vérifier et protéger les écritures. Aucun écrasement silencieux d’un fichier incompatible.
 
-La démonstration de phase 5 doit permettre une vraie série de huit. L’acceptation finale exige une preuve de victoire par série avec les mêmes six et objets, sans triche ni apport extérieur, ainsi que l’ensemble des contrôles de [TESTING](TESTING.md).
+La démonstration de phase 5 couvre une série de huit. L’acceptation finale exige une preuve de victoire par série avec les mêmes six et objets, sans triche ni apport extérieur, ainsi que l’ensemble des contrôles de [TESTING](TESTING.md).

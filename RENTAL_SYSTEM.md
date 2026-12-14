@@ -2,9 +2,13 @@
 
 ## Source de vérité
 
-Une configuration fixe par couple espèce–règlement éligible. Prévoir 386 espèces, soit au plus 1 544 configurations principales sur quatre règlements avant exclusions. Le contenu correspondant dépend des ressources fournies. Aucun tirage à l’ouverture du catalogue, aucune édition d’attaque, de statistiques ou de talent.
+Le joueur dispose immédiatement des [386 espèces](data/rentals.txt), sous réserve du règlement de l’épreuve. Le [compilateur](tools/catalog.py) prépare 1 109 configurations immuables. Il applique l’un des quinze profils de nature et d’efforts, la personnalité, le coût de niveau et les valeurs individuelles. Une même espèce garde son jeu de capacités et son talent. Les niveaux suivent les quatre règlements.
 
-| Donnée proposée | Contenu | Validation |
+Parmi les 386 espèces, 377 ont quatre capacités. Quatre espèces en ont trois, deux en ont deux et trois en ont une. Ces neuf exceptions utilisent toutes les capacités distinctes des tables autorisées. Les places restantes sont vides avec zéro PP. Le jeu ne fabrique aucune capacité supplémentaire. L’amitié vaut 255 et aucun PP Plus n’est appliqué. Les [60 objets](data/equipment.txt) sont disponibles dans le centre de sélection. Un emplacement sans objet ne compte pas comme doublon.
+
+Le banc de location compare les 1 109 configurations aux données déchiffrées dans le moteur, y compris les valeurs calculées et les variantes à moins de quatre capacités. Un test indépendant recherche un trio légal avec chaque configuration en première position.
+
+| Donnée | Contenu | Validation |
 |---|---|---|
 | Référence d’espèce | Identifiant stable, correspondance moteur, numéro national, types, mensurations, stade, ressources et textes | Ne jamais confondre numéro et index interne. [src/pokemon.c L5641](https://github.com/pret/pokeemerald/blob/6794a61d4d2d1efdc5a8002bd0fd05ac2a06f516/src/pokemon.c#L5641) contient `NationalPokedexNumToSpecies`. Vérifier les cas sans correspondance et les formes. |
 | `RentalSet` | ID, règle, espèce, niveau, quatre attaques, nature, emplacement du talent, six IV, six EV, critères d’accès | IDs connus, unicité, bornes, talent réellement disponible, profil reproductible |
@@ -18,7 +22,7 @@ Une configuration fixe par couple espèce–règlement éligible. Prévoir 386 e
 
 **Observé.** [include/battle_tower.h L27](https://github.com/pret/pokeemerald/blob/6794a61d4d2d1efdc5a8002bd0fd05ac2a06f516/include/battle_tower.h#L27) ne contient ni six IV distincts ni six EV précis. [src/pokemon.c L2562](https://github.com/pret/pokeemerald/blob/6794a61d4d2d1efdc5a8002bd0fd05ac2a06f516/src/pokemon.c#L2562) `CreateMonWithEVSpreadNatureOTID` tire une personnalité jusqu’à obtenir la nature et divise le total d’EV entre les statistiques cochées. Le résultat ne décrit pas librement les répartitions souhaitées. [src/battle_factory_screen.c L1736](https://github.com/pret/pokeemerald/blob/6794a61d4d2d1efdc5a8002bd0fd05ac2a06f516/src/battle_factory_screen.c#L1736) module aussi les IV avec la progression.
 
-**Proposition pour une base compatible.**
+**Construction dans la base locale.**
 
 1. Valider que la configuration existe dans le règlement. Distinguer slot de talent et ID de talent. Utiliser `GetAbilityBySpecies` et `GetNatureFromPersonality`. Vérifier les bornes de [include/constants/pokemon.h L204](https://github.com/pret/pokeemerald/blob/6794a61d4d2d1efdc5a8002bd0fd05ac2a06f516/include/constants/pokemon.h#L204), IV de 0 à 31, EV de 0 à 255 par statistique et somme ≤ 510. Documenter l’ordre des six statistiques, notamment la vitesse.
 2. Partir d’un `struct Pokemon` propre. [src/pokemon.c L2195](https://github.com/pret/pokeemerald/blob/6794a61d4d2d1efdc5a8002bd0fd05ac2a06f516/src/pokemon.c#L2195) `CreateMon` et `CreateBoxMon` acceptent une personnalité fixe et un identifiant d’origine prédéfini. Éviter la valeur sentinelle demandant des IV aléatoires. Utiliser les accesseurs `SetMonData` et `GetMonData` qui respectent la représentation de [include/pokemon.h L196](https://github.com/pret/pokeemerald/blob/6794a61d4d2d1efdc5a8002bd0fd05ac2a06f516/include/pokemon.h#L196). Ne pas écrire directement dans les sous-structures protégées.

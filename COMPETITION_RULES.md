@@ -1,18 +1,18 @@
 # Règlements et progression
 
-**Exigences du brief, §§ 7–9 et 13–20.** Les intitulés ci-dessous décrivent les catégories. Les noms publics et les emblèmes restent à concevoir.
+Les [tables des coupes](data/cups.json) définissent les niveaux et les plafonds. Les [critères d’admission](data/eligibility.json) sont communs aux deux camps. Les seuils retenus à titre d’hypothèses sont détaillés dans [les décisions](DECISIONS.md).
 
-| Catégorie | Niveau individuel inclus | Somme des trois | Divisions | Combats par parcours | Restrictions supplémentaires |
+| Coupe | Niveau | Somme des trois | Divisions | Combats par parcours | Espèces admises |
 |---|---:|---:|---:|---:|---|
-| Bas niveau | 15–20 | ≤ 50 | 1 | 8 | Liste d’éligibilité à établir |
-| Petites créatures | 25–30 | ≤ 80 | 1 | 8 | Taille, poids et stade d’évolution, seuils ouverts |
-| Intermédiaire | 50–55 | ≤ 155 | 4 | 32 | Déblocage progressif |
-| Suprême | 100 en location | Aucun plafond supplémentaire indiqué | 4 | 32 | Restrictions minimales, espèces très puissantes disponibles |
-| **Total** | | | **10** | **80** | **160** sur les deux parcours, hors champions et défis |
+| Corail | 15–20 | ≤ 50 | 1 | 8 | 257 de total de base ≤ 460, hors légendaires |
+| Écume | 25–30 | ≤ 80 | 1 | 8 | 90 formes de base évolutives, au plus 1 m et 20 kg |
+| Alizé | 50–55 | ≤ 155 | 4 | 32 | 376, hors dix espèces de la liste restreinte |
+| Zénith | 100 | Libre | 4 | 32 | Les 386 espèces |
+| **Total** | | | **10** | **80** | **1 109 configurations** |
 
-Les adversaires respectent les règles communes. Le niveau exact des adversaires suprêmes est à confirmer, car le niveau 100 est explicitement donné pour les locations. La Tour de référence utilise sept étapes et des règles différentes, voir [audit §2](TECHNICAL_ARCHITECTURE.md).
+Les niveaux de Zénith sont symétriques. Chaque parcours compte aussi 37 duels de champions et un défi final, soit 118 rencontres. La Tour historique utilise sept étapes et des règles différentes. Voir [l’audit](TECHNICAL_ARCHITECTURE.md).
 
-## Contrats de légalité proposés
+## Contrôles de légalité
 
 | Moment | Condition impérative | Signal en cas de refus |
 |---|---|---|
@@ -41,23 +41,14 @@ Une table de règles décrit bornes, plafond optionnel, clauses, exclusions, nom
 | Suspension | Enregistrer uniquement une étape stable avec identifiant de rencontre | Quitter après confirmation de l’écriture |
 | Combat libre | Aucune modification du parcours officiel | Retour à la préparation libre |
 
-Protéger l’application du résultat et la consommation d’un crédit contre les doubles validations. Un nul ou un abandon ne rapporte jamais de victoire sans K.O. Leur conséquence sur les crédits et le refus d’une revanche restent à statuer. Ne pas ajouter de plafond arbitraire ou de transfert entre compétitions.
+Un même résultat ne peut être compté qu’une fois. Le nul donne droit à une nouvelle tentative gratuite. Le forfait compte comme une défaite pour la revanche et possède son propre compteur. Le refus confirmé de la revanche met fin à la série. Les crédits expirent avec celle-ci.
 
-## Autres parcours
+## Déblocages
 
-- Champions, huit groupes × (trois intermédiaires + un champion) = 32 rencontres. Après les huit groupes, quatre membres de l’élite puis le champion final, soit 37 positions spécifiées. Les règles de verrouillage entre groupes, la défaite et le règlement choisi restent ouverts.
-- Défi général après réussite du premier parcours, distinct dans le modèle tant que son rapport au champion final n’est pas tranché. Il déclenche la fin et l’ouverture du parcours 2.
-- Les deux parcours ont leurs propres résultats et déblocages. Le second dispose de six adverses réellement repensés à chaque position. Aucune baisse automatique de difficulté.
-- Voir [arbitrages](DECISIONS.md) et [preuves de séries complètes](BALANCING.md).
+Le [calendrier](pokeemerald/src/ebt/schedule.c) fixe l’ordre des rencontres. Les quatre coupes sont ouvertes au départ. Dans Alizé et Zénith, remporter un titre ouvre la division suivante de la même coupe.
 
-## Mise en œuvre · parcours
+On peut aborder les huit étages de la Tour dans l’ordre choisi. Les étages 1 à 4 suivent le règlement intermédiaire et les étages 5 à 8 le règlement suprême. Chacun verrouille les six et leurs objets pour quatre rencontres. Les huit insignes ouvrent la Haute Ligue, une série de cinq duels au niveau 100. Les dix titres de coupe, les huit insignes et la Haute Ligue du même parcours ouvrent le Crochet d’or au pavillon Séviper. Le duel final accepte une nouvelle équipe. Seules les coupes accordent des crédits.
 
-Le [calendrier](pokeemerald/src/ebt/schedule.c) fixe les identifiants des épreuves, puis les données de rencontres fournissent les six de chaque dresseur. Les quatre coupes sont ouvertes au départ. Dans Alizé et Zénith, un titre rend accessible la division suivante de la même coupe. Les titres se cumulent. La sélection des six, le choix du trio et les plafonds s'appliquent aux deux camps. Un nul offre la revanche gratuite. Un forfait compte comme une défaite pour le droit à la revanche et dispose d'un compteur séparé.
+Après le premier Crochet d’or, START puis Parcours permet de passer de Soleil à Lune et inversement. La sauvegarde conserve le choix actif et les deux historiques. Le dojo propose aussi les variantes de Lune. Chacune des 118 revanches présente six espèces différentes de celles de son homologue sur Soleil. Les résultats du joueur ne modifient jamais la difficulté. Voir [les preuves de séries complètes](BALANCING.md).
 
-Les huit groupes de la tour peuvent être abordés dans l'ordre choisi. Quatre utilisent le règlement intermédiaire et quatre le suprême. Un groupe verrouille les six pour quatre rencontres. La Haute Ligue verrouille les six pour cinq rencontres. Les crédits de victoire parfaite sont réservés aux coupes. Le Crochet d'or est une épreuve distincte, accessible après les dix titres, les huit groupes et la Haute Ligue du parcours concerné. Le premier Crochet d'or ouvre le parcours Lune.
-
-## Règles intégrées à la phase 8
-
-Chaque groupe de la Tour forme une série autonome de quatre duels. Les étages 1 à 4 suivent le règlement intermédiaire, les étages 5 à 8 le suprême. Ils peuvent être abordés dans l'ordre choisi. Huit titres de groupe ouvrent la Haute Ligue de cinq manches. Les dix titres de coupe, les huit insignes et la Haute Ligue du même parcours ouvrent le duel du pavillon Séviper. La Tour, la Ligue et le crochet se jouent sans crédit. Un nul peut être rejoué. Les six et leurs objets restent fixes pour chaque série.
-
-La première victoire au pavillon ouvre le parcours Lune. START permet de changer de parcours sur l'île, sans transfert des records ni obligation de recommencer Soleil. La sauvegarde enregistre le parcours actif et les deux historiques. Le dojo propose les variantes de Lune après le succès de Soleil.
+Une défaite sans crédit met fin à la série en cours. Les victoires acquises dans les autres groupes persistent. Un nouveau départ exige une nouvelle inscription à la première manche de l’épreuve. Le combat libre ne touche ni aux titres, ni aux statistiques officielles, ni aux crédits.
