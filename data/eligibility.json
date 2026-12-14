@@ -1,0 +1,8 @@
+{
+    "low": {"maxBaseTotal": 460, "exclude": "legends"},
+    "small": {"maxHeightDm": 10, "maxWeightHg": 200, "baseEvolvingOnly": true},
+    "middle": {"exclude": "restricted"},
+    "supreme": {},
+    "legends": "ARTICUNO ZAPDOS MOLTRES MEWTWO MEW RAIKOU ENTEI SUICUNE LUGIA HO_OH CELEBI REGIROCK REGICE REGISTEEL LATIAS LATIOS KYOGRE GROUDON RAYQUAZA JIRACHI DEOXYS",
+    "restricted": "MEWTWO MEW LUGIA HO_OH CELEBI KYOGRE GROUDON RAYQUAZA JIRACHI DEOXYS"
+}

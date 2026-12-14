@@ -1,0 +1,971 @@
+# ID | rule | class | name | style | skill | venue | six entrants (species:item)
+# Then one bilingual row each for intro, rival loss, rival win
+1|1|YOUNGSTER|Nilo|rush|0|0|PIDGEY:SHARP_BEAK RATTATA:ORAN_BERRY MAREEP:MAGNET WOOPER:SOFT_SAND TREECKO:MIRACLE_SEED ZUBAT:POISON_BARB
+La cloche du port donne le départ !|The harbor bell starts the race!
+Tu m'as doublé sur la ligne !|Right at the finish line!
+La première bouée est à moi !|First buoy is mine!
+
+2|1|AROMA_LADY|Liane|status|1|2|ODDISH:ORAN_BERRY VULPIX:CHARCOAL SPHEAL:MYSTIC_WATER PARAS:MIRACLE_SEED EKANS:POISON_BARB SWABLU:SHARP_BEAK
+Tu sens le parfum des serres ?|Can you smell the greenhouse?
+Ça me réveille !|That woke me up!
+Un instant de repos ?|Time for a little nap?
+3|1|HIKER|Malo|wall|1|4|ONIX:HARD_STONE SANDSHREW:SOFT_SAND MACHOP:BLACK_BELT TENTACOOL:PECHA_BERRY CHIKORITA:ORAN_BERRY SPEAROW:SHARP_BEAK
+Ici, on tient bon comme la digue.|Hold firm like the breakwater!
+Tu as passé le cap.|You rounded the cape.
+Ça résiste, le granit.|Granite stands firm.
+4|1|SAILOR|Briec|rain|1|1|HORSEA:MYSTIC_WATER CHINCHOU:MAGNET POLIWAG:ORAN_BERRY SHROOMISH:MIRACLE_SEED DODUO:SHARP_BEAK GEODUDE:SOFT_SAND
+J'ai le vent dans le dos.|I've got the wind at my back.
+J'ai perdu le nord !|I lost my bearings!
+Je garde le cap.|Steady as she goes.
+5|1|BATTLE_GIRL|Tess|rush|2|0|MANKEY:BLACK_BELT TAILLOW:SILK_SCARF CARVANHA:MYSTIC_WATER TRAPINCH:SOFT_SAND ELECTRIKE:MAGNET SHUPPET:SPELL_TAG
+Un pas, un coup. A toi de suivre !|One step, one hit. Keep up!
+J'ai manqué un pas.|I missed a step.
+Encore un tour de piste ?|Another lap?
+6|1|PICNICKER|Solène|sun|2|3|GROWLITHE:CHARCOAL BELLSPROUT:POISON_BARB EXEGGCUTE:MIRACLE_SEED CYNDAQUIL:SALAC_BERRY RALTS:TWISTED_SPOON KRABBY:SILK_SCARF
+Au zénith, les ombres se font rares.|No shade at high noon.
+Je rentre le parasol.|Time to fold my parasol.
+Un vrai bain de soleil.|What a sunny day!
+7|1|NINJA_BOY|Jun|trick|2|5|GASTLY:TWISTED_SPOON PINECO:LEFTOVERS MEOWTH:SILK_SCARF WOOPER:SOFT_SAND DROWZEE:LUM_BERRY KOFFING:SITRUS_BERRY
+Un bruit dans les bambous...|A sound in the bamboo...
+Tu as vu mon reflet.|You saw my reflection.
+Déjà derrière toi.|Already behind you.
+8|1|COOLTRAINER_F|Maé|pivot|3|0|STARYU:SITRUS_BERRY MAGNEMITE:MAGNET CUBONE:THICK_CLUB HOUNDOUR:CHARCOAL BULBASAUR:LEFTOVERS PIDGEY:CHOICE_BAND
+La dernière vague porte ton nom.|The last wave bears your name.
+Le corail est à toi !|The coral is yours!
+La marée reviendra.|The tide will return.
+
+9|2|TUBER_F|Lulu|rush|1|3|SQUIRTLE:BERRY_JUICE SPEAROW:SHARP_BEAK MAREEP:MAGNET TORCHIC:CHARCOAL SANDSHREW:SOFT_SAND BULBASAUR:MIRACLE_SEED
+Les petits sautent plus haut !|The little ones jump higher!
+Mes pieds touchent à peine le sol.|I can barely touch the bottom.
+Tu as vu le grand saut ?|Did you see that leap?
+
+10|2|SCHOOL_KID_M|Paco|status|1|7|ODDISH:LEFTOVERS MUDKIP:SITRUS_BERRY MEOWTH:SILK_SCARF ZUBAT:POISON_BARB SWABLU:SHARP_BEAK KOFFING:BERRY_JUICE
+Je collectionne les mauvais tours.|I collect practical jokes.
+Tu as retourné la blague !|The joke is on me!
+Ça se fait entre copains.|That's what friends are for.
+11|2|FISHERMAN|Maël|rain|2|6|POLIWAG:MYSTIC_WATER HORSEA:NEVER_MELT_ICE CHINCHOU:MAGNET KRABBY:CHOICE_BAND EXEGGCUTE:PETAYA_BERRY RATTATA:SILK_SCARF
+Je lis les courants sans boussole.|I can read currents without a compass.
+Le fil a cassé.|My line snapped.
+Belle prise !|What a catch!
+12|2|POKEFAN_F|Iris|sun|2|2|VULPIX:CHARCOAL BELLSPROUT:POISON_BARB CHIKORITA:LEFTOVERS DIGLETT:CHOICE_BAND RALTS:TWISTED_SPOON TAILLOW:SHARP_BEAK
+Je fais pousser un jardin de poche.|I grow a pocket garden.
+Je dois rentrer mes semis.|Time to bring my seedlings inside.
+Mes boutures ont pris !|My cuttings took root!
+13|2|BUG_CATCHER|Remy|wall|2|7|PINECO:BERRY_JUICE GEODUDE:HARD_STONE SHELLDER:SITRUS_BERRY SHROOMISH:LEFTOVERS HOUNDOUR:CHARCOAL ELECTRIKE:MAGNET
+Une carapace vaut mille boucliers.|One shell is worth a thousand shields.
+Une fissure dans la coquille !|A crack in the shell!
+Rien ne traverse ces défenses.|Nothing gets through these defenses.
+14|2|BIRD_KEEPER|Avel|pivot|3|4|SPEAROW:CHOICE_BAND SWABLU:SITRUS_BERRY MAGNEMITE:MAGNET WOOPER:LEFTOVERS CYNDAQUIL:CHARCOAL VOLTORB:PETAYA_BERRY
+Ma volée trace de beaux virages.|My flock takes beautiful turns.
+Tu as trouvé le bon angle.|You found the right angle.
+Virage au ras du sol !|Right above the ground!
+15|2|PSYCHIC_F|Isée|trick|3|8|ABRA:TWISTED_SPOON EEVEE:SILK_SCARF KOFFING:LEFTOVERS CUBONE:THICK_CLUB POLIWAG:MYSTIC_WATER ZIGZAGOON:SITRUS_BERRY
+Je devine des silhouettes dans l'eau.|I see shapes in the water.
+Un reflet m'a trompée.|A reflection fooled me.
+Tu suivais la mauvaise ombre.|You followed the wrong shadow.
+16|2|COOLTRAINER_M|Nils|pressure|3|0|SHROOMISH:LEFTOVERS MAGNEMITE:MAGNET MACHOP:CHOICE_BAND GROWLITHE:CHARCOAL MUDKIP:SITRUS_BERRY SHUPPET:SPELL_TAG
+Prêt pour la dernière déferlante ?|Ready for one last breaker?
+La coupe est à ta taille !|That cup fits you just right!
+L'écume retombe, la plage est à moi.|The foam clears. This beach is mine.
+
+17|3|CAMPER|Colin|rush|1|2|FEAROW:SHARP_BEAK RATICATE:SILK_SCARF NINETALES:CHARCOAL GOLDUCK:MYSTIC_WATER DONPHAN:SITRUS_BERRY VILEPLUME:LEFTOVERS
+Le vent m'indique où planter ma tente.|The wind tells me where to camp.
+Il me reste les sardines.|At least I kept the tent pegs.
+Le feu est encore chaud.|The fire is still warm.
+18|3|PKMN_BREEDER_F|Adèle|wall|2|7|CLEFABLE:LEFTOVERS WEEZING:SITRUS_BERRY BLASTOISE:MYSTIC_WATER AMPHAROS:MAGNET KANGASKHAN:SILK_SCARF PIDGEOT:SHARP_BEAK
+Un peu de patience, et ça va éclore.|Give it a moment. It'll hatch.
+Tu as bousculé le calendrier !|You're ahead of schedule!
+Tout vient à point.|Good things take time.
+19|3|CYCLING_TRIATHLETE_M|Axel|rush|2|9|RAPIDASH:CHARCOAL PRIMEAPE:CHOICE_BAND ELECTRODE:MAGNET SANDSLASH:SOFT_SAND PERSIAN:SILK_SCARF DEWGONG:NEVER_MELT_ICE
+J'ai réglé mes freins hier.|I tuned my brakes yesterday.
+Trop tard pour freiner !|Too late to brake!
+La piste est à moi.|The track is mine.
+20|3|PARASOL_LADY|Fanny|rain|2|1|OMASTAR:MYSTIC_WATER POLITOED:LEFTOVERS LANTURN:SITRUS_BERRY PINSIR:CHOICE_BAND MEGANIUM:MIRACLE_SEED FLAREON:WHITE_HERB
+Le soleil me fait éternuer.|Sunlight makes me sneeze.
+Atchoum !|Achoo!
+On partage mon parapluie ?|Want to share my umbrella?
+21|3|GUITARIST|Joss|pressure|2|0|ELECTABUZZ:MAGNET MANECTRIC:SITRUS_BERRY EXPLOUD:SILK_SCARF RHYDON:SOFT_SAND SKARMORY:LEFTOVERS GARDEVOIR:TWISTED_SPOON
+La scène est à nous, monte le son !|Our stage. Turn it up!
+Tu veux prendre le solo ?|Want to take the solo?
+Le public en veut encore !|The crowd wants more!
+22|3|AROMA_LADY|Flore|sun|2|3|VICTREEBEL:POISON_BARB TYPHLOSION:CHARCOAL JUMPLUFF:LEFTOVERS GOLEM:QUICK_CLAW TENTACRUEL:SITRUS_BERRY PORYGON2:LUM_BERRY
+Voici ma recette du thé solaire.|Here's my recipe for sun tea.
+Un peu amer, ce thé.|A little bitter.
+Le secret, c'est l'infusion.|The secret is in the brewing.
+23|3|BLACK_BELT|Vasco|burst|3|4|MACHAMP:LUM_BERRY HITMONLEE:CHOICE_BAND HITMONTOP:BLACK_BELT MAGMAR:CHARCOAL MISDREAVUS:LEFTOVERS CROBAT:SHARP_BEAK
+Le souffle précède le geste.|Breathe before you strike.
+Il faut que je reprenne mon souffle.|I need a moment to breathe.
+Inspire, expire.|Breathe in. Breathe out.
+24|3|DRAGON_TAMER|Zian|pivot|3|0|ALTARIA:LEFTOVERS FLYGON:SOFT_SAND KINGDRA:MYSTIC_WATER MAGNETON:MAGNET ZANGOOSE:CHOICE_BAND ARCANINE:LUM_BERRY
+Mon blason porte trois écailles.|Three scales on my crest.
+Une nouvelle aile s'ouvre pour toi.|Your next wing opens.
+Un peu de hauteur, et tout change.|A little height changes everything.
+
+25|3|NINJA_BOY|Sora|trick|2|5|QWILFISH:POISON_BARB PERSIAN:LUM_BERRY GLIGAR:SOFT_SAND HOUNDOOM:CHARCOAL DUSCLOPS:LEFTOVERS JYNX:NEVER_MELT_ICE
+Regarde bien ma main gauche.|Keep an eye on my left hand.
+Tu as vu la droite !|You saw the right one!
+Passe sous le rideau.|Slip behind the curtain.
+26|3|SWIMMER_F|Océane|rain|2|6|LUDICOLO:LEFTOVERS KABUTOPS:CHOICE_BAND HUNTAIL:MYSTIC_WATER LANTURN:SITRUS_BERRY SCIZOR:LUM_BERRY XATU:TWISTED_SPOON
+J'ai fait les longueurs à contre-fil.|I swam against the current.
+Tu as touché le mur avant moi.|You touched the wall first.
+Je garde mon avance.|I kept my lead.
+27|3|PKMN_RANGER_M|Basil|status|2|7|BRELOOM:LEFTOVERS VENUSAUR:MIRACLE_SEED MUK:POISON_BARB PELIPPER:NEVER_MELT_ICE HARIYAMA:LUM_BERRY ELECTABUZZ:MAGNET
+Ne piétine pas les champignons.|Mind the mushrooms.
+Même mes bottes ont glissé.|Even my boots slipped.
+Il faut rester sur le sentier.|Stay on the trail.
+28|3|BEAUTY|Ilona|relay|3|0|MINUN:PETAYA_BERRY VOLBEAT:LEFTOVERS GRUMPIG:TWISTED_SPOON NIDOQUEEN:SITRUS_BERRY WALREIN:MYSTIC_WATER SCIZOR:LUM_BERRY
+Tu veux voir ma chorégraphie ?|Want to see my routine?
+On répète tout depuis le début.|Let's rehearse from the top.
+Pas un seul faux pas.|Didn't miss a step.
+29|3|KINDLER|Noé|sun|3|3|SHIFTRY:PETAYA_BERRY CAMERUPT:QUICK_CLAW VILEPLUME:MIRACLE_SEED HOUNDOOM:CHARCOAL CROBAT:CHOICE_BAND BLASTOISE:LEFTOVERS
+Une étincelle, puis le grand feu.|One spark. Then the bonfire.
+Du sable sur les braises.|Sand on the embers.
+Regarde danser les flammes.|Watch the flames dance.
+30|3|RUIN_MANIAC|Ulysse|wall|3|4|CRADILY:LEFTOVERS ARMALDO:CHOICE_BAND OMASTAR:MYSTIC_WATER STEELIX:SOFT_SAND SHUCKLE:CHESTO_BERRY ZAPDOS:LUM_BERRY
+Ces pierres ont vu bien des finales.|These stones saw many finals.
+Une ligne de plus dans l'histoire.|One more line in history.
+Le granit garde tout en mémoire.|Granite remembers.
+31|3|PSYCHIC_M|Marin|relay|3|8|GIRAFARIG:PETAYA_BERRY MR_MIME:LEFTOVERS ESPEON:TWISTED_SPOON OCTILLERY:MYSTIC_WATER PINSIR:CHOICE_BAND MAROWAK:THICK_CLUB
+Je passe le témoin sans un mot.|I pass the baton without a word.
+Tu as brisé la chaîne.|You broke the chain.
+Sans perdre le fil.|Never lost the thread.
+32|3|EXPERT_F|Olympe|pressure|3|0|SALAMENCE:LUM_BERRY MAGNETON:MAGNET BRELOOM:LEFTOVERS LANTURN:SITRUS_BERRY BANETTE:CHOICE_BAND NINETALES:CHARCOAL
+Tu montes vite. Tiens la cadence.|Fast climb. Keep your pace.
+La troisième division t'attend.|The third division awaits.
+Chaque palier compte.|Every landing counts.
+
+33|3|SCHOOL_KID_F|Anaïs|trick|3|2|SMEARGLE:SALAC_BERRY MEDICHAM:CHOICE_BAND LINOONE:LIECHI_BERRY VAPOREON:LEFTOVERS MANECTRIC:MAGNET WEEZING:SITRUS_BERRY
+J'ai griffonné un plan sur mon cahier.|I drew a plan in my notebook.
+Tu peux signer tout en bas ?|Could you sign at the bottom?
+Le schéma était juste !|The diagram worked!
+34|3|HIKER|Goran|sand|3|4|TYRANITAR:LUM_BERRY GLIGAR:SOFT_SAND REGISTEEL:CHESTO_BERRY CACTURNE:LEFTOVERS QUAGSIRE:SITRUS_BERRY AERODACTYL:CHOICE_BAND
+Le sable annonce un vent mauvais.|Sand foretells a harsh wind.
+La dune s'est effondrée.|The dune collapsed.
+Je savais où poser le pied.|I knew where to step.
+35|3|LADY|Célia|frost|3|8|GLALIE:PETAYA_BERRY ARTICUNO:LEFTOVERS WALREIN:NEVER_MELT_ICE HARIYAMA:CHOICE_BAND MANECTRIC:MAGNET STEELIX:LUM_BERRY
+Garde le cristal loin du soleil.|Keep crystal out of the sun.
+Il fond dans mes mains...|It melts in my hands...
+Le givre souligne les contours.|Frost brings out the edges.
+36|3|POKEMANIAC|Arsène|burst|3|5|SLAKING:CHOICE_BAND EXPLOUD:SILK_SCARF SWELLOW:LIECHI_BERRY SABLEYE:LEFTOVERS MAGMAR:CHARCOAL RHYDON:LUM_BERRY
+Silence. Il dort encore.|Quiet. He's still asleep.
+Ne le réveille pas.|Don't wake him.
+Un bâillement suffit.|One yawn is enough.
+37|3|HEX_MANIAC|Sélène|status|3|5|GENGAR:PETAYA_BERRY DUSCLOPS:LEFTOVERS UMBREON:SITRUS_BERRY MUK:POISON_BARB NIDOKING:CHOICE_BAND GOREBYSS:MYSTIC_WATER
+La lune se lève dans mes rêves.|The moon rises in my dreams.
+Déjà le matin ?|Morning already?
+Le silence est revenu.|Silence returns.
+38|3|COOLTRAINER_F|Nine|pivot|3|1|GYARADOS:LUM_BERRY JOLTEON:MAGNET DONPHAN:CHOICE_BAND SKARMORY:LEFTOVERS KINGDRA:MYSTIC_WATER WEEZING:SITRUS_BERRY
+Je fais confiance aux courants d'air.|I trust the drafts.
+Changement de cap réussi.|A perfect change of course.
+J'ai gardé de la marge.|I had room to spare.
+39|3|GENTLEMAN|Dario|wall|3|9|BLISSEY:LEFTOVERS FORRETRESS:SITRUS_BERRY MILOTIC:MYSTIC_WATER WEEZING:LUM_BERRY DODRIO:CHOICE_BAND ARCANINE:CHARCOAL
+Une partie longue fait un bon récit.|A long match makes a good story.
+Je te laisse écrire la fin.|You can write the ending.
+Le dernier mot me revient.|I get the last word.
+40|3|COOLTRAINER_M|Loris|pressure|4|0|METAGROSS:CHOICE_BAND STARMIE:PETAYA_BERRY DUGTRIO:SOFT_SAND BRELOOM:LEFTOVERS MILTANK:LUM_BERRY LANTURN:SITRUS_BERRY
+La dernière rafale est la plus dure.|The last gust hits hardest.
+Tu peux viser le sommet.|You can aim for the top.
+Il reste un pas à faire.|One step remains.
+
+41|3|SWIMMING_TRIATHLETE_M|Finn|rain|3|1|KINGDRA:MYSTIC_WATER LUDICOLO:LEFTOVERS ELECTRODE:MAGNET GOREBYSS:NEVER_MELT_ICE TAUROS:CHOICE_BAND REGISTEEL:CHESTO_BERRY
+Je nage dans le sillage des géants.|I swim in the wake of giants.
+Quelle remontée !|What a comeback!
+J'ai gardé un peu de souffle.|I saved a little air.
+42|3|BATTLE_GIRL|Yara|rush|3|9|HERACROSS:CHOICE_BAND DUGTRIO:SOFT_SAND MEDICHAM:BLACK_BELT NINJASK:LIECHI_BERRY PILOSWINE:LUM_BERRY STARMIE:PETAYA_BERRY
+Je frappe sur le contretemps.|I strike on the offbeat.
+Ce rythme est le tien.|That's your rhythm.
+Tes appuis m'ont tout dit.|Your stance told me everything.
+43|3|PKMN_RANGER_F|Elia|pressure|3|7|SCEPTILE:PETAYA_BERRY SKARMORY:LEFTOVERS NIDOQUEEN:SITRUS_BERRY MAGNETON:MAGNET HITMONLEE:CHOICE_BAND SUICUNE:CHESTO_BERRY
+J'ai pris le chemin de crête.|I took the ridge path.
+Tu as trouvé une autre voie.|You found another way.
+Le sentier s'arrête ici.|The trail ends here.
+44|3|COLLECTOR|Côme|trick|4|6|WOBBUFFET:LEFTOVERS SHEDINJA:CHOICE_BAND DUSCLOPS:SITRUS_BERRY SABLEYE:LUM_BERRY ZANGOOSE:SALAC_BERRY LATIAS:PETAYA_BERRY
+Il me manque une surprise.|I'm missing one surprise.
+Voilà, je l'ai trouvée !|There, I found it!
+Celle-là, je l'avais déjà.|I already had that one.
+45|3|COOLTRAINER_F|Jade|relay|4|2|NINJASK:LIECHI_BERRY ESPEON:PETAYA_BERRY METAGROSS:CHOICE_BAND MAROWAK:THICK_CLUB VAPOREON:LEFTOVERS LINOONE:SITRUS_BERRY
+Le bon partenaire fait toute la course.|The right partner makes the race.
+La passe était trop courte.|The pass fell short.
+Six coureurs, une seule foulée.|Six runners, one stride.
+46|3|DRAGON_TAMER|Ewen|pivot|4|4|DRAGONITE:LUM_BERRY SWAMPERT:LEFTOVERS LANTURN:SITRUS_BERRY SCIZOR:METAL_COAT GENGAR:PETAYA_BERRY MANTINE:MYSTIC_WATER
+La montagne aiguise les griffes.|The mountain sharpens claws.
+La pierre en garde la trace.|Stone bears the marks.
+On voit tout de là-haut.|You see it all from up here.
+47|3|EXPERT_M|Irvin|wall|4|5|SNORLAX:CHESTO_BERRY SLOWBRO:LEFTOVERS WEEZING:SITRUS_BERRY STEELIX:CHOICE_BAND ALAKAZAM:TWISTED_SPOON FLYGON:LUM_BERRY
+Je n'offre aucune ouverture.|I leave no opening.
+Une seconde a suffi.|A second was enough.
+Le verrou tient bon.|The lock holds.
+48|3|DOME_ACE_TUCKER|Lazare|pressure|4|0|TYRANITAR:LUM_BERRY TANGELA:LEFTOVERS MAGNETON:MAGNET DUGTRIO:CHOICE_BAND PILOSWINE:NEVER_MELT_ICE LATIOS:PETAYA_BERRY
+Les alizés tombent à mon signal.|The trade winds stop at my signal.
+L'air vibre encore de ta victoire.|The air hums with your victory.
+Le rideau se referme.|Curtain down.
+
+49|4|RICH_BOY|Lenny|rush|2|0|RAPIDASH:CHARCOAL TAUROS:SILK_SCARF KANGASKHAN:CHOICE_BAND JOLTEON:MAGNET STARMIE:PETAYA_BERRY PIDGEOT:SHARP_BEAK
+Mon billet dit première classe.|My ticket says first class.
+Tu peux prendre ma place.|You can have my seat.
+Du velours, cette piste !|This track feels like velvet!
+50|4|LASS|Mina|status|2|2|BUTTERFREE:LEFTOVERS ROSELIA:MIRACLE_SEED AMPHAROS:MAGNET GARDEVOIR:TWISTED_SPOON BANETTE:SPELL_TAG NINETALES:CHARCOAL
+Tu connais la danse du pollen ?|Do you know the pollen dance?
+Une bourrasque a tout emporté.|A gust swept it all away.
+Je vois des fleurs partout.|I see flowers everywhere.
+51|4|FISHERMAN|Bosco|rain|2|6|KINGDRA:MYSTIC_WATER GYARADOS:LUM_BERRY SEAKING:PETAYA_BERRY LANTURN:MAGNET BRELOOM:LEFTOVERS RHYDON:SOFT_SAND
+Je lance ma ligne à cent mètres.|I cast a hundred yards.
+Un drôle de poisson, celui-là !|That's an odd fish!
+Ce coin tient ses promesses.|This spot never disappoints.
+52|4|HIKER|Gaspard|wall|3|4|GOLEM:QUICK_CLAW REGIROCK:HARD_STONE MUK:POISON_BARB UMBREON:LEFTOVERS VAPOREON:MYSTIC_WATER XATU:TWISTED_SPOON
+J'ai porté ma maison jusqu'ici.|I carried my house all the way.
+Je vais poser mon sac.|I'll put my pack down.
+Tu veux une tasse de café ?|Care for a cup of coffee?
+53|4|CYCLING_TRIATHLETE_F|Imane|pivot|3|9|CROBAT:CHOICE_BAND MANECTRIC:MAGNET SWAMPERT:LEFTOVERS SALAMENCE:LUM_BERRY SCIZOR:METAL_COAT JYNX:NEVER_MELT_ICE
+Je connais chaque virage du circuit.|I know every bend on this track.
+Un beau dépassement !|Nice pass!
+La corde était libre.|The inside was open.
+54|4|KINDLER|Pio|sun|3|3|CHARIZARD:CHARCOAL SHIFTRY:MIRACLE_SEED VENUSAUR:LEFTOVERS TORKOAL:SITRUS_BERRY ARCANINE:LUM_BERRY MAROWAK:THICK_CLUB
+Je cuis le pain au feu de bois.|I bake my bread in a wood oven.
+La croûte est un peu noire.|The crust is a little dark.
+Tout juste sorti du four.|Fresh from the oven.
+55|4|BUG_MANIAC|Timon|relay|3|7|NINJASK:LIECHI_BERRY HERACROSS:CHOICE_BAND PINSIR:LUM_BERRY ARCANINE:CHARCOAL OCTILLERY:PETAYA_BERRY STEELIX:LEFTOVERS
+Mes insectes ont du renfort.|My bugs brought backup.
+Le filet était troué.|There was a hole in the net.
+La relève est assurée.|The next generation is ready.
+56|4|PSYCHIC_F|Hina|pressure|3|0|LATIAS:LEFTOVERS GENGAR:PETAYA_BERRY METAGROSS:CHOICE_BAND SCEPTILE:MIRACLE_SEED HOUNDOOM:LUM_BERRY MILOTIC:SITRUS_BERRY
+Le ciel est d'un bleu impossible.|The sky is an impossible blue.
+Tu as dissipé le mirage.|You cleared the mirage.
+Les étoiles sont de mon côté.|The stars are on my side.
+
+57|4|SAILOR|Ruben|rain|3|1|LUDICOLO:LEFTOVERS JOLTEON:MAGNET KINGDRA:MYSTIC_WATER KABUTOPS:CHOICE_BAND SALAMENCE:LUM_BERRY CLOYSTER:SITRUS_BERRY
+La marée est haute. Largue tout !|High tide. Cast off!
+L'ancre est au fond.|The anchor hit bottom.
+On file vers le large !|Out to sea!
+58|4|EXPERT_F|Agate|wall|3|9|BLISSEY:LEFTOVERS SKARMORY:CHESTO_BERRY WEEZING:SITRUS_BERRY SWAMPERT:MYSTIC_WATER DUSCLOPS:LUM_BERRY URSARING:CHOICE_BAND
+Mes six montent la garde à tour de rôle.|My six take turns on watch.
+La relève a pris du retard.|The next watch was late.
+Je peux fermer les yeux.|I can close my eyes now.
+59|4|GUITARIST|Orso|burst|3|0|EXPLOUD:SILK_SCARF ELECTRODE:MAGNET METAGROSS:METAL_COAT GENGAR:PETAYA_BERRY REGIROCK:CHOICE_BAND SNORLAX:CHESTO_BERRY
+J'ai promis un final assourdissant.|I promised a deafening finale.
+J'entends encore le larsen.|I still hear the feedback.
+Même la mer applaudit.|Even the sea applauds.
+60|4|NINJA_BOY|Kei|trick|3|5|SMEARGLE:SALAC_BERRY WOBBUFFET:LEFTOVERS DUGTRIO:CHOICE_BAND SHEDINJA:LIECHI_BERRY HOUNDOOM:CHARCOAL GARDEVOIR:PETAYA_BERRY
+L'ombre te suit jusque dans la lumière.|Shadows follow you into the light.
+Mon masque est tombé.|My mask slipped.
+Regarde derrière toi.|Look behind you.
+61|4|PKMN_BREEDER_M|Alban|status|3|2|BRELOOM:LEFTOVERS JYNX:NEVER_MELT_ICE MILTANK:LUM_BERRY LANTURN:SITRUS_BERRY VENUSAUR:MIRACLE_SEED AERODACTYL:CHOICE_BAND
+L'heure de la sieste approche.|Nap time approaches.
+Tout le monde est debout !|Everybody's up!
+Chut, ils commencent à dormir.|Shh, they're falling asleep.
+62|4|BIRD_KEEPER|Silas|pivot|4|4|ZAPDOS:MAGNET GYARADOS:LUM_BERRY STEELIX:LEFTOVERS GLIGAR:SOFT_SAND STARMIE:PETAYA_BERRY SNORLAX:CHOICE_BAND
+On apprend beaucoup en vol plané.|Gliding teaches you a lot.
+Je replie les ailes.|I'll fold my wings.
+La prochaine ascendance est à moi.|The next thermal is mine.
+63|4|DRAGON_TAMER|Alba|frost|4|8|ARTICUNO:LEFTOVERS REGICE:CHESTO_BERRY WALREIN:NEVER_MELT_ICE CLAYDOL:SITRUS_BERRY MACHAMP:CHOICE_BAND LATIOS:LUM_BERRY
+J'ai traversé la banquise à pied.|I crossed pack ice on foot.
+Tu as brisé la glace.|You broke the ice.
+Le passage est bloqué.|The pass is blocked.
+64|4|COOLTRAINER_M|Saül|pressure|4|0|TYRANITAR:LUM_BERRY FLYGON:CHOICE_BAND SKARMORY:LEFTOVERS SUICUNE:CHESTO_BERRY RAIKOU:PETAYA_BERRY HERACROSS:SALAC_BERRY
+Au zénith, on n'a plus d'ombre.|At noon, even shadows vanish.
+La lumière te va bien.|That light suits you.
+Le soleil n'a pas bougé.|The sun hasn't moved.
+
+65|4|BATTLE_GIRL|Kali|rush|3|9|MEDICHAM:CHOICE_BAND BLAZIKEN:WHITE_HERB MACHAMP:LUM_BERRY STARMIE:MYSTIC_WATER RAICHU:MAGNET GENGAR:PETAYA_BERRY
+Mes gants portent six signatures.|Six signatures on my gloves.
+Il reste de la place pour la tienne.|There's room for yours.
+Chacun m'a appris un geste.|Each taught me one move.
+66|4|PSYCHIC_M|Orphée|relay|3|5|MEW:LEFTOVERS ESPEON:PETAYA_BERRY METAGROSS:CHOICE_BAND NINJASK:LIECHI_BERRY OCTILLERY:MYSTIC_WATER JOLTEON:MAGNET
+Tout commence par une pensée.|It starts with a thought.
+Je perds le fil...|I've lost the thread...
+L'idée a fait son chemin.|The idea took hold.
+67|4|AROMA_LADY|Aube|sun|4|3|GROUDON:LUM_BERRY EXEGGUTOR:PETAYA_BERRY VICTREEBEL:MIRACLE_SEED ARCANINE:CHARCOAL JUMPLUFF:LEFTOVERS SWELLOW:CHOICE_BAND
+Je veux le parfum d'un matin d'été.|I want the scent of a summer morning.
+Les nuages sont arrivés.|The clouds rolled in.
+Ça sent les vacances !|Smells like summer!
+68|4|SWIMMER_M|Kanoa|rain|4|1|KYOGRE:MYSTIC_WATER LUDICOLO:LEFTOVERS KINGDRA:PETAYA_BERRY KABUTOPS:CHOICE_BAND MAGNETON:MAGNET FORRETRESS:SITRUS_BERRY
+Je suis né sur la crête d'une vague.|Born on the crest of a wave.
+Tu surfes comme chez toi.|You surf like a local.
+La houle nous ramène au port.|The swell takes us home.
+69|4|RUIN_MANIAC|Abel|sand|4|4|TYRANITAR:CHOICE_BAND REGIROCK:LEFTOVERS METAGROSS:METAL_COAT FLYGON:LUM_BERRY CRADILY:SITRUS_BERRY DUSCLOPS:SPELL_TAG
+Je déchiffre les traces dans le sable.|I read tracks in the sand.
+L'énigme est résolue.|The puzzle is solved.
+Un nouveau mystère pour toi.|Another mystery for you.
+70|4|GENTLEMAN|Hugo|wall|4|6|LUGIA:LEFTOVERS MILOTIC:MYSTIC_WATER REGISTEEL:CHESTO_BERRY BLISSEY:LUM_BERRY SKARMORY:SITRUS_BERRY HOUNDOOM:CHARCOAL
+Ma montre avance d'une seconde.|My watch runs a second fast.
+Et moi, j'avais du retard.|And I was a little late.
+Le temps m'a donné raison.|Time proved me right.
+71|4|COOLTRAINER_F|Livia|burst|4|7|DEOXYS:WHITE_HERB SLAKING:CHOICE_BAND GENGAR:PETAYA_BERRY RAYQUAZA:LUM_BERRY JOLTEON:MAGNET MAROWAK:THICK_CLUB
+Je n'attends jamais le second signal.|I never wait for the second signal.
+Tu as réagi avant moi.|You reacted first.
+J'étais déjà partie.|I was already gone.
+72|4|ELITE_FOUR_SIDNEY|Dante|pressure|4|0|HO_OH:LEFTOVERS JIRACHI:PETAYA_BERRY SALAMENCE:LUM_BERRY SWAMPERT:SITRUS_BERRY HERACROSS:CHOICE_BAND LATIOS:DRAGON_FANG
+Le ciel rougit avant la dernière marche.|Red sky before the final step.
+La voie du sommet est libre.|The way to the top is clear.
+Il faudra reprendre de l'élan.|You'll need another run-up.
+
+73|4|EXPERT_M|Gaël|pivot|4|5|LUGIA:LEFTOVERS RAIKOU:PETAYA_BERRY FORRETRESS:SITRUS_BERRY FLYGON:CHOICE_BAND CELEBI:LUM_BERRY TYRANITAR:SALAC_BERRY
+Huit portes, une seule clé.|Eight doors, a single key.
+Sept portes, désormais.|Seven doors now.
+La première résiste déjà.|The first one holds.
+74|4|DRAGON_TAMER|Soren|rush|4|4|RAYQUAZA:LUM_BERRY LATIOS:DRAGON_FANG METAGROSS:CHOICE_BAND KINGDRA:MYSTIC_WATER ZAPDOS:MAGNET SWAMPERT:LEFTOVERS
+Les dragons connaissent ton nom.|The dragons know your name.
+Ils s'en souviendront.|They'll remember it.
+Ils en veulent encore.|They're hungry for more.
+75|4|LEADER_ROXANNE|Tilda|wall|4|9|REGISTEEL:CHESTO_BERRY LATIAS:LEFTOVERS WOBBUFFET:SITRUS_BERRY SNORLAX:LUM_BERRY SKARMORY:SHARP_BEAK DUGTRIO:CHOICE_BAND
+Un mur parfait laisse passer la lumière.|A perfect wall lets in light.
+Une petite faille, c'est assez.|A tiny flaw was enough.
+Tout est encore en place.|Everything is still in place.
+76|4|PKMN_RANGER_M|Oran|sun|4|3|GROUDON:CHOICE_BAND HO_OH:LEFTOVERS SCEPTILE:PETAYA_BERRY BLISSEY:LUM_BERRY EXEGGUTOR:MIRACLE_SEED HOUNDOOM:CHARCOAL
+Le soleil descend sur les falaises.|Sunset over the cliffs.
+L'horizon t'appartient.|The horizon is yours.
+La chaleur reste dans la roche.|The rock holds the heat.
+77|4|SWIMMING_TRIATHLETE_F|Iona|rain|4|8|KYOGRE:LEFTOVERS LUDICOLO:MIRACLE_SEED KABUTOPS:CHOICE_BAND ZAPDOS:MAGNET LATIAS:LUM_BERRY METAGROSS:METAL_COAT
+Sous la surface, rien ne se perd.|Below the surface nothing is lost.
+Une bulle d'air et je repars.|One breath and I'm ready.
+Plus profond la prochaine fois.|Deeper next time.
+78|4|HEX_MANIAC|Médée|trick|4|5|MEWTWO:PETAYA_BERRY GENGAR:LEFTOVERS WOBBUFFET:SITRUS_BERRY DUGTRIO:CHOICE_BAND UMBREON:LUM_BERRY METAGROSS:SALAC_BERRY
+Tu as déjà joué ce tour en rêve.|You played this turn in a dream.
+Le rêve a changé de fin.|The dream ended differently.
+Je connais la suite.|I know what comes next.
+79|4|COOLTRAINER_M|Atlas|pressure|4|0|DEOXYS:WHITE_HERB KYOGRE:MYSTIC_WATER GROUDON:LUM_BERRY SNORLAX:CHESTO_BERRY HERACROSS:CHOICE_BAND LUGIA:LEFTOVERS
+Je porte un ciel entier sur mes épaules.|A whole sky rests on my shoulders.
+Tu as soulevé le ciel.|You lifted the sky.
+Le poids était trop lourd.|It weighed too much.
+80|4|SALON_MAIDEN_ANABEL|Astre|pivot|5|0|RAYQUAZA:LUM_BERRY MEWTWO:PETAYA_BERRY METAGROSS:CHOICE_BAND LATIAS:LEFTOVERS TYRANITAR:SALAC_BERRY SUICUNE:CHESTO_BERRY
+Le zénith dure le temps d'un éclair.|The zenith lasts a heartbeat.
+Tes six ont touché les étoiles.|Your six touched the stars.
+Même les comètes reviennent.|Even comets return.
+
+81|1|YOUNGSTER|Nilo|rush|3|0|RATICATE:CHOICE_BAND ELEKID:MAGNET GEODUDE:SITRUS_BERRY WINGULL:MYSTIC_WATER SHUPPET:SPELL_TAG MEOWTH:SILK_SCARF
+Cette fois, la cloche sonne à minuit.|The bell strikes midnight this time.
+Tu as encore une longueur d'avance.|Still a stride ahead.
+Enfin, premier sur le quai !|First on the pier at last!
+82|1|AROMA_LADY|Liane|status|3|7|IVYSAUR:LEFTOVERS DUSCLOPS:SITRUS_BERRY TOGEPI:LUM_BERRY CYNDAQUIL:CHARCOAL SWINUB:CHOICE_BAND DROWZEE:TWISTED_SPOON
+Certaines fleurs n'ouvrent que la nuit.|Some flowers only open at night.
+Les premiers pétales tombent.|The first petals fall.
+La nuit est encore jeune.|The night is young.
+83|1|HIKER|Malo|wall|3|5|MARSHTOMP:LEFTOVERS SABLEYE:SITRUS_BERRY PORYGON:PETAYA_BERRY MAKUHITA:CHOICE_BAND LOTAD:MYSTIC_WATER ZUBAT:POISON_BARB
+J'entends les vagues sous la digue.|I hear waves under the breakwater.
+La mer reprend ses droits.|The sea reclaims its own.
+Demain, j'ajoute une pierre.|I'll add another stone tomorrow.
+84|1|SAILOR|Briec|rain|3|1|OMANYTE:MYSTIC_WATER LANTURN:LEFTOVERS SEAKING:PETAYA_BERRY PICHU:MAGNET SHELLDER:SITRUS_BERRY BARBOACH:SOFT_SAND
+Les étoiles sont ma boussole.|Stars are my compass.
+L'horizon est de travers !|The horizon looks crooked!
+Cap plein nord !|Due north!
+85|1|BATTLE_GIRL|Tess|rush|4|9|DODRIO:CHOICE_BAND MEDITITE:LUM_BERRY PARAS:SITRUS_BERRY MAREEP:MAGNET HORSEA:MYSTIC_WATER SWINUB:SOFT_SAND
+Tu te souviens de mes pas ?|Remember my footwork?
+Je change encore de cadence.|I'll change tempo again.
+Tu étais en retard d'un temps.|One beat behind.
+86|1|PICNICKER|Solène|sun|4|3|GLOOM:LEFTOVERS CHARMELEON:CHARCOAL GRAVELER:CHOICE_BAND ABRA:TWISTED_SPOON SPEAROW:SHARP_BEAK CHIKORITA:SITRUS_BERRY
+Mon parasol sert de lune ce soir.|My parasol is tonight's moon.
+Un rayon a traversé la toile.|One ray slipped through the cloth.
+Un peu de chaleur dans la nuit.|A little warmth at night.
+87|1|NINJA_BOY|Jun|trick|4|5|HAUNTER:PETAYA_BERRY CLAMPERL:DEEP_SEA_TOOTH KADABRA:TWISTED_SPOON GEODUDE:QUICK_CLAW NIDORAN_F:CHOICE_BAND DITTO:METAL_POWDER
+Les bambous ne font plus aucun bruit.|The bamboo is silent now.
+Tu as entendu mon souffle.|You heard me breathe.
+Disparu.|Gone.
+88|1|COOLTRAINER_F|Maé|pressure|4|0|BRELOOM:LEFTOVERS JYNX:NEVER_MELT_ICE MAROWAK:THICK_CLUB MEOWTH:SILK_SCARF SWINUB:CHOICE_BAND TOGEPI:SITRUS_BERRY
+Le corail brille dans le noir.|Coral glows in the dark.
+Double couronne, quelle traversée !|Two crowns. What a crossing!
+La lune commande la marée.|The moon commands the tide.
+
+89|2|TUBER_F|Lulu|pressure|3|6|REMORAID:MYSTIC_WATER PICHU:MAGNET TEDDIURSA:CHOICE_BAND DUSKULL:LEFTOVERS SMOOCHUM:NEVER_MELT_ICE BARBOACH:SITRUS_BERRY
+On plonge sous les étoiles ?|A dive under the stars?
+Tu as touché le fond du lagon !|You touched the lagoon floor!
+Je reste la reine du plongeoir.|Still queen of the diving board.
+90|2|SCHOOL_KID_M|Paco|trick|3|7|WYNAUT:SITRUS_BERRY CLEFFA:LEFTOVERS MEDITITE:CHOICE_BAND HORSEA:MYSTIC_WATER SNORUNT:NEVER_MELT_ICE SNUBBULL:SILK_SCARF
+Cette farce m'a pris tout l'été.|This prank took me all summer.
+Tout ça pour ça !|All that work!
+La patience a payé.|Patience paid off.
+91|2|FISHERMAN|Maël|rain|3|1|OMANYTE:MYSTIC_WATER KABUTO:CHOICE_BAND LOTAD:LEFTOVERS MAGNEMITE:MAGNET DUSKULL:SITRUS_BERRY TEDDIURSA:SILK_SCARF
+Je pêche les reflets d'étoiles.|I fish for starlight.
+Il faudra un plus grand filet.|I need a bigger net.
+Une étoile au bout du fil !|A star on the line!
+92|2|POKEFAN_F|Iris|sun|3|3|SEEDOT:QUICK_CLAW EXEGGCUTE:PETAYA_BERRY HOUNDOUR:CHARCOAL MAREEP:MAGNET ANORITH:CHOICE_BAND GROWLITHE:LUM_BERRY
+J'ai installé des lampes sur mes pots.|I put lamps over my pots.
+Oups, une ampoule grillée !|Oops, a blown bulb!
+Le soleil à volonté !|Sun on demand!
+93|2|BUG_CATCHER|Remy|pivot|4|2|ANORITH:CHOICE_BAND MACHOP:SITRUS_BERRY CHINCHOU:LEFTOVERS DIGLETT:SOFT_SAND SMOOCHUM:NEVER_MELT_ICE VULPIX:CHARCOAL
+Une carapace de plus de mille ans.|A shell over a thousand years old.
+Le fossile a besoin de repos.|The fossil needs a rest.
+Le passé a du répondant.|The past fights back.
+94|2|BIRD_KEEPER|Avel|rush|4|4|TAILLOW:CHOICE_BAND NATU:TWISTED_SPOON ELECTRIKE:MAGNET TEDDIURSA:SILK_SCARF CORPHISH:MYSTIC_WATER DUSKULL:LEFTOVERS
+On navigue de nuit, maintenant.|We fly by night now.
+On s'est perdus dans les nuages.|Lost in the clouds.
+Un atterrissage tout en douceur.|A soft landing.
+95|2|PSYCHIC_F|Isée|status|4|8|WYNAUT:LEFTOVERS SMOOCHUM:NEVER_MELT_ICE SHROOMISH:LUM_BERRY MEOWTH:SILK_SCARF BARBOACH:CHESTO_BERRY MAGNEMITE:MAGNET
+Le reflet est plus net ce soir.|The reflection is clearer tonight.
+La surface s'est troublée.|The surface rippled.
+La réponse est au fond de l'eau.|The answer lies beneath the water.
+96|2|COOLTRAINER_M|Nils|burst|4|0|MEDITITE:CHOICE_BAND ABRA:PETAYA_BERRY CUBONE:THICK_CLUB KOFFING:LEFTOVERS POLIWAG:MYSTIC_WATER SWINUB:SITRUS_BERRY
+Même la mousse cache des rochers.|Even foam can hide rocks.
+Plus rien ne te fait chavirer.|Nothing can capsize you now.
+Attention aux récifs !|Mind the reef!
+
+97|3|CAMPER|Colin|status|3|7|BRELOOM:LEFTOVERS GRUMPIG:PETAYA_BERRY WEEZING:SITRUS_BERRY MAGMAR:CHARCOAL AMPHAROS:MAGNET RHYDON:CHOICE_BAND
+La tente est montée. A nous la nuit !|Tent's up. The night is ours!
+Un piquet s'est envolé !|A peg went flying!
+Le camp est bien gardé.|The camp is safe.
+98|3|PKMN_BREEDER_F|Adèle|relay|3|2|NINJASK:LIECHI_BERRY GOREBYSS:PETAYA_BERRY MAROWAK:THICK_CLUB SCYTHER:CHOICE_BAND GARDEVOIR:LEFTOVERS BANETTE:SPELL_TAG
+Tous mes petits ont grandi.|My little ones grew up.
+Ils ont encore de quoi apprendre.|They still have lots to learn.
+Je suis fière de chacun d'eux.|Proud of every one of them.
+99|3|CYCLING_TRIATHLETE_M|Axel|pressure|3|9|TAUROS:CHOICE_BAND SCEPTILE:PETAYA_BERRY SKARMORY:LEFTOVERS HITMONLEE:SALAC_BERRY LANTURN:MAGNET FLAREON:WHITE_HERB
+J'ai retiré les freins.|I took the brakes off.
+Où est le bac à sable ?|Where's the sand trap?
+Personne ne me rattrape en descente.|Nobody catches me downhill.
+100|3|PARASOL_LADY|Fanny|rain|3|8|KINGDRA:MYSTIC_WATER ELECTRODE:MAGNET LUDICOLO:LEFTOVERS ARMALDO:CHOICE_BAND DUSCLOPS:SITRUS_BERRY MAGNETON:PETAYA_BERRY
+Les gouttes étouffent les éternuements.|Raindrops hide the sneezes.
+Je vais chercher une serviette.|I'll get a towel.
+Le déluge me réussit.|Downpours suit me.
+101|3|GUITARIST|Joss|burst|4|0|MAGNETON:MAGNET GLALIE:PETAYA_BERRY GOLEM:CHOICE_BAND MUK:POISON_BARB SHIFTRY:LIECHI_BERRY GENGAR:LEFTOVERS
+Une dernière note pour la route !|One last note for the road!
+J'ai cassé une corde !|I broke a string!
+C'est ça, le son de la baie.|That's the sound of the bay.
+102|3|AROMA_LADY|Flore|sun|4|3|EXEGGUTOR:PETAYA_BERRY MOLTRES:CHARCOAL TROPIUS:MIRACLE_SEED PARASECT:LEFTOVERS DUGTRIO:CHOICE_BAND MILTANK:LUM_BERRY
+Une tisane pour rester éveillé ?|Tea to keep you awake?
+La menthe manque de mordant.|The mint lost its bite.
+Tu en reprendras bien une tasse.|Have another cup.
+103|3|BLACK_BELT|Vasco|pivot|4|4|MEDICHAM:CHOICE_BAND HARIYAMA:LUM_BERRY NIDOQUEEN:SITRUS_BERRY FLYGON:SOFT_SAND BLASTOISE:MYSTIC_WATER HOUNDOOM:LEFTOVERS
+Je respire au rythme de la houle.|I breathe in time with the swell.
+Mon coeur bat encore la chamade.|My heart's still racing.
+Calme et précision.|Calm and precision.
+104|3|DRAGON_TAMER|Zian|pressure|4|0|SALAMENCE:LUM_BERRY STEELIX:LEFTOVERS SWELLOW:CHOICE_BAND VAPOREON:MYSTIC_WATER LANTURN:MAGNET PORYGON2:SITRUS_BERRY
+Il y a une cicatrice sur mon blason.|A scar crossed my crest.
+Une de plus à raconter.|Another tale to tell.
+Les écailles se sont durcies.|The scales grew harder.
+
+105|3|NINJA_BOY|Sora|trick|3|5|WOBBUFFET:LEFTOVERS DUGTRIO:CHOICE_BAND MAGNETON:MAGNET SHEDINJA:LIECHI_BERRY HITMONTOP:SITRUS_BERRY SHARPEDO:BLACK_GLASSES
+Cette fois, regarde les deux mains.|Watch both hands this time.
+Tu as même vu le fil !|You even saw the string!
+Le truc est dans la manche.|It's all in the sleeve.
+106|3|SWIMMER_F|Océane|rain|3|6|STARMIE:PETAYA_BERRY ELECTRODE:MAGNET GOREBYSS:LEFTOVERS RELICANTH:CHOICE_BAND JYNX:NEVER_MELT_ICE MANTINE:SITRUS_BERRY
+La ligne d'eau porte des lanternes.|Lanterns line the lane.
+Tu as éteint les lumières.|You put out the lights.
+Mon chrono s'améliore.|My time is getting better.
+107|3|PKMN_RANGER_M|Basil|wall|3|7|FORRETRESS:SITRUS_BERRY MILOTIC:LEFTOVERS DUSCLOPS:LUM_BERRY STEELIX:SOFT_SAND MACHAMP:BLACK_BELT ARCANINE:CHARCOAL
+De nouvelles pousses barrent la route.|New shoots block the trail.
+Belle ouverture !|A neat opening!
+La forêt se referme.|The forest closes in.
+108|3|BEAUTY|Ilona|relay|4|0|NINJASK:LIECHI_BERRY MAROWAK:THICK_CLUB ESPEON:PETAYA_BERRY METAGROSS:CHOICE_BAND LINOONE:SALAC_BERRY OCTILLERY:LEFTOVERS
+Six masques pour un bal de minuit.|Six masks for a midnight ball.
+Les masques tombent.|The masks come off.
+Encore une valse ?|One more waltz?
+109|3|KINDLER|Noé|burst|4|3|CHARIZARD:LUM_BERRY EXEGGUTOR:PETAYA_BERRY TYPHLOSION:CHARCOAL GOLEM:CHOICE_BAND QWILFISH:POISON_BARB WEEZING:LEFTOVERS
+Les braises sont restées rouges.|The embers stayed red.
+Un souffle et tout s'éteint.|One breath and it's out.
+Le feu couve toujours.|The fire still smolders.
+110|3|RUIN_MANIAC|Ulysse|sand|4|4|TYRANITAR:CHOICE_BAND CACTURNE:LEFTOVERS GLIGAR:SOFT_SAND FORRETRESS:SITRUS_BERRY FLYGON:PETAYA_BERRY VAPOREON:MYSTIC_WATER
+Je cherche une cité sous les dunes.|I seek a city beneath the dunes.
+Tes traces mènent à l'entrée.|Your tracks lead to the gate.
+Tout est enfoui sous le sable.|All buried in the sand.
+111|3|PSYCHIC_M|Marin|trick|4|8|ALAKAZAM:TWISTED_SPOON WOBBUFFET:LEFTOVERS DUSCLOPS:SITRUS_BERRY ZANGOOSE:CHOICE_BAND DUGTRIO:SOFT_SAND RAICHU:MAGNET
+Maintenant, oublie le témoin.|Forget the baton this time.
+Tu as vu venir le détour.|You saw the detour coming.
+Je t'ai laissé choisir le piège.|You chose your own trap.
+112|3|EXPERT_F|Olympe|pivot|4|0|LATIAS:LUM_BERRY FLYGON:CHOICE_BAND MANECTRIC:MAGNET WEEZING:LEFTOVERS MAWILE:SITRUS_BERRY SCIZOR:METAL_COAT
+En altitude, le froid surprend.|The cold hits hard up here.
+Tu tiens la distance.|You can go the distance.
+Le froid a ralenti tes gestes.|The cold slowed your hands.
+
+113|3|SCHOOL_KID_F|Anaïs|relay|4|2|MAWILE:SALAC_BERRY HARIYAMA:LUM_BERRY JOLTEON:PETAYA_BERRY METAGROSS:CHOICE_BAND GYARADOS:LEFTOVERS GLIGAR:SOFT_SAND
+J'ai rempli trois cahiers depuis.|I filled three notebooks since then.
+Il me reste une page blanche.|One blank page left.
+Tout était dans la marge.|It was all in the margin.
+114|3|HIKER|Goran|wall|4|4|REGIROCK:LEFTOVERS SKARMORY:CHESTO_BERRY DUGTRIO:CHOICE_BAND CRADILY:SITRUS_BERRY GENGAR:PETAYA_BERRY ARCANINE:LUM_BERRY
+Le sable a recouvert mon refuge.|Sand buried my shelter.
+La porte s'ouvre enfin !|The door finally opens!
+Personne ne sort avant l'aube.|Nobody leaves before dawn.
+115|3|LADY|Célia|frost|4|8|REGICE:LEFTOVERS JYNX:PETAYA_BERRY LAPRAS:MYSTIC_WATER PORYGON2:SITRUS_BERRY MAGNETON:MAGNET HITMONLEE:CHOICE_BAND
+Un palais entier taillé dans la glace.|A whole palace carved from ice.
+Le plafond se fend !|The ceiling is cracking!
+Tu as glissé sur le seuil.|You slipped on the threshold.
+116|3|POKEMANIAC|Arsène|pressure|4|5|SNORLAX:CHESTO_BERRY TAUROS:CHOICE_BAND SCEPTILE:PETAYA_BERRY DUGTRIO:SOFT_SAND TENTACRUEL:SITRUS_BERRY PINSIR:LEFTOVERS
+Cette fois il dort les yeux ouverts.|He sleeps with his eyes open now.
+Tu lui as coupé l'appétit.|You spoiled his appetite.
+Il en redemande !|He wants seconds!
+117|3|HEX_MANIAC|Sélène|trick|4|5|BANETTE:CHOICE_BAND MISDREAVUS:LEFTOVERS SHEDINJA:LIECHI_BERRY WOBBUFFET:SITRUS_BERRY HOUNDOOM:BLACK_GLASSES MAGNETON:MAGNET
+Je n'ai pas fermé l'oeil depuis.|I haven't slept since we met.
+Un mauvais songe s'achève.|A bad dream ends.
+Tu restes dans mon rêve.|You're still in my dream.
+118|3|COOLTRAINER_F|Nine|pivot|4|1|SALAMENCE:SHARP_BEAK FORRETRESS:LEFTOVERS CLAYDOL:SITRUS_BERRY ARCANINE:CHARCOAL PORYGON2:LUM_BERRY STARMIE:PETAYA_BERRY
+Je change de cap en plein vol.|I turn in midair.
+Tu as gardé le bon axe.|You held the right course.
+Rien de tel qu'un courant porteur.|Nothing like a tailwind.
+119|3|GENTLEMAN|Dario|wall|4|9|SUICUNE:CHESTO_BERRY REGISTEEL:LEFTOVERS DUSCLOPS:SITRUS_BERRY JUMPLUFF:LUM_BERRY MILTANK:LIECHI_BERRY HITMONLEE:CHOICE_BAND
+Le deuxième tome est plus dense.|Volume two is a longer read.
+Une conclusion brillante.|A brilliant conclusion.
+Tout était dans le prologue.|It was all in the prologue.
+120|3|COOLTRAINER_M|Loris|pressure|5|0|HERACROSS:CHOICE_BAND SNORLAX:CHESTO_BERRY MANECTRIC:MAGNET GLIGAR:SOFT_SAND CLOYSTER:LEFTOVERS RAICHU:PETAYA_BERRY
+Toujours aussi près du but ?|Still this close to your goal?
+Encore une rafale à vaincre.|One more gust to beat.
+Le vent tourne vite ici.|The wind turns fast here.
+
+121|3|SWIMMING_TRIATHLETE_M|Finn|rain|4|1|LANTURN:LEFTOVERS OMASTAR:MYSTIC_WATER QWILFISH:CHOICE_BAND STARMIE:NEVER_MELT_ICE KABUTOPS:LUM_BERRY SUICUNE:CHESTO_BERRY
+La traversée se fait sans escale.|No stops on this crossing.
+Tu es déjà sur l'autre rive.|You're already on the far shore.
+Je n'ai jamais perdu le rivage de vue.|I never lost sight of shore.
+122|3|BATTLE_GIRL|Yara|rush|4|9|AERODACTYL:CHOICE_BAND ZANGOOSE:LIECHI_BERRY SWELLOW:SILK_SCARF DONPHAN:SOFT_SAND BLAZIKEN:SALAC_BERRY ABSOL:LUM_BERRY
+Tu connais le tempo. On le double ?|You know the beat. Double it?
+J'ai manqué le dernier temps.|I missed the last beat.
+Même pas essoufflée.|Not even out of breath.
+123|3|PKMN_RANGER_F|Elia|status|4|7|VENUSAUR:LEFTOVERS JYNX:PETAYA_BERRY DUSCLOPS:SITRUS_BERRY BRELOOM:BLACK_BELT HOUNDOOM:LUM_BERRY FORRETRESS:CHOICE_BAND
+Les sentiers sont fermés de nuit.|The trails close at night.
+Je t'accorde un laissez-passer.|Here's your night pass.
+Retour au refuge.|Back to the shelter.
+124|3|COLLECTOR|Côme|trick|5|6|SMEARGLE:SALAC_BERRY MAROWAK:THICK_CLUB MEDICHAM:CHOICE_BAND JOLTEON:PETAYA_BERRY WEEZING:LEFTOVERS MUK:SITRUS_BERRY
+J'ai trouvé une pièce introuvable.|I found an impossible rarity.
+Encore une pièce à chercher.|Another piece to find.
+Ma vitrine est complète.|My case is complete.
+125|3|COOLTRAINER_F|Jade|relay|5|2|VOLBEAT:LEFTOVERS GIRAFARIG:PETAYA_BERRY MR_MIME:LUM_BERRY STARMIE:MYSTIC_WATER RAICHU:MAGNET HOUNDOOM:BLACK_GLASSES
+On a inversé l'ordre du relais.|We reversed the relay order.
+Un passage à revoir.|One handoff needs work.
+Le témoin est arrivé en tête.|The baton came first.
+126|3|DRAGON_TAMER|Ewen|pressure|5|4|SALAMENCE:LUM_BERRY METAGROSS:METAL_COAT MAGNETON:MAGNET SKARMORY:LEFTOVERS BRELOOM:SALAC_BERRY DUGTRIO:CHOICE_BAND
+Cette crête appartient au vent.|This ridge belongs to the wind.
+La vallée s'illumine pour toi.|The valley lights up for you.
+Un pas de plus, c'était le vide.|One more step into thin air.
+127|3|EXPERT_M|Irvin|wall|5|5|BLISSEY:LEFTOVERS SKARMORY:CHESTO_BERRY RHYDON:CHOICE_BAND VAPOREON:MYSTIC_WATER CLAYDOL:SITRUS_BERRY MISDREAVUS:LUM_BERRY
+Pour cette nuit, j'ai deux verrous.|Two locks for tonight.
+Ta clé ouvre toutes les portes.|Your key opens every door.
+Le coffre est intact.|The vault is intact.
+128|3|DOME_ACE_TUCKER|Lazare|pivot|5|0|LATIAS:PETAYA_BERRY SNORLAX:CHESTO_BERRY GYARADOS:LUM_BERRY WEEZING:LEFTOVERS PLUSLE:MAGNET HITMONLEE:CHOICE_BAND
+Ils réclament un dernier rappel.|They're calling for one last encore.
+Une ovation sous les étoiles !|A standing ovation under the stars!
+C'était mon dernier numéro.|That was my final act.
+
+129|4|RICH_BOY|Lenny|pressure|3|0|MEW:LEFTOVERS ZANGOOSE:CHOICE_BAND VAPOREON:MYSTIC_WATER METAGROSS:METAL_COAT GENGAR:PETAYA_BERRY FLYGON:LUM_BERRY
+Le dernier train vient de partir.|The last train just left.
+Je rentrerai à pied.|I'll walk home.
+J'ai réservé toute la piste.|I booked the whole track.
+130|4|LASS|Mina|sun|3|2|GROUDON:LUM_BERRY EXEGGUTOR:PETAYA_BERRY VILEPLUME:MIRACLE_SEED HOUNDOOM:CHARCOAL JUMPLUFF:LEFTOVERS AERODACTYL:CHOICE_BAND
+Les tournesols cherchent la lune.|The sunflowers seek the moon.
+Je vais les tourner vers toi.|I'll turn them toward you.
+Le jardin salue la victoire.|The garden salutes the win.
+131|4|FISHERMAN|Bosco|pivot|3|6|KYOGRE:MYSTIC_WATER HERACROSS:CHOICE_BAND PORYGON2:LEFTOVERS REGICE:SITRUS_BERRY SKARMORY:CHESTO_BERRY LATIAS:LUM_BERRY
+J'ai installé des lignes de fond.|I laid my lines on the seabed.
+Il ne reste que l'appât.|Only the bait remains.
+Le flotteur a plongé !|The float just dipped!
+132|4|HIKER|Gaspard|sand|4|4|TYRANITAR:CHOICE_BAND REGISTEEL:CHESTO_BERRY FLYGON:LUM_BERRY CACTURNE:LEFTOVERS SUICUNE:MYSTIC_WATER DUSCLOPS:SITRUS_BERRY
+Je bivouaque au fond du cratère.|Tonight I camp inside the crater.
+Le toit s'est envolé !|The roof flew off!
+Même le granit a son confort.|Even granite can be cozy.
+133|4|CYCLING_TRIATHLETE_F|Imane|rush|4|9|DEOXYS:WHITE_HERB DUGTRIO:CHOICE_BAND TAUROS:SILK_SCARF ZAPDOS:MAGNET STARMIE:PETAYA_BERRY HERACROSS:LUM_BERRY
+Dernier tour, on lâche les pédales !|Last lap, feet off the pedals!
+Belle échappée nocturne.|Nice midnight breakaway.
+Je te vois dans mon rétro.|I see you in my mirror.
+134|4|KINDLER|Pio|sun|4|3|HO_OH:LEFTOVERS MOLTRES:CHARCOAL MEGANIUM:MIRACLE_SEED BLAZIKEN:WHITE_HERB SWAMPERT:SITRUS_BERRY TYRANITAR:CHOICE_BAND
+J'ai laissé le four allumé.|I left the oven on.
+Tout a refroidi.|Everything went cold.
+Une fournée de plus !|One more batch!
+135|4|BUG_MANIAC|Timon|relay|4|7|SMEARGLE:SALAC_BERRY METAGROSS:CHOICE_BAND MAROWAK:THICK_CLUB JOLTEON:MAGNET VAPOREON:LEFTOVERS RAYQUAZA:LUM_BERRY
+Le cocon cache quelque chose.|Something stirs inside the cocoon.
+Tu as défait le dernier fil.|You cut the final strand.
+La métamorphose est complète.|The change is complete.
+136|4|PSYCHIC_F|Hina|pressure|4|0|MEWTWO:PETAYA_BERRY GYARADOS:LUM_BERRY FORRETRESS:SITRUS_BERRY DUGTRIO:CHOICE_BAND LATIOS:DRAGON_FANG SNORLAX:CHESTO_BERRY
+J'ai compté les étoiles en t'attendant.|I counted stars while I waited.
+Il en manque une. C'est toi.|One was missing. It was you.
+La constellation se dessine.|The constellation takes shape.
+
+137|4|SAILOR|Ruben|rain|4|1|KYOGRE:LEFTOVERS GOREBYSS:MYSTIC_WATER METAGROSS:CHOICE_BAND RAIKOU:PETAYA_BERRY LATIAS:LUM_BERRY ZAPDOS:MAGNET
+Le phare s'éteint. On continue ?|The light went out. Sail on?
+Tu vois même à travers la brume.|You see straight through the mist.
+Les amarres ont tenu.|The moorings held.
+138|4|EXPERT_F|Agate|wall|4|9|LUGIA:LEFTOVERS REGISTEEL:CHESTO_BERRY MILOTIC:MYSTIC_WATER WOBBUFFET:SITRUS_BERRY SNORLAX:LUM_BERRY ZAPDOS:MAGNET
+La relève est arrivée à l'heure.|The relief watch came on time.
+La relève est déjà fatiguée !|The new watch is tired already!
+La nuit sera tranquille.|A quiet night ahead.
+139|4|GUITARIST|Orso|burst|4|0|DEOXYS:WHITE_HERB CLOYSTER:SITRUS_BERRY EXEGGUTOR:PETAYA_BERRY GOLEM:CHOICE_BAND MUK:LEFTOVERS STEELIX:SOFT_SAND
+Mon ampli va réveiller la côte.|My amp will wake the coast.
+Un fusible a sauté.|I blew a fuse.
+On m'entend jusqu'au continent !|They heard me on the mainland!
+140|4|NINJA_BOY|Kei|pivot|4|5|NINJASK:LIECHI_BERRY HARIYAMA:LUM_BERRY MEW:LEFTOVERS RAYQUAZA:CHOICE_BAND GENGAR:PETAYA_BERRY STEELIX:SITRUS_BERRY
+Un masque peut en cacher un autre.|One mask can hide another.
+Plus de masque en réserve.|Out of spare masks.
+La nuit me va bien.|Night suits me.
+141|4|PKMN_BREEDER_M|Alban|status|4|2|CELEBI:LEFTOVERS DUSCLOPS:SITRUS_BERRY MAGNETON:MAGNET JUMPLUFF:LUM_BERRY BLISSEY:MENTAL_HERB MEDICHAM:CHOICE_BAND
+Le sommeil, c'est toute une science.|Sleep is a science.
+Aucune chance de dormir avec ce bruit.|No sleep with all this noise.
+Le silence est d'or.|Silence is golden.
+142|4|BIRD_KEEPER|Silas|pressure|5|4|HO_OH:LEFTOVERS RAYQUAZA:LUM_BERRY AERODACTYL:CHOICE_BAND JOLTEON:PETAYA_BERRY SWAMPERT:SITRUS_BERRY SCIZOR:METAL_COAT
+On s'élance depuis la plus haute tour.|We leap from the highest tower.
+Je te suis jusqu'au toit.|I'll follow you to the roof.
+Des ailes, ça se mérite.|You earn your wings.
+143|4|DRAGON_TAMER|Alba|frost|5|8|KYOGRE:MYSTIC_WATER JYNX:NEVER_MELT_ICE LUGIA:LEFTOVERS HERACROSS:CHOICE_BAND LAPRAS:SITRUS_BERRY MEWTWO:LUM_BERRY
+L'hiver descend sur les tropiques.|Winter comes to the tropics.
+L'eau recommence à couler.|The water flows again.
+Personne ne passe avant le dégel.|No passage until the thaw.
+144|4|COOLTRAINER_M|Saül|pivot|5|0|GROUDON:CHOICE_BAND GENGAR:PETAYA_BERRY HO_OH:LEFTOVERS STARMIE:MYSTIC_WATER METAGROSS:LUM_BERRY WOBBUFFET:SITRUS_BERRY
+Enfin une ombre à ma mesure !|A shadow my own size at last!
+Le ciel est plus grand que moi.|The sky is bigger than I am.
+L'aube peut encore attendre.|Dawn can wait.
+
+145|4|BATTLE_GIRL|Kali|burst|4|9|RAYQUAZA:CHOICE_BAND DEOXYS:WHITE_HERB METAGROSS:LUM_BERRY HERACROSS:SALAC_BERRY ALAKAZAM:PETAYA_BERRY SNORLAX:LEFTOVERS
+J'ai enfilé mes gants de gala.|I'm wearing my prize gloves.
+Ajoute une étoile à ta signature.|Add a star to your signature.
+Poignée de main ?|Shake on it?
+146|4|PSYCHIC_M|Orphée|relay|4|5|CELEBI:LEFTOVERS VOLBEAT:PETAYA_BERRY MEWTWO:LUM_BERRY KINGDRA:MYSTIC_WATER SMEARGLE:LIECHI_BERRY GROUDON:CHOICE_BAND
+La pensée est devenue musique.|My thought became music.
+Tu as écrit la dernière note.|You wrote the last note.
+L'écho reste longtemps.|The echo lingers.
+147|4|AROMA_LADY|Aube|sun|5|3|HO_OH:LEFTOVERS MEWTWO:LUM_BERRY SHIFTRY:PETAYA_BERRY TYPHLOSION:CHARCOAL SALAMENCE:CHOICE_BAND VILEPLUME:MIRACLE_SEED
+Tu sens le feu de bois sur la plage ?|Smell the driftwood fire?
+Il reste du sel et de la cendre.|Only salt and ash remain.
+Je garderai ce parfum.|I'll keep that fragrance.
+148|4|SWIMMER_M|Kanoa|rain|5|1|ELECTRODE:LEFTOVERS LATIOS:DRAGON_FANG LUGIA:LUM_BERRY METAGROSS:CHOICE_BAND RAIKOU:PETAYA_BERRY GOREBYSS:MYSTIC_WATER
+La mer a changé de couleur.|The sea has changed color.
+Un sillage d'argent !|A silver wake!
+Nous rentrons avec la marée.|We ride the tide home.
+149|4|RUIN_MANIAC|Abel|pivot|5|4|AGGRON:LUM_BERRY SKARMORY:LEFTOVERS GROUDON:CHOICE_BAND REGISTEEL:CHESTO_BERRY LATIAS:PETAYA_BERRY DUGTRIO:SOFT_SAND
+Sous le sable, une carte du ciel.|A star chart under the sand.
+Tu as déchiffré le dernier signe.|You read the last symbol.
+La carte mène à ce stade.|The chart points here.
+150|4|GENTLEMAN|Hugo|wall|5|6|CELEBI:LEFTOVERS SNORLAX:CHESTO_BERRY SUICUNE:LUM_BERRY WOBBUFFET:SITRUS_BERRY METAGROSS:CHOICE_BAND HO_OH:CHARCOAL
+Ma montre s'arrête pour ce duel.|My watch stops for this duel.
+Voilà une minute inoubliable.|A minute to remember.
+Le temps repart.|Time moves again.
+151|4|COOLTRAINER_F|Livia|rush|5|7|MEWTWO:PETAYA_BERRY GROUDON:SITRUS_BERRY AERODACTYL:CHOICE_BAND RAIKOU:MAGNET LATIOS:LUM_BERRY METAGROSS:METAL_COAT
+Le signal est dans mes yeux.|The signal is in my eyes.
+Tu as lu mon regard.|You read my eyes.
+Un seul battement de cils.|A single blink.
+152|4|ELITE_FOUR_SIDNEY|Dante|pressure|5|0|KYOGRE:MYSTIC_WATER GROUDON:LUM_BERRY RAYQUAZA:CHOICE_BAND MEWTWO:LEFTOVERS LUGIA:SITRUS_BERRY DEOXYS:WHITE_HERB
+La mer, la terre et le ciel réunis.|Sea, earth and sky together.
+Le dernier palier est à toi.|The final tier is yours.
+La baie tout entière résiste.|The whole bay stands firm.
+
+153|4|EXPERT_M|Gaël|trick|5|5|WOBBUFFET:LEFTOVERS DUGTRIO:CHOICE_BAND MEWTWO:PETAYA_BERRY SNORLAX:CHESTO_BERRY METAGROSS:LUM_BERRY GENGAR:SITRUS_BERRY
+J'ai changé toutes les serrures.|I changed every lock.
+Toujours la bonne clé !|Still the right key!
+Il faudra un autre trousseau.|You'll need a new set of keys.
+154|4|DRAGON_TAMER|Soren|pivot|5|4|LATIAS:LEFTOVERS SALAMENCE:CHOICE_BAND KYOGRE:MYSTIC_WATER LUGIA:LUM_BERRY REGISTEEL:CHESTO_BERRY JIRACHI:PETAYA_BERRY
+J'ai raconté ton histoire à mes six.|I told my six your story.
+Un chapitre de plus.|One more chapter.
+Le conte prend un autre tour.|The story takes a turn.
+155|4|LEADER_ROXANNE|Tilda|pressure|5|9|GROUDON:LUM_BERRY BLISSEY:LEFTOVERS GENGAR:PETAYA_BERRY STARMIE:MYSTIC_WATER TYRANITAR:CHOICE_BAND HO_OH:CHARCOAL
+Mes murs sont devenus des ponts.|My walls became bridges.
+Tu as franchi le dernier.|You crossed the last one.
+Je garde le passage.|I guard the crossing.
+156|4|PKMN_RANGER_M|Oran|sun|5|3|METAGROSS:CHOICE_BAND SHIFTRY:LUM_BERRY LATIOS:DRAGON_FANG MEWTWO:PETAYA_BERRY VENUSAUR:LEFTOVERS FORRETRESS:SITRUS_BERRY
+La roche éclaire le sentier.|The rocks light our way.
+Tu portes la dernière torche.|You carry the last torch.
+Cette braise durera jusqu'au jour.|This ember will last till dawn.
+157|4|SWIMMING_TRIATHLETE_F|Iona|rain|5|8|OMASTAR:MYSTIC_WATER KINGDRA:PETAYA_BERRY LUGIA:LEFTOVERS LATIOS:LUM_BERRY SCIZOR:CHOICE_BAND RAIKOU:MAGNET
+Les abysses ont leurs propres étoiles.|The deep has stars of its own.
+Tu as ramené une étoile à la surface.|You brought a star to the surface.
+La pression monte encore.|The pressure keeps rising.
+158|4|HEX_MANIAC|Médée|relay|5|5|CELEBI:LEFTOVERS NINJASK:LIECHI_BERRY GROUDON:CHOICE_BAND MEW:LUM_BERRY JIRACHI:PETAYA_BERRY LUGIA:SITRUS_BERRY
+Un rêve peut en contenir un autre.|One dream can hold another.
+Le réveil sera doux.|A gentle awakening.
+Tu rêves encore.|You're still dreaming.
+159|4|COOLTRAINER_M|Atlas|pressure|5|0|RAYQUAZA:LUM_BERRY TYRANITAR:CHOICE_BAND LATIAS:LEFTOVERS METAGROSS:METAL_COAT GENGAR:PETAYA_BERRY MILOTIC:MYSTIC_WATER
+Ce soir, je porte aussi la lune.|Tonight I carry the moon too.
+Elle est légère entre tes mains.|It weighs nothing in your hands.
+J'ai trouvé mon équilibre.|I found my balance.
+160|4|SALON_MAIDEN_ANABEL|Astre|pivot|5|0|MEW:LUM_BERRY GROUDON:CHOICE_BAND KYOGRE:LEFTOVERS LATIOS:PETAYA_BERRY LUGIA:SITRUS_BERRY DEOXYS:WHITE_HERB
+Deux zéniths sur une seule île.|Two zeniths on a single island.
+Ta lumière traverse les deux ciels.|Your light crosses both skies.
+Cette nuit n'a pas encore livré son or.|The night still guards its gold.
+
+161|3|SAILOR|Silo|rain|2|1|ELECTRODE:MAGNET QWILFISH:CHOICE_BAND SEAKING:MYSTIC_WATER MANECTRIC:PETAYA_BERRY MILTANK:SITRUS_BERRY BRELOOM:LEFTOVERS
+Le vent fraîchit. Prends un ris !|Reef the sail. The wind's picking up!
+La voile tient bon. File !|Sail's holding. Go!
+Le mât a cassé avant la voile.|The mast snapped before the sail.
+162|3|SWIMMER_F|Léna|rain|3|6|GOREBYSS:PETAYA_BERRY LANTURN:LEFTOVERS MANTINE:NEVER_MELT_ICE HERACROSS:CHOICE_BAND CROBAT:LUM_BERRY QUAGSIRE:SITRUS_BERRY
+Douze brasses entre deux vagues.|Twelve strokes between waves.
+Tu as même battu la houle !|You even beat the swell!
+Reprends ton souffle à la bouée.|Catch your breath at the buoy.
+163|3|FISHERMAN|Flavien|pivot|3|1|OMASTAR:LEFTOVERS KINGDRA:LUM_BERRY MAGNETON:MAGNET FLYGON:CHOICE_BAND PELIPPER:SITRUS_BERRY JYNX:NEVER_MELT_ICE
+Mon filet est plein de petits trous.|Little holes all through my net.
+Encore un trou à ravauder.|Another hole to mend.
+Je te remets à l'eau.|Back in the water you go.
+164|3|AQUA_LEADER_ARCHIE|Nérée|rain|4|6|LUDICOLO:LEFTOVERS SUICUNE:CHESTO_BERRY KABUTOPS:CHOICE_BAND ELECTRODE:SITRUS_BERRY SCIZOR:LUM_BERRY RAIKOU:PETAYA_BERRY
+Je suis le dernier récif du cap.|I'm the last reef on the cape.
+Un chenal ! Et tu l'as vu !|A channel! And you saw it!
+J'ai vu sombrer de plus gros navires.|I've sunk bigger ships.
+165|3|AROMA_LADY|Myrte|sun|2|2|JUMPLUFF:LEFTOVERS VICTREEBEL:MIRACLE_SEED FLAREON:CHOICE_BAND NIDOQUEEN:SITRUS_BERRY HOUNDOOM:CHARCOAL GRUMPIG:PETAYA_BERRY
+On ne taille jamais avant la floraison.|Never prune before the flowers open.
+Tu as épargné les bourgeons.|You spared the buds.
+La prochaine pousse sera plus forte.|The next shoot will be stronger.
+166|3|KINDLER|Blaise|sun|3|7|TYPHLOSION:CHARCOAL SHIFTRY:PETAYA_BERRY STEELIX:SITRUS_BERRY STARMIE:LUM_BERRY NINETALES:LEFTOVERS DODRIO:CHOICE_BAND
+La serre est un four à midi.|The greenhouse bakes at noon.
+Enfin un courant d'air !|A breeze at last!
+Le feu couve encore sous la terre.|There's still fire in the soil.
+167|3|PKMN_RANGER_M|Sève|status|3|2|EXEGGUTOR:LUM_BERRY TROPIUS:MIRACLE_SEED ARCANINE:LEFTOVERS DUGTRIO:CHOICE_BAND WEEZING:SITRUS_BERRY PORYGON2:PETAYA_BERRY
+Le moindre parasite laisse une trace.|Even a tiny pest leaves tracks.
+Rien. Pas même une branche cassée.|Nothing. Not even a broken twig.
+Qui a piétiné mes boutures ?|Who trampled my cuttings?
+168|3|LEADER_ROXANNE|Aurore|sun|4|7|VILEPLUME:LEFTOVERS MOLTRES:CHARCOAL CHARIZARD:PETAYA_BERRY DONPHAN:CHOICE_BAND KANGASKHAN:LUM_BERRY SKARMORY:SITRUS_BERRY
+Mes vitres décomposent la lumière.|My windows split the light.
+Une couleur que j'ignorais !|A colour I've never seen!
+Le rayon trouve la moindre faille.|One beam finds the smallest crack.
+169|3|HIKER|Gneiss|wall|3|4|SHUCKLE:LEFTOVERS STEELIX:LUM_BERRY SLOWBRO:CHESTO_BERRY PORYGON2:SITRUS_BERRY GOLEM:CHOICE_BAND SKARMORY:SHARP_BEAK
+Chaque strate garde une cicatrice.|Every layer holds a scar.
+Je daterai celle-ci de ce matin.|This one's dated this morning.
+Une couche de plus, dans mille ans.|One more layer in a thousand years.
+170|3|EXPERT_F|Agnès|status|3|4|MILOTIC:LEFTOVERS MUK:CHOICE_BAND FORRETRESS:SITRUS_BERRY UMBREON:LUM_BERRY QUAGSIRE:SOFT_SAND JOLTEON:PETAYA_BERRY
+Les marches sont hautes. Ménage-toi.|Tall steps. Pace yourself.
+Il te reste du souffle ? Bravo !|Still got breath? Well done!
+Je t'aide à redescendre.|I'll help you down the stairs.
+171|3|BLACK_BELT|Roque|wall|4|4|WOBBUFFET:LEFTOVERS HARIYAMA:LUM_BERRY GLIGAR:SITRUS_BERRY SCIZOR:CHOICE_BAND GRUMPIG:PETAYA_BERRY LANTURN:MAGNET
+Je tombe pour apprendre à me relever.|I fall to learn how to stand again.
+Un genou au sol. Je m'incline.|Down on one knee. I bow to you.
+La roche ne cède jamais deux fois.|Rock never gives way twice.
+172|3|EXPERT_M|Onyx|wall|4|4|BLISSEY:LEFTOVERS REGIROCK:CHOICE_BAND DUSCLOPS:SITRUS_BERRY LUDICOLO:LUM_BERRY WEEZING:POISON_BARB SKARMORY:CHESTO_BERRY
+J'ai bâti cet étage pierre par pierre.|I built this floor stone by stone.
+Signe ici, sur la pierre de faîte.|Sign here, on the capstone.
+La tour a tenu. On peut souffler.|The tower stood. We can breathe.
+173|3|CYCLING_TRIATHLETE_F|Éole|relay|3|0|PLUSLE:PETAYA_BERRY NINJASK:LIECHI_BERRY ZANGOOSE:CHOICE_BAND EXPLOUD:SILK_SCARF NIDOKING:SITRUS_BERRY STARMIE:LEFTOVERS
+Reste dans ma roue, si tu peux !|Stay on my wheel if you can!
+Tu m'as prise dans le dernier virage.|You passed me on the final turn.
+Ton relais a pris du retard.|Your relay fell behind.
+174|3|GUITARIST|Jack|relay|3|7|MR_MIME:LEFTOVERS JOLTEON:PETAYA_BERRY OCTILLERY:MYSTIC_WATER MILTANK:SITRUS_BERRY ARMALDO:CHOICE_BAND BLAZIKEN:LUM_BERRY
+Quatre temps pour changer de scène.|Four beats to switch stages.
+Tu as fait danser la tour !|You made the tower dance!
+Le public en veut encore.|The crowd wants more.
+175|3|NINJA_BOY|Ren|relay|4|0|SMEARGLE:SALAC_BERRY MAWILE:SITRUS_BERRY URSARING:CHOICE_BAND MEDICHAM:LUM_BERRY MAROWAK:THICK_CLUB KINGDRA:LEFTOVERS
+Observe bien le ruban à mon poignet.|Watch the ribbon on my wrist.
+Ton poignet ? Comment as-tu fait ?|Your wrist? How did you do that?
+Trop tard. Il a déjà changé de main.|Too late. It's changed hands.
+176|3|DOME_ACE_TUCKER|Zéphyr|relay|4|7|NINJASK:LIECHI_BERRY ESPEON:LEFTOVERS METAGROSS:CHOICE_BAND GLIGAR:SITRUS_BERRY BRELOOM:LUM_BERRY MAGNETON:MAGNET
+Le vent me porte de main en main.|The wind carries me hand to hand.
+Attrape mon écharpe au vol !|Catch my scarf as it flies!
+Reviens dans le sillage du prochain.|Ride the next one's wake back up.
+
+177|4|MAGMA_GRUNT_F|Ambre|burst|3|3|CAMERUPT:WHITE_HERB CLOYSTER:SITRUS_BERRY GENGAR:PETAYA_BERRY FLYGON:CHOICE_BAND MACHAMP:LUM_BERRY BLISSEY:LEFTOVERS
+Le cratère respire par mes bottes.|I feel the crater breathe underfoot.
+Les secousses se sont arrêtées.|The tremors stopped.
+Attention à la prochaine fissure !|Watch the next crack!
+178|4|RUIN_MANIAC|Oriel|burst|3|5|REGIROCK:CHOICE_BAND ELECTRODE:MAGNET EXEGGUTOR:PETAYA_BERRY MOLTRES:CHARCOAL METAGROSS:LUM_BERRY MILOTIC:LEFTOVERS
+Un jour j'ai trouvé du verre ici.|Once I found glass up here.
+Du verre noir, comme cette pierre.|Black glass, like this stone.
+Il fond et reprend toujours sa forme.|It melts and regains its shape.
+179|4|MAGMA_GRUNT_M|Rufus|pressure|4|3|GROUDON:LUM_BERRY FORRETRESS:LEFTOVERS TYPHLOSION:CHARCOAL SNORLAX:CHESTO_BERRY DEOXYS:WHITE_HERB AERODACTYL:CHOICE_BAND
+C'est moi qui actionne le soufflet.|I work the bellows.
+La forge refroidit...|The forge is cooling down...
+Un dernier coup et le fer rougit.|One last blast and the iron glows.
+180|4|MAGMA_LEADER_MAXIE|Vulcain|burst|4|5|METAGROSS:CHOICE_BAND HO_OH:LEFTOVERS SALAMENCE:LUM_BERRY GOLEM:SITRUS_BERRY GENGAR:PETAYA_BERRY RAYQUAZA:DRAGON_FANG
+Compte les secondes après le grondement.|Count the seconds after the rumble.
+Le silence. Enfin.|At last, silence.
+Tu as oublié de compter.|You forgot to count.
+181|4|COLLECTOR|Edme|trick|3|5|WOBBUFFET:LEFTOVERS SKARMORY:CHESTO_BERRY MAGNETON:MAGNET ALAKAZAM:PETAYA_BERRY DONPHAN:CHOICE_BAND SABLEYE:SITRUS_BERRY
+Il me manque ton reflet.|I'm missing your reflection.
+Celui-ci est unique. Garde-le.|One of a kind. Keep it.
+Ma collection s'agrandit !|My collection grows!
+182|4|PSYCHIC_F|Daphné|trick|4|8|WYNAUT:SITRUS_BERRY MILOTIC:LEFTOVERS DUGTRIO:CHOICE_BAND ESPEON:PETAYA_BERRY SMEARGLE:SALAC_BERRY LATIAS:LUM_BERRY
+Je vois mille issues à ce combat.|I see a thousand ways this ends.
+Sauf celle-ci...|Except this one...
+C'était le troisième miroir à gauche.|Third mirror on the left.
+183|4|GENTLEMAN|Edgard|pivot|4|5|TYRANITAR:CHOICE_BAND MAGNETON:MAGNET DUSCLOPS:LEFTOVERS REGISTEEL:CHESTO_BERRY GENGAR:PETAYA_BERRY SUICUNE:LUM_BERRY
+J'ai fait polir le sol pour l'occasion.|I had the floor polished for you.
+Un beau combat vaut bien une rayure.|A fine match is worth a scratch.
+On se voit mieux dans la défaite.|Defeat makes a clearer mirror.
+184|4|SALON_MAIDEN_ANABEL|Mirra|trick|4|8|WOBBUFFET:LEFTOVERS MEWTWO:PETAYA_BERRY DUGTRIO:CHOICE_BAND SHEDINJA:FOCUS_BAND WEEZING:SITRUS_BERRY JIRACHI:LUM_BERRY
+Ne détourne pas les yeux.|Don't look away.
+Je me vois sourire. C'est étrange.|I can see myself smile. How odd.
+Qui de nous deux a fait le premier pas ?|Which of us made the first move?
+185|4|CYCLING_TRIATHLETE_M|Ampère|pivot|3|1|MANECTRIC:MAGNET SWAMPERT:LEFTOVERS CROBAT:CHOICE_BAND JOLTEON:PETAYA_BERRY LAPRAS:NEVER_MELT_ICE HERACROSS:LUM_BERRY
+Mes roues s'illuminent sous la pluie.|My wheels light up in the rain.
+Tu as doublé un éclair !|You overtook lightning!
+Garde un peu de jus pour la côte.|Save some power for the hill.
+186|4|PARASOL_LADY|Foudre|pressure|4|6|ZAPDOS:LEFTOVERS METAGROSS:CHOICE_BAND RAIKOU:PETAYA_BERRY GENGAR:LUM_BERRY GOREBYSS:MYSTIC_WATER REGICE:CHESTO_BERRY
+Un parapluie en cuivre. Mauvaise idée ?|Copper umbrella. Bad idea?
+J'aurais dû prendre le rouge.|I should have brought the red one.
+Ici, l'orage remonte du sol.|Here, storms rise from the ground.
+187|4|BIRD_KEEPER|Ansel|pivot|4|1|DRAGONITE:CHOICE_BAND SKARMORY:CHESTO_BERRY LANTURN:LEFTOVERS JOLTEON:PETAYA_BERRY LUGIA:LUM_BERRY BLAZIKEN:CHARCOAL
+Les plumes se hérissent juste avant.|Feathers bristle just before it hits.
+Tu sais lire les signes du ciel.|You can read the sky.
+Tout mon vol a viré d'un coup.|My whole flock turned as one.
+188|4|LEADER_BRAWLY|Fulgur|pivot|4|6|LATIOS:DRAGON_FANG KYOGRE:LEFTOVERS SCIZOR:LUM_BERRY ZAPDOS:MAGNET DEOXYS:WHITE_HERB SALAMENCE:CHOICE_BAND
+Ma cage ne retient jamais l'éclair.|My cage can't hold a bolt of lightning.
+Tu as arraché les barreaux !|You tore the bars off!
+Il te manque un chemin vers la terre.|You need a path to ground.
+189|4|HEX_MANIAC|Mona|status|3|0|GENGAR:PETAYA_BERRY UMBREON:LEFTOVERS SKARMORY:CHESTO_BERRY BRELOOM:LUM_BERRY GARDEVOIR:TWISTED_SPOON TAUROS:CHOICE_BAND
+Les ombres ont un tour d'avance.|Shadows are one turn ahead.
+Pas d'ombre à midi, c'est vrai.|No shadow at noon. True.
+On ne marche pas sur la mienne.|Nobody steps on mine.
+190|4|PSYCHIC_M|Sirius|wall|4|8|BLISSEY:LEFTOVERS LUGIA:LUM_BERRY SHUCKLE:SITRUS_BERRY HERACROSS:CHOICE_BAND REGICE:CHESTO_BERRY HOUNDOOM:BLACK_GLASSES
+Je garde une étoile sous ma langue.|There's a star under my tongue.
+Elle vient de filer !|There it goes!
+Plus un mot, elle s'endort.|Hush, it's falling asleep.
+191|4|DRAGON_TAMER|Béryl|sand|4|0|TYRANITAR:CHOICE_BAND FLYGON:LUM_BERRY METAGROSS:METAL_COAT LATIAS:LEFTOVERS DUGTRIO:SOFT_SAND REGISTEEL:CHESTO_BERRY
+Le ciel s'efface. Le sol aussi.|The sky fades. So does the ground.
+Toi, tu tiens toujours debout.|And you're still standing.
+Le sable ensevelit le cadran.|Sand buries the sundial.
+192|4|ELITE_FOUR_PHOEBE|Noctis|pressure|5|8|DUSCLOPS:SITRUS_BERRY MEWTWO:PETAYA_BERRY GROUDON:LUM_BERRY RAYQUAZA:CHOICE_BAND CELEBI:LEFTOVERS SUICUNE:CHESTO_BERRY
+La tour résonne à chaque pas.|Each footstep echoes in the tower.
+Huit échos. Je les entends aussi.|Eight echoes. I hear them too.
+Le huitième écho attendra.|That eighth echo can wait.
+193|4|ELITE_FOUR_SIDNEY|Karel|sand|4|4|TYRANITAR:CHOICE_BAND SKARMORY:CHESTO_BERRY METAGROSS:METAL_COAT LATIOS:LUM_BERRY GENGAR:PETAYA_BERRY SWAMPERT:LEFTOVERS
+Il n'y a pas de toit ici.|No roof up here.
+Déjà le ciel s'éclaircit.|The sky is clearing already.
+Le sable a bloqué l'ascenseur.|Sand jammed the lift.
+194|4|COOLTRAINER_F|Naïa|rain|4|6|KYOGRE:LEFTOVERS KINGDRA:PETAYA_BERRY HERACROSS:CHOICE_BAND LATIAS:LUM_BERRY LANTURN:MAGNET REGICE:CHESTO_BERRY
+Je ferme les yeux pour sentir la pluie.|I shut my eyes to feel the rain.
+Sur mes joues, de l'eau salée ?|Salt water on my cheeks?
+J'avais entendu ton pas dans l'eau.|I heard you step in the water.
+195|4|STEVEN|Flint|sun|5|3|GROUDON:CHOICE_BAND HO_OH:LEFTOVERS EXEGGUTOR:PETAYA_BERRY LATIOS:DRAGON_FANG DEOXYS:WHITE_HERB REGISTEEL:CHESTO_BERRY
+J'ai forgé ce médaillon pour la Ligue.|I forged this League medallion.
+Le métal a pris la forme de ta main.|The metal took the shape of your hand.
+Ne le touche pas encore. Il brûle.|Don't touch it yet. It burns.
+196|4|LADY|Cérès|relay|5|7|CELEBI:LEFTOVERS NINJASK:LIECHI_BERRY MEWTWO:LUM_BERRY RAYQUAZA:CHOICE_BAND JIRACHI:PETAYA_BERRY SUICUNE:CHESTO_BERRY
+On me confie le dernier tour de clé.|I turn the last key.
+Entre. Le vent portera ton nom.|Enter. The wind will carry your name.
+La clé refuse de tourner.|The key refuses to turn.
+197|4|CHAMPION_WALLACE|Alcyon|pivot|5|0|MEWTWO:PETAYA_BERRY LUGIA:LEFTOVERS METAGROSS:CHOICE_BAND KYOGRE:MYSTIC_WATER RAYQUAZA:LUM_BERRY DEOXYS:WHITE_HERB
+Le sommet est si petit pour deux.|The summit is so small for two.
+La vue est à toi. Profites-en.|The view is yours. Enjoy it.
+Ta place reste marquée dans la pierre.|Your place is marked in stone.
+198|4|RED|Ophion|pressure|5|0|GROUDON:LUM_BERRY MEWTWO:PETAYA_BERRY HO_OH:LEFTOVERS LATIOS:DRAGON_FANG METAGROSS:CHOICE_BAND DEOXYS:WHITE_HERB
+La mer se tait. Le gardien t'écoute.|The sea falls quiet. I am listening.
+Le crochet est à toi. Lève les yeux.|The fang is yours. Look up.
+Le soleil veille encore sur ce jardin.|The sun still watches over this garden.
+
+199|3|SAILOR|Silo|rain|4|6|LUDICOLO:LEFTOVERS LANTURN:SITRUS_BERRY KABUTOPS:CHOICE_BAND RAIKOU:PETAYA_BERRY SKARMORY:CHESTO_BERRY DUGTRIO:LUM_BERRY
+Cette fois, on largue les amarres !|This time we cast off!
+Les étoiles nous ramèneront au port.|The stars will take us home.
+Le courant tire vers le large.|The tide pulls us out to sea.
+200|3|SWIMMER_F|Léna|rain|4|1|ELECTRODE:MAGNET KINGDRA:PETAYA_BERRY STARMIE:LUM_BERRY HUNTAIL:MYSTIC_WATER SCIZOR:LEFTOVERS DONPHAN:SITRUS_BERRY
+Cette nuit, je nage sans bouée.|No buoy for me tonight.
+Tu as même devancé ma respiration.|You even beat my breath.
+Tu veux faire le retour à la nage ?|Fancy swimming back?
+201|3|FISHERMAN|Flavien|trick|4|6|WOBBUFFET:LEFTOVERS LUDICOLO:PETAYA_BERRY ELECTRODE:MAGNET HERACROSS:CHOICE_BAND DUSCLOPS:SITRUS_BERRY LANTURN:LUM_BERRY
+Mon filet est devenu invisible.|My net has turned invisible.
+Sauf à la lumière de la lune.|Except under moonlight.
+Un petit noeud change tout.|One little knot changes everything.
+202|3|AQUA_LEADER_ARCHIE|Nérée|rain|5|1|KINGDRA:LEFTOVERS ZAPDOS:LUM_BERRY OMASTAR:PETAYA_BERRY QUAGSIRE:SITRUS_BERRY QWILFISH:CHOICE_BAND MAGNETON:MAGNET
+Le vieux chenal est sous la glace.|Our old channel froze over.
+Tu as tracé une seconde route.|You found a second route.
+La marée t'a dévié du cap.|The tide sent you off course.
+203|3|AROMA_LADY|Myrte|status|4|7|VILEPLUME:LEFTOVERS ARCANINE:LUM_BERRY EXEGGUTOR:PETAYA_BERRY WEEZING:SITRUS_BERRY JOLTEON:MAGNET DUGTRIO:CHOICE_BAND
+Mes boutures ont fleuri cette nuit.|My cuttings bloomed tonight.
+Une fleur pour ton revers !|A flower for your lapel!
+Tu n'as pas vu les épines.|You missed the thorns.
+204|3|KINDLER|Blaise|sun|4|2|MOLTRES:CHARCOAL CAMERUPT:CHOICE_BAND VICTREEBEL:LEFTOVERS BLISSEY:LUM_BERRY DONPHAN:SITRUS_BERRY TROPIUS:PETAYA_BERRY
+J'ai ouvert le toit de la serre.|I opened the greenhouse roof.
+La lumière des étoiles suffit.|Starlight is enough.
+Tu entends crépiter les feuilles ?|Hear the leaves crackle?
+205|3|PKMN_RANGER_M|Sève|sun|4|7|TYPHLOSION:CHARCOAL VENUSAUR:LEFTOVERS SHIFTRY:PETAYA_BERRY SKARMORY:CHESTO_BERRY MAROWAK:THICK_CLUB MANECTRIC:MAGNET
+Cette fois, les plantes se défendent.|This time the plants fight back.
+Elles t'ont reconnu au toucher.|They knew you by your touch.
+Il faudra repousser la récolte.|We'll have to delay the harvest.
+206|3|LEADER_ROXANNE|Aurore|sun|5|2|EXEGGUTOR:PETAYA_BERRY HOUNDOOM:CHARCOAL VICTREEBEL:LEFTOVERS STEELIX:SITRUS_BERRY STARMIE:LUM_BERRY HERACROSS:CHOICE_BAND
+J'ai capturé ta couleur dans ce prisme.|Your colour is inside this prism.
+Il en jaillit mille autres !|A thousand more pour out!
+Bleu profond. Comme notre ciel.|Deep blue. Like our sky.
+207|3|HIKER|Gneiss|wall|4|4|WOBBUFFET:LEFTOVERS MILOTIC:LUM_BERRY REGICE:CHESTO_BERRY CLAYDOL:SITRUS_BERRY WEEZING:POISON_BARB GLIGAR:CHOICE_BAND
+J'ai retrouvé ta trace dans la roche.|I found your mark in the rock.
+Il y en a deux maintenant.|Now there are two.
+La pluie en effacera le contour.|Rain will blur the outline.
+208|3|EXPERT_F|Agnès|status|4|4|BLISSEY:LEFTOVERS DUSCLOPS:SITRUS_BERRY SKARMORY:CHESTO_BERRY BRELOOM:LUM_BERRY FLYGON:CHOICE_BAND LANTURN:MAGNET
+Tu connais la hauteur des marches.|You know the height of every step.
+Tu as même compté les paliers !|You counted the landings too!
+À cette heure, rien ne presse.|At this hour, there's no rush.
+209|3|BLACK_BELT|Roque|pressure|5|4|SNORLAX:CHESTO_BERRY METAGROSS:CHOICE_BAND DONPHAN:SITRUS_BERRY MILTANK:LUM_BERRY CLOYSTER:LEFTOVERS GENGAR:PETAYA_BERRY
+Je me relève depuis notre duel.|I've kept getting up since we met.
+Et je recommencerai demain.|And I'll do it again tomorrow.
+Je te tends la main, à mon tour.|My turn to offer you a hand.
+210|3|EXPERT_M|Onyx|wall|5|4|REGISTEEL:CHESTO_BERRY WOBBUFFET:LEFTOVERS FORRETRESS:SITRUS_BERRY MILOTIC:LUM_BERRY MAROWAK:THICK_CLUB DUGTRIO:CHOICE_BAND
+Ta signature a résisté au vent.|Your signature withstood the wind.
+La pierre portera aussi ton sceau.|The stone will bear your seal too.
+Nos noms veilleront sur la tour.|Our names will guard the tower.
+211|3|CYCLING_TRIATHLETE_F|Éole|relay|4|7|JOLTEON:PETAYA_BERRY SMEARGLE:SALAC_BERRY MEDICHAM:CHOICE_BAND SWELLOW:SILK_SCARF KINGDRA:LEFTOVERS STEELIX:SITRUS_BERRY
+Mon dernier virage est plus serré.|The last turn is tighter now.
+Et tu passes à l'intérieur !|And you pass on the inside!
+Un rayon de lune dans les yeux ?|Moonbeam in your eyes?
+212|3|GUITARIST|Jack|relay|4|0|NINJASK:LIECHI_BERRY MAWILE:SITRUS_BERRY MAROWAK:THICK_CLUB GENGAR:PETAYA_BERRY SNORLAX:CHESTO_BERRY LANTURN:LEFTOVERS
+Le public a demandé un rappel.|The crowd called for an encore.
+Je te laisse le solo !|Take the solo!
+Dehors, la foule chante encore.|They're still singing outside.
+213|3|NINJA_BOY|Ren|relay|5|7|ESPEON:LEFTOVERS GIRAFARIG:PETAYA_BERRY METAGROSS:CHOICE_BAND HERACROSS:LUM_BERRY GLIGAR:SITRUS_BERRY ELECTRODE:MAGNET
+Un ruban à chaque poignet, cette fois.|This time, a ribbon on each wrist.
+Tu en avais un troisième ?|You had a third one?
+Une main cachait l'autre.|One hand covered the other.
+214|3|DOME_ACE_TUCKER|Zéphyr|relay|5|0|SMEARGLE:SALAC_BERRY JOLTEON:LEFTOVERS MAROWAK:THICK_CLUB AERODACTYL:CHOICE_BAND SKARMORY:CHESTO_BERRY URSARING:LUM_BERRY
+Le vent te rend mon écharpe.|The wind brings my scarf back to you.
+Elle flotte au sommet pour toi.|It flies at the summit for you.
+Un dernier tour de piste ?|One last lap?
+
+215|4|MAGMA_GRUNT_F|Ambre|burst|4|5|METAGROSS:CHOICE_BAND REGIROCK:HARD_STONE DEOXYS:WHITE_HERB ELECTRODE:PETAYA_BERRY LUGIA:LEFTOVERS TYPHLOSION:LUM_BERRY
+Le cratère a changé de souffle.|The crater breathes differently now.
+On entend même la mer, tout en bas.|I can hear the sea far below.
+Lave sous pression. Recule !|Lava under pressure. Stand back!
+216|4|RUIN_MANIAC|Oriel|burst|4|3|GENGAR:PETAYA_BERRY HO_OH:LEFTOVERS CLOYSTER:SITRUS_BERRY MEWTWO:LUM_BERRY SNORLAX:CHESTO_BERRY GROUDON:CHOICE_BAND
+J'ai taillé le verre noir en lentille.|I ground the black glass into a lens.
+On y voit l'aube en pleine nuit !|You can see dawn at midnight!
+Une fissure traverse la lune.|A crack runs through the moon.
+217|4|MAGMA_GRUNT_M|Rufus|pressure|5|5|METAGROSS:CHOICE_BAND KYOGRE:MYSTIC_WATER RAYQUAZA:LUM_BERRY REGIROCK:SITRUS_BERRY GENGAR:PETAYA_BERRY BLISSEY:LEFTOVERS
+Plus de soufflet. Place à la vapeur !|No more bellows. Bring on the steam!
+Tout s'est évaporé d'un coup.|It all vanished in a puff of steam.
+Difficile de voir à travers la brume.|Hard to see through the mist.
+218|4|MAGMA_LEADER_MAXIE|Vulcain|burst|5|3|GROUDON:CHOICE_BAND EXEGGUTOR:PETAYA_BERRY DEOXYS:WHITE_HERB MEWTWO:LUM_BERRY STEELIX:SITRUS_BERRY LUGIA:LEFTOVERS
+Ce soir, même le silence a du poids.|Even silence carries weight tonight.
+Mes mains ne tremblent plus.|My hands have stopped shaking.
+Le cratère bat comme un coeur.|The crater beats like a heart.
+219|4|COLLECTOR|Edme|trick|4|8|DUGTRIO:CHOICE_BAND MEWTWO:PETAYA_BERRY CLOYSTER:SITRUS_BERRY SHEDINJA:FOCUS_BAND SUICUNE:CHESTO_BERRY LATIAS:LEFTOVERS
+Ma galerie expose les doubles.|My gallery is showing doubles.
+Même ton reflet m'a battu.|Even your reflection beat me.
+Une seule image vaut mieux que deux.|One image is better than two.
+220|4|PSYCHIC_F|Daphné|trick|5|5|WOBBUFFET:LEFTOVERS GROUDON:CHOICE_BAND JIRACHI:LUM_BERRY MAGNETON:MAGNET DEOXYS:WHITE_HERB LUGIA:SITRUS_BERRY
+J'ai écarté les miroirs trompeurs.|I took out the lying mirrors.
+La vérité a ton visage.|Truth wears your face.
+Un seul reflet. Aucune surprise.|One reflection. No surprises.
+221|4|GENTLEMAN|Edgard|pivot|5|8|SKARMORY:CHESTO_BERRY DUGTRIO:CHOICE_BAND HO_OH:LEFTOVERS MEWTWO:PETAYA_BERRY LATIOS:LUM_BERRY FORRETRESS:SITRUS_BERRY
+La rayure est devenue une ligne d'or.|The scratch is now a line of gold.
+J'y ajouterai un fil d'argent.|I'll add a silver thread.
+On distingue le fil dans le noir.|You can see it in the dark.
+222|4|SALON_MAIDEN_ANABEL|Mirra|trick|5|5|TYRANITAR:CHOICE_BAND MAGNETON:MAGNET GENGAR:PETAYA_BERRY KYOGRE:LEFTOVERS DEOXYS:WHITE_HERB LATIAS:LUM_BERRY
+Je reconnais ton premier pas.|I know that first step.
+Mais le second m'a échappé.|But I missed the second one.
+Et je reconnais aussi le dernier.|And I know the last one too.
+223|4|CYCLING_TRIATHLETE_M|Ampère|pivot|4|6|ZAPDOS:MAGNET METAGROSS:CHOICE_BAND KINGDRA:MYSTIC_WATER LATIOS:PETAYA_BERRY HO_OH:LEFTOVERS BLISSEY:LUM_BERRY
+J'ai relié ma roue au phare.|My wheel powers the lighthouse.
+Il s'allume à ton passage !|It lights up as you go by!
+La dynamo tourne à plein régime.|The dynamo's at full speed.
+224|4|PARASOL_LADY|Foudre|rain|5|1|KYOGRE:LEFTOVERS JOLTEON:MAGNET HERACROSS:CHOICE_BAND LUGIA:LUM_BERRY DEOXYS:WHITE_HERB KINGDRA:PETAYA_BERRY
+Regarde, j'ai pris le rouge !|Look, I brought the red one!
+Encore retourné par le vent !|Inside out in the wind again!
+Tout le monde à l'abri !|Everybody under here!
+225|4|BIRD_KEEPER|Ansel|pivot|5|6|SALAMENCE:CHOICE_BAND ZAPDOS:MAGNET RAYQUAZA:LUM_BERRY GENGAR:PETAYA_BERRY KYOGRE:LEFTOVERS METAGROSS:METAL_COAT
+Le vol se divise sous la lune.|The flock splits under the moon.
+Tu as rassemblé mes deux ailes.|You brought my wings back together.
+Tu as perdu le nord ?|Lost your bearings?
+226|4|LEADER_BRAWLY|Fulgur|pressure|5|1|MEWTWO:PETAYA_BERRY GROUDON:CHOICE_BAND RAIKOU:MAGNET LUGIA:LEFTOVERS JIRACHI:LUM_BERRY RAYQUAZA:DRAGON_FANG
+La cage est ouverte sur le ciel.|The cage is open to the sky.
+File, plus vite que le tonnerre !|Go, faster than thunder!
+Le ciel s'est refermé.|The sky closed up again.
+227|4|HEX_MANIAC|Mona|status|4|8|DUSCLOPS:SITRUS_BERRY CELEBI:LEFTOVERS TYRANITAR:CHOICE_BAND REGICE:CHESTO_BERRY LATIAS:LUM_BERRY MEWTWO:PETAYA_BERRY
+Voici l'heure des ombres doubles.|It's the hour of twin shadows.
+Je marchais sur ma propre ombre !|I stepped on my own shadow!
+Deux ombres. Deux tours d'avance.|Two shadows. Two turns ahead.
+228|4|PSYCHIC_M|Sirius|wall|5|0|JIRACHI:LEFTOVERS SUICUNE:CHESTO_BERRY GROUDON:CHOICE_BAND MEWTWO:PETAYA_BERRY LATIAS:LUM_BERRY DUSCLOPS:SITRUS_BERRY
+Mon étoile vient de se réveiller.|My star just woke up.
+Tu lui as rendu son éclat.|You made it shine again.
+Elle retourne au creux de ma main.|Back to the palm of my hand.
+229|4|DRAGON_TAMER|Béryl|pressure|5|8|KYOGRE:LEFTOVERS RAYQUAZA:LUM_BERRY SKARMORY:CHESTO_BERRY WOBBUFFET:SITRUS_BERRY HERACROSS:CHOICE_BAND DEOXYS:WHITE_HERB
+Le cadran ne suit plus que la lune.|The dial follows the moon now.
+Tu as avancé l'heure de l'aube.|You brought the dawn closer.
+Mon cadran s'arrête sur minuit.|My dial stops at midnight.
+230|4|ELITE_FOUR_PHOEBE|Noctis|sand|5|0|TYRANITAR:CHOICE_BAND LUGIA:LEFTOVERS METAGROSS:METAL_COAT LATIOS:LUM_BERRY DEOXYS:WHITE_HERB REGICE:CHESTO_BERRY
+Le premier écho a fait le tour du monde.|That first echo circled the world.
+Il est revenu avec ta voix.|It came back with your voice.
+Tu l'entendras encore longtemps.|You'll hear it for a long time.
+231|4|ELITE_FOUR_SIDNEY|Karel|pressure|5|5|GROUDON:CHOICE_BAND HO_OH:LEFTOVERS MEWTWO:PETAYA_BERRY FORRETRESS:SITRUS_BERRY DEOXYS:WHITE_HERB LATIAS:LUM_BERRY
+La nuit, tout le ciel est à nous.|At night the whole sky is ours.
+Je t'en cède la part étoilée.|You get the starry half.
+Prends ton temps. L'air est pur ici.|Take your time. The air is clear.
+232|4|COOLTRAINER_F|Naïa|frost|5|8|LUGIA:LEFTOVERS LATIOS:PETAYA_BERRY RAYQUAZA:LUM_BERRY METAGROSS:CHOICE_BAND SUICUNE:CHESTO_BERRY DEOXYS:WHITE_HERB
+La pluie a gelé sur mes cils.|Rain froze on my eyelashes.
+Je vois enfin la mer.|I can see the sea at last.
+Chaque pas craque dans le givre.|Each step crunches in the frost.
+233|4|STEVEN|Flint|burst|5|4|METAGROSS:CHOICE_BAND GENGAR:PETAYA_BERRY KYOGRE:LEFTOVERS MEWTWO:LUM_BERRY REGIROCK:HARD_STONE RAYQUAZA:DRAGON_FANG
+Le médaillon cache une seconde face.|The medallion has a hidden side.
+Fais-le briller au sommet.|Let it shine at the top.
+Encore quelques coups de marteau.|A few more blows of the hammer.
+234|4|LADY|Cérès|pivot|5|0|DEOXYS:WHITE_HERB GROUDON:CHOICE_BAND LUGIA:LEFTOVERS LATIOS:PETAYA_BERRY HO_OH:LUM_BERRY KYOGRE:MYSTIC_WATER
+Deux tours de clé pour cette porte.|This door takes two turns of the key.
+Ta main et la mienne, ensemble.|Your hand and mine, together.
+La serrure résiste à la marée.|The lock holds against the tide.
+235|4|CHAMPION_WALLACE|Alcyon|pivot|5|1|GROUDON:LUM_BERRY LATIOS:PETAYA_BERRY HO_OH:LEFTOVERS TYRANITAR:CHOICE_BAND JIRACHI:SITRUS_BERRY SALAMENCE:SHARP_BEAK
+On aperçoit le jardin depuis la tour.|See the garden from the tower?
+Il reste une lumière en bas. Va.|One light left below. Go.
+Assieds-toi près de moi un instant.|Sit with me for a moment.
+236|4|RED|Ophion|pivot|5|0|KYOGRE:LEFTOVERS RAYQUAZA:LUM_BERRY LUGIA:SITRUS_BERRY TYRANITAR:CHOICE_BAND JIRACHI:PETAYA_BERRY LATIAS:DRAGON_FANG
+Au fond du jardin, j'ai gardé ta place.|I saved your seat in the garden.
+Le jour se lève. L'île est à toi.|Day breaks. The island is yours.
+Il reste une étoile. Je t'attendrai.|One star left. I'll wait for you.

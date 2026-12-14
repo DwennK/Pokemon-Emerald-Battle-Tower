@@ -1,0 +1,355 @@
+# ID | Nom | Name | Effet | Effect
+POUND|Écras'Face|Pound|Frappe la cible avec un membre.|Slaps the target with a limb.
+KARATE_CHOP|Poing-Karaté|Karate Chop|Taux de critiques élevé.|High critical hit rate.
+DOUBLE_SLAP|Torgnoles|Double Slap|Gifle la cible 2 à 5 fois.|Slaps the target 2 to 5 times.
+COMET_PUNCH|Poing Comète|Comet Punch|Donne 2 à 5 coups de poing.|Punches the target 2 to 5 times.
+MEGA_PUNCH|Ultimapoing|Mega Punch|Un puissant coup de poing.|Lands a powerful punch.
+PAY_DAY|Jackpot|Pay Day|Lance une volée de pièces.|Pelts the foe with coins.
+FIRE_PUNCH|Poing de Feu|Fire Punch|10% de chances de brûler.|10% chance to burn.
+ICE_PUNCH|Poinglace|Ice Punch|10% de chances de geler.|10% chance to freeze.
+THUNDER_PUNCH|Poing-Éclair|ThunderPunch|10% de chances de paralyser.|10% chance of paralysis.
+SCRATCH|Griffe|Scratch|Lacère la cible avec ses griffes.|Rakes the target with sharp claws.
+VICE_GRIP|Force Poigne|Vice Grip|Serre la cible à pleine puissance.|Squeezes the target with great force.
+GUILLOTINE|Guillotine|Guillotine|Un seul coup met la cible K.O.|Knocks out the target in one hit.
+RAZOR_WIND|Coupe-Vent|Razor Wind|Charge, puis frappe. Critiques fréquents.|Charges up, then hits. High crit rate.
+SWORDS_DANCE|Danse-Lames|Swords Dance|Attaque +2 crans.|Raises Attack by two stages.
+CUT|Coupe|Cut|Tranche avec des lames ou des griffes.|Cuts the target with claws or blades.
+GUST|Tornade|Gust|Puissance doublée sur Vol et Rebond.|Double power against Fly or Bounce.
+WING_ATTACK|Cru-Ailes|Wing Attack|Frappe avec les ailes déployées.|Strikes with outstretched wings.
+WHIRLWIND|Cyclone|Whirlwind|Force le remplacement de la cible.|Blows the foe out for a teammate.
+FLY|Vol|Fly|S'envole et frappe au tour suivant.|Flies up and strikes next turn.
+BIND|Étreinte|Bind|Piège et blesse pendant 2 à 5 tours.|Traps and hurts for 2 to 5 turns.
+SLAM|Souplesse|Slam|Fouette la cible avec la queue ou le corps.|Slams the foe with a tail or body.
+VINE_WHIP|Fouet Lianes|Vine Whip|Fouette la cible avec des lianes.|Lashes the target with vines.
+STOMP|Écrasement|Stomp|30% d'apeurer. Punit Lilliput.|May flinch. Strong against Minimize.
+DOUBLE_KICK|Double Pied|Double Kick|Frappe deux fois de suite.|Kicks the target twice.
+MEGA_KICK|Ultimawashi|Mega Kick|Assène un coup de pied dévastateur.|Delivers an extremely strong kick.
+JUMP_KICK|Pied Sauté|Jump Kick|Un échec blesse le lanceur.|Missing hurts the user.
+ROLLING_KICK|Mawashi Geri|Rolling Kick|30% de chances d'apeurer.|30% chance to make the foe flinch.
+SAND_ATTACK|Jet de Sable|Sand Attack|Baisse la précision d'un cran.|Lowers accuracy by one stage.
+HEADBUTT|Coup d'Boule|Headbutt|30% de chances d'apeurer.|30% chance to make the foe flinch.
+HORN_ATTACK|Koud'Korne|Horn Attack|Charge la cible, corne en avant.|Rams the foe with a sharp horn.
+FURY_ATTACK|Furie|Fury Attack|Frappe 2 à 5 fois avec une corne.|Gores the target 2 to 5 times.
+HORN_DRILL|Empal'Korne|Horn Drill|Met la cible K.O. d'un seul coup.|Knocks out the target in one hit.
+TACKLE|Charge|Tackle|Percute la cible pour infliger des dégâts.|Rams the target to inflict damage.
+BODY_SLAM|Plaquage|Body Slam|30% de chances de paralyser.|30% chance of paralysis.
+WRAP|Ligotage|Wrap|Piège et blesse pendant 2 à 5 tours.|Traps and hurts for 2 to 5 turns.
+TAKE_DOWN|Bélier|Take Down|Recul égal au quart des dégâts infligés.|Recoil costs a quarter of damage dealt.
+THRASH|Mania|Thrash|Frappe 2 ou 3 tours, puis rend confus.|Attacks 2 or 3 turns, then confuses user.
+DOUBLE_EDGE|Damoclès|Double-Edge|Recul de 1/3 des dégâts infligés.|Takes a third of the damage as recoil.
+TAIL_WHIP|Mimi-Queue|Tail Whip|Baisse la Défense d'un cran.|Lowers Defense by one stage.
+POISON_STING|Dard-Venin|Poison Sting|30% de chances d'empoisonner la cible.|30% chance to poison the target.
+TWINEEDLE|Double-Dard|Twineedle|Deux coups qui peuvent empoisonner.|Two strikes that can poison.
+PIN_MISSILE|Dard-Nuée|Pin Missile|Projette 2 à 5 dards sur la cible.|Fires 2 to 5 stingers.
+LEER|Groz'Yeux|Leer|Baisse la Défense d'un cran.|Lowers Defense by one stage.
+BITE|Morsure|Bite|30% de chances d'apeurer.|30% chance to make the foe flinch.
+GROWL|Rugissement|Growl|Baisse l'Attaque d'un cran.|Lowers Attack by one stage.
+ROAR|Hurlement|Roar|Force le remplacement de la cible.|Forces the target to switch out.
+SING|Berceuse|Sing|Endort avec un chant.|Lulls the target to sleep.
+SUPERSONIC|Ultrason|Supersonic|Un son aigu provoque la confusion.|A high pitch confuses the target.
+SONIC_BOOM|Sonicboom|Sonic Boom|Inflige exactement 20 PV de dégâts.|Deals exactly 20 HP of damage.
+DISABLE|Entrave|Disable|Bloque la dernière capacité utilisée.|Disables the last move used.
+ACID|Acide|Acid|10% de baisser la Défense.|10% chance to lower Defense.
+EMBER|Flammèche|Ember|10% de chances de brûler.|10% chance to burn the target.
+FLAMETHROWER|Lance-Flamme|Flamethrower|10% de chances de brûler.|10% chance to burn.
+MIST|Brume|Mist|Évite les baisses de stats pendant 5 tours.|Blocks stat drops for 5 turns.
+WATER_GUN|Pistolet à O|Water Gun|Arrose la cible d'un jet d'eau.|Shoots a jet of water at the target.
+HYDRO_PUMP|Hydrocanon|Hydro Pump|Jet d'eau très puissant mais peu précis.|A powerful, less accurate blast of water.
+SURF|Surf|Surf|Dégâts doublés en pleine Plongée.|Double damage against a diving foe.
+ICE_BEAM|Laser Glace|Ice Beam|10% de chances de geler.|10% chance to freeze.
+BLIZZARD|Blizzard|Blizzard|10% de chances de geler.|10% chance to freeze the target.
+PSYBEAM|Rafale Psy|Psybeam|10% de chances de rendre confus.|10% chance to confuse.
+BUBBLE_BEAM|Bulles d'O|Bubble Beam|10% de baisser la Vitesse.|10% chance to lower Speed.
+AURORA_BEAM|Onde Boréale|Aurora Beam|10% de baisser l'Attaque.|10% chance to lower Attack.
+HYPER_BEAM|Ultralaser|Hyper Beam|Recharge au tour suivant si le coup porte.|Must recharge next turn if it hits.
+PECK|Picpic|Peck|Frappe avec un bec acéré.|Pecks at the target with a sharp beak.
+DRILL_PECK|Bec Vrille|Drill Peck|Frappe en tournoyant à pleine vitesse.|Dives into the target at high speed.
+SUBMISSION|Sacrifice|Submission|Recul de 1/4 des dégâts infligés.|Takes a quarter of the damage as recoil.
+LOW_KICK|Balayage|Low Kick|Plus puissant sur les cibles lourdes.|Heavier targets take more damage.
+COUNTER|Riposte|Counter|Double les dégâts physiques reçus.|Returns twice the physical damage.
+SEISMIC_TOSS|Frappe Atlas|Seismic Toss|Inflige un dégât par niveau.|Deals damage equal to user level.
+STRENGTH|Force|Strength|Frappe en mobilisant toute sa force.|The user strikes at full strength.
+ABSORB|Vol-Vie|Absorb|Récupère la moitié des dégâts infligés.|Heals half the damage dealt.
+MEGA_DRAIN|Méga-Sangsue|Mega Drain|Récupère la moitié des dégâts infligés.|Heals half the damage dealt.
+LEECH_SEED|Vampigraine|Leech Seed|Draine 1/8 des PV par tour. Sauf Plante.|Drains 1/8 HP per turn. Grass resists.
+GROWTH|Croissance|Growth|Attaque Spéciale +1 cran.|Raises Sp. Attack by one stage.
+RAZOR_LEAF|Tranch'Herbe|Razor Leaf|Taux de critiques élevé.|High critical hit rate.
+SOLAR_BEAM|Lance-Soleil|SolarBeam|Charge un tour, sauf sous le soleil.|Charges a turn except in sunlight.
+POISON_POWDER|Poudre Toxik|PoisonPowder|Empoisonne la cible.|Poisons the target.
+STUN_SPORE|Para-Spore|Stun Spore|Paralyse avec des spores.|Paralyzes the target with spores.
+SLEEP_POWDER|Poudre Dodo|Sleep Powder|Endort la cible avec de la poudre.|Scatters powder to induce sleep.
+PETAL_DANCE|Danse-Fleur|Petal Dance|Frappe 2 ou 3 tours, puis rend confus.|Attacks 2 or 3 turns, then confuses user.
+STRING_SHOT|Sécrétion|String Shot|Baisse la Vitesse de la cible d'un cran.|Lowers the target's Speed by one stage.
+DRAGON_RAGE|Draco-Rage|Dragon Rage|Inflige exactement 40 PV de dégâts.|Deals exactly 40 HP of damage.
+FIRE_SPIN|Danse Flamme|Fire Spin|Piège et blesse pendant 2 à 5 tours.|Traps in flames for 2 to 5 turns.
+THUNDER_SHOCK|Éclair|ThunderShock|10% de chances de paralyser.|10% chance of paralysis.
+THUNDERBOLT|Tonnerre|Thunderbolt|10% de chances de paralyser.|10% chance of paralysis.
+THUNDER_WAVE|Cage-Éclair|Thunder Wave|Paralyse avec un faible courant.|Paralyzes with a weak current.
+THUNDER|Fatal-Foudre|Thunder|30% de paralysie. Précis sous la pluie.|30% paralysis. Accurate in rain.
+ROCK_THROW|Jet-Pierres|Rock Throw|Projette des pierres sur la cible.|Throws stones at the target.
+EARTHQUAKE|Séisme|Earthquake|Dégâts doublés en plein Tunnel.|Double damage on a digging target.
+FISSURE|Abîme|Fissure|Met la cible K.O. d'un seul coup.|Knocks out the target in one hit.
+DIG|Tunnel|Dig|Se cache puis frappe au tour suivant.|Digs down and strikes next turn.
+TOXIC|Toxik|Toxic|Poison qui empire à chaque tour.|Poisons with increasing damage.
+CONFUSION|Choc Mental|Confusion|10% de chances de rendre confus.|10% chance to confuse.
+PSYCHIC|Psyko|Psychic|10% de baisser la Déf. Spé. adverse.|10% chance to lower Sp. Defense.
+HYPNOSIS|Hypnose|Hypnosis|Plonge la cible dans le sommeil.|Puts the target to sleep.
+MEDITATE|Yoga|Meditate|Attaque +1 cran.|Raises Attack by one stage.
+AGILITY|Hâte|Agility|Vitesse +2 crans.|Raises Speed by two stages.
+QUICK_ATTACK|Vive-Attaque|Quick Attack|Frappe en priorité.|Strikes with increased priority.
+RAGE|Frénésie|Rage|Être touché renforce l'Attaque.|Raises Attack when hit during Rage.
+TELEPORT|Téléport|Teleport|Échoue face à un Dresseur.|Fails against a Trainer.
+NIGHT_SHADE|Ténèbres|Night Shade|Inflige des dégâts égaux au niveau.|Deals damage equal to the user's level.
+MIMIC|Copie|Mimic|Copie temporairement le dernier coup.|Temporarily copies the last move.
+SCREECH|Grincement|Screech|Défense adverse -2 crans.|Lowers Defense by two stages.
+DOUBLE_TEAM|Reflet|Double Team|Esquive +1 cran.|Raises evasion by one stage.
+RECOVER|Soin|Recover|Rend la moitié des PV maximum.|Restores half of maximum HP.
+HARDEN|Armure|Harden|Augmente la Défense d'un cran.|Raises Defense by one stage.
+MINIMIZE|Lilliput|Minimize|Esquive +1. Vulnérable à Écrasement.|Evasion up. Vulnerable to Stomp.
+SMOKESCREEN|Brouillard|Smokescreen|Baisse la précision d'un cran.|Lowers accuracy by one stage.
+CONFUSE_RAY|Onde Folie|Confuse Ray|Rend la cible confuse.|Confuses the target.
+WITHDRAW|Repli|Withdraw|Défense +1 cran.|Raises Defense by one stage.
+DEFENSE_CURL|Boul'Armure|Defense Curl|Défense +1, renforce Roulade.|Raises Defense and boosts Rollout.
+BARRIER|Bouclier|Barrier|Défense +2 crans.|Raises Defense by two stages.
+LIGHT_SCREEN|Mur Lumière|Light Screen|Dégâts spéciaux réduits, 5 tours.|Reduces special damage for 5 turns.
+HAZE|Buée Noire|Haze|Efface les changements de stats.|Resets all stat stages.
+REFLECT|Protection|Reflect|Dégâts physiques réduits, 5 tours.|Reduces physical damage for 5 turns.
+FOCUS_ENERGY|Puissance|Focus Energy|Augmente le taux de critiques.|Raises the critical hit rate.
+BIDE|Patience|Bide|Encaisse puis rend le double des dégâts.|Waits, then deals twice the damage taken.
+METRONOME|Métronome|Metronome|Utilise une capacité au hasard.|Uses a randomly chosen move.
+MIRROR_MOVE|Mimique|Mirror Move|Renvoie la dernière attaque reçue.|Repeats the opponent's last attack.
+SELF_DESTRUCT|Destruction|SelfDestruct|Le lanceur tombe K.O. après l'attaque.|The user faints after attacking.
+EGG_BOMB|Bomb'Oeuf|Egg Bomb|Bombarde la cible avec un gros oeuf.|Lobs a large egg at the target.
+LICK|Léchouille|Lick|30% de chances de paralyser.|30% chance of paralysis.
+SMOG|Purédpois|Smog|40% de chances d'empoisonner.|40% chance to poison.
+SLUDGE|Détritus|Sludge|30% de chances d'empoisonner.|30% chance to poison.
+BONE_CLUB|Massd'Os|Bone Club|10% de chances d'apeurer.|10% chance to make the foe flinch.
+FIRE_BLAST|Déflagration|Fire Blast|10% de chances de brûler.|10% chance to burn.
+WATERFALL|Cascade|Waterfall|Charge la cible avec la force d'un torrent.|Hits with the force of a waterfall.
+CLAMP|Claquoir|Clamp|Piège et blesse pendant 2 à 5 tours.|Traps and hurts for 2 to 5 turns.
+SWIFT|Météores|Swift|Ignore la précision et l'esquive.|Bypasses accuracy and evasion.
+SKULL_BASH|Coud'Krâne|Skull Bash|Défense +1, puis frappe au tour suivant.|Raises Defense, then hits next turn.
+SPIKE_CANNON|Picanon|Spike Cannon|Lance 2 à 5 projectiles.|Fires 2 to 5 spikes.
+CONSTRICT|Constriction|Constrict|10% de baisser la Vitesse.|10% chance to lower Speed.
+AMNESIA|Amnésie|Amnesia|Défense Spéciale +2 crans.|Raises Sp. Defense by two stages.
+KINESIS|Télékinésie|Kinesis|Baisse la précision d'un cran.|Lowers accuracy by one stage.
+SOFT_BOILED|E-Coque|Softboiled|Rend la moitié des PV maximum.|Restores half of maximum HP.
+HI_JUMP_KICK|Pied Voltige|Hi Jump Kick|Le lanceur se blesse en cas d'échec.|User takes damage if it misses.
+GLARE|Intimidation|Glare|Paralyse avec un regard perçant.|Paralyzes with a piercing glare.
+DREAM_EATER|Dévorêve|Dream Eater|Draine les PV d'une cible endormie.|Drains HP from a sleeping target.
+POISON_GAS|Gaz Toxik|Poison Gas|Empoisonne la cible.|Poisons the target.
+BARRAGE|Pilonnage|Barrage|Lance 2 à 5 projectiles.|Pelts the foe with 2 to 5 objects.
+LEECH_LIFE|Vampirisme|Leech Life|Récupère la moitié des dégâts infligés.|Heals half the damage dealt.
+LOVELY_KISS|Grobisou|Lovely Kiss|Endort la cible.|Puts the target to sleep.
+SKY_ATTACK|Piqué|Sky Attack|Charge, puis frappe et peut apeurer.|Charges, then attacks. May cause flinching.
+TRANSFORM|Morphing|Transform|Copie l'adversaire et ses capacités.|Copies the foe and its moves.
+BUBBLE|Écume|Bubble|10% de baisser la Vitesse.|10% chance to lower Speed.
+DIZZY_PUNCH|Uppercut|Dizzy Punch|20% de chances de rendre confus.|20% chance to confuse.
+SPORE|Spore|Spore|Endort la cible avec des spores.|Puts the target to sleep with spores.
+FLASH|Flash|Flash|Baisse la précision d'un cran.|Lowers accuracy by one stage.
+PSYWAVE|Vague Psy|Psywave|Dégâts variables selon le niveau.|Variable damage based on user level.
+SPLASH|Trempette|Splash|N'a aucun effet au combat.|Has no effect in battle.
+ACID_ARMOR|Acidarmure|Acid Armor|Défense +2 crans.|Raises Defense by two stages.
+CRABHAMMER|Pince-Masse|Crabhammer|Taux de critiques élevé.|High critical hit rate.
+EXPLOSION|Explosion|Explosion|Défense adverse divisée par 2. K.O.|Halves foe's Defense. User faints.
+FURY_SWIPES|Combo-Griffe|Fury Swipes|Griffe la cible 2 à 5 fois.|Claws the target 2 to 5 times.
+BONEMERANG|Osmerang|Bonemerang|Frappe deux fois dans le même tour.|Strikes twice in the same turn.
+REST|Repos|Rest|Rend tous les PV. Dort 2 tours.|Fully heals, then sleeps for 2 turns.
+ROCK_SLIDE|Éboulement|Rock Slide|30% de chances d'apeurer.|30% chance to make the foe flinch.
+HYPER_FANG|Croc de Mort|Hyper Fang|10% de chances d'apeurer.|10% chance to make the foe flinch.
+SHARPEN|Affûtage|Sharpen|Attaque +1 cran.|Raises Attack by one stage.
+CONVERSION|Conversion|Conversion|Prend le type d'une de ses capacités.|Takes the type of one of its moves.
+TRI_ATTACK|Triplattaque|Tri Attack|Peut brûler, geler ou paralyser.|May burn, freeze or paralyze.
+SUPER_FANG|Croc Fatal|Super Fang|Retire la moitié des PV restants.|Halves the target's current HP.
+SLASH|Tranche|Slash|Taux de critiques élevé.|High critical-hit ratio.
+SUBSTITUTE|Clonage|Substitute|Crée un clone avec 1/4 des PV max.|Spends 1/4 HP to create a decoy.
+STRUGGLE|Lutte|Struggle|Sans PP, frappe et subit un recul.|Out of PP, attacks with recoil.
+SKETCH|Gribouille|Sketch|Apprend la dernière capacité de la cible.|Learns the target's last move.
+TRIPLE_KICK|Triple Pied|Triple Kick|Jusqu'à 3 coups de force croissante.|Up to 3 kicks of increasing power.
+THIEF|Larcin|Thief|Dérobe l'objet si le lanceur est sans objet.|Steals an item if the user has none.
+SPIDER_WEB|Toile|Spider Web|Empêche la fuite ou le remplacement.|Prevents switching and escape.
+MIND_READER|Lire-Esprit|Mind Reader|Assure la précision du prochain coup.|Makes the next move sure to hit.
+NIGHTMARE|Cauchemar|Nightmare|Retire 1/4 des PV par tour de sommeil.|Drains 1/4 HP per turn while asleep.
+FLAME_WHEEL|Roue de Feu|Flame Wheel|Peut brûler et dégèle le lanceur.|May burn. Thaws a frozen user.
+SNORE|Ronflement|Snore|Pendant le sommeil, peut apeurer.|May cause flinching. Only while asleep.
+CURSE|Malédiction|Curse|Atq et Déf +1, Vit -1. Spectre maudit.|Atk/Def up, Speed down. Ghosts curse.
+FLAIL|Fléau|Flail|Plus les PV sont bas, plus le coup est fort.|Stronger as the user's HP drops.
+CONVERSION_2|Conversion 2|Conversion 2|Prend un type qui résiste au dernier coup.|Takes a type resisting the last hit.
+AEROBLAST|Aéroblast|Aeroblast|Taux de critiques élevé.|High critical-hit ratio.
+COTTON_SPORE|Spore Coton|Cotton Spore|Vitesse de la cible -2 crans.|Lowers Speed by two stages.
+REVERSAL|Contre|Reversal|Plus les PV sont bas, plus c'est fort.|Stronger when the user has low HP.
+SPITE|Dépit|Spite|Retire 2 à 5 PP au dernier coup adverse.|Cuts the target's last move by 2 to 5 PP.
+POWDER_SNOW|Poudreuse|Powder Snow|10% de chances de geler.|10% chance to freeze.
+PROTECT|Abri|Protect|Se protège pour un tour.|Protects the user for one turn.
+MACH_PUNCH|Mach Punch|Mach Punch|Frappe en priorité.|Strikes with priority.
+SCARY_FACE|Grimace|Scary Face|Vitesse de la cible -2 crans.|Lowers Speed by two stages.
+FAINT_ATTACK|Feinte|Faint Attack|Ignore la précision et l'esquive.|Bypasses accuracy and evasion.
+SWEET_KISS|Doux Baiser|Sweet Kiss|Rend la cible confuse.|Confuses the target.
+BELLY_DRUM|Cognobidon|Belly Drum|Sacrifie la moitié des PV pour Atq max.|Halves max HP to maximize Attack.
+SLUDGE_BOMB|Bomb-Beurk|Sludge Bomb|30% de chances d'empoisonner.|30% chance to poison.
+MUD_SLAP|Coud'Boue|Mud Slap|Baisse la précision d'un cran.|Lowers accuracy by one stage.
+OCTAZOOKA|Octazooka|Octazooka|50% de baisser la précision.|50% chance to lower accuracy.
+SPIKES|Picots|Spikes|Blesse à l'entrée au sol. 3 couches.|Hurts grounded entrants. Up to 3 layers.
+ZAP_CANNON|Élecanon|Zap Cannon|Paralyse la cible si le coup porte.|Paralyzes the target if it hits.
+FORESIGHT|Clairvoyance|Foresight|Annule l'esquive et expose les Spectres.|Ignores evasion and exposes Ghosts.
+DESTINY_BOND|Prlvt Destin|Destiny Bond|Si mis K.O., entraîne son agresseur.|Can take the attacker down with you.
+PERISH_SONG|Requiem|Perish Song|K.O. après trois tours sans changer.|KOs after three turns unless switched.
+ICY_WIND|Vent Glace|Icy Wind|Vitesse de la cible -1 cran.|Lowers Speed by one stage.
+DETECT|Détection|Detect|Bloque les attaques de ce tour.|Blocks attacks for this turn.
+BONE_RUSH|Charge-Os|Bone Rush|Frappe 2 à 5 fois avec un os.|Hits 2 to 5 times with a bone.
+LOCK_ON|Verrouillage|Lock On|Assure la précision du prochain coup.|Makes the next move sure to hit.
+OUTRAGE|Colère|Outrage|Frappe 2 ou 3 tours, puis rend confus.|Attacks 2 or 3 turns, then confuses user.
+SANDSTORM|Tempêtesable|Sandstorm|Déclenche une tempête de sable de 5 tours.|Stirs up a sandstorm for 5 turns.
+GIGA_DRAIN|Giga-Sangsue|Giga Drain|Absorbe la moitié des dégâts en PV.|Heals half the damage dealt.
+ENDURE|Ténacité|Endure|Garde au moins 1 PV face aux attaques.|Survives attacks this turn with 1 HP.
+CHARM|Charme|Charm|Baisse l'Attaque de la cible de deux crans.|Lowers the target's Attack by two stages.
+ROLLOUT|Roulade|Rollout|Double à chaque coup, jusqu'à 5.|Doubles per hit for up to 5 turns.
+FALSE_SWIPE|Faux-Chage|False Swipe|Laisse au moins 1 PV à la cible.|Leaves the target with at least 1 HP.
+SWAGGER|Vantardise|Swagger|Rend confus mais augmente l'Attaque de 2.|Confuses but sharply raises Attack.
+MILK_DRINK|Lait à Boire|Milk Drink|Rend la moitié des PV maximum.|Restores half of maximum HP.
+SPARK|Étincelle|Spark|30% de chances de paralyser.|30% chance of paralysis.
+FURY_CUTTER|Taillade|Fury Cutter|La puissance double à chaque succès.|Power doubles with successive hits.
+STEEL_WING|Aile d'Acier|Steel Wing|10% de monter sa Défense.|10% chance to raise Defense.
+MEAN_LOOK|Regard Noir|Mean Look|Empêche la fuite ou le remplacement.|Prevents switching and escape.
+ATTRACT|Attraction|Attract|Séduit une cible du sexe opposé.|Infatuates a foe of the opposite sex.
+SLEEP_TALK|Blabla Dodo|Sleep Talk|Utilise un de ses coups pendant le sommeil.|Uses another move while sleeping.
+HEAL_BELL|Glas de Soin|Heal Bell|Soigne les statuts du groupe.|Heals the team's status conditions.
+RETURN|Retour|Return|Puissance liée à l'amitié, ici 102.|Power grows with friendship. Here 102.
+PRESENT|Cadeau|Present|Peut blesser ou soigner la cible.|Randomly hurts or heals the target.
+FRUSTRATION|Frustration|Frustration|Plus puissant si l'amitié est faible.|Stronger when friendship is low.
+SAFEGUARD|Rune Protect|Safeguard|Évite les altérations pendant 5 tours.|Protects from status for 5 turns.
+PAIN_SPLIT|Balance|Pain Split|Répartit les PV actuels à parts égales.|Averages the two battlers' current HP.
+SACRED_FIRE|Feu Sacré|Sacred Fire|50% de chances de brûler. Dégèle aussi.|50% chance of burn. Thaws the user.
+MAGNITUDE|Ampleur|Magnitude|Séisme de puissance variable.|A tremor of variable power.
+DYNAMIC_PUNCH|Dynamopoing|DynamicPunch|Rend confus si le coup porte.|Confuses the foe if it hits.
+MEGAHORN|Mégacorne|Megahorn|Puissante charge à la corne.|A powerful thrust of the horn.
+DRAGON_BREATH|Dracosouffle|DragonBreath|30% de chances de paralyser.|30% chance of paralysis.
+BATON_PASS|Relais|Baton Pass|Transmet les boosts au remplaçant.|Passes stat changes to a teammate.
+ENCORE|Encore|Encore|Force à répéter la dernière capacité.|Forces the last move to be repeated.
+PURSUIT|Poursuite|Pursuit|Frappe deux fois plus fort au retrait.|Double power on a switching foe.
+RAPID_SPIN|Tour Rapide|Rapid Spin|Enlève Picots, graines et entraves.|Clears Spikes, seeds and binding.
+SWEET_SCENT|Doux Parfum|Sweet Scent|Esquive de la cible -1 cran.|Lowers evasion by one stage.
+IRON_TAIL|Queue de Fer|Iron Tail|30% de baisser la Défense adverse.|30% chance to lower Defense.
+METAL_CLAW|Griffe Acier|Metal Claw|10% de chances de gagner +1 en Atq.|10% chance to raise Attack.
+VITAL_THROW|Corps Perdu|Vital Throw|Frappe tard mais sans rater la cible.|Moves late but never misses.
+MORNING_SUN|Aurore|Morning Sun|Rend des PV en fonction de la météo.|Restores HP based on the weather.
+SYNTHESIS|Synthèse|Synthesis|Rend des PV selon la météo.|Heals HP depending on weather.
+MOONLIGHT|Rayon Lune|Moonlight|Rend des PV selon la météo.|Heals HP depending on weather.
+HIDDEN_POWER|Puiss.Cachée|Hidden Power|Type et puissance dépendent des IV.|Type and power depend on IVs.
+CROSS_CHOP|Coup-Croix|Cross Chop|Taux de critiques élevé.|High critical hit rate.
+TWISTER|Ouragan|Twister|Peut apeurer. Punit Vol et Rebond.|May flinch. Strong against Fly and Bounce.
+RAIN_DANCE|Danse Pluie|Rain Dance|Pluie, 5 tours. Eau +50%, Feu -50%.|Rain, 5 turns. Water +50%, Fire -50%.
+SUNNY_DAY|Zénith|Sunny Day|Soleil, 5 tours. Feu +50%, Eau -50%.|Sun, 5 turns. Fire +50%, Water -50%.
+CRUNCH|Mâchouille|Crunch|20% de baisser la Déf. Spé. adverse.|20% chance to lower Sp. Defense.
+MIRROR_COAT|Voile Miroir|Mirror Coat|Double les dégâts spéciaux reçus.|Returns twice the special damage.
+PSYCH_UP|Boost|Psych Up|Copie les variations de stats de la cible.|Copies the target's stat changes.
+EXTREME_SPEED|Vit. Extrême|ExtremeSpeed|Attaque en priorité.|Strikes with priority.
+ANCIENT_POWER|Pouv.Antique|AncientPower|10% d'augmenter les cinq stats.|10% chance to raise all five stats.
+SHADOW_BALL|Ball'Ombre|Shadow Ball|20% de baisser la Déf. Spé. adverse.|20% chance to lower Sp. Defense.
+FUTURE_SIGHT|Prescience|Future Sight|Frappe deux tours plus tard.|Strikes two turns later.
+ROCK_SMASH|Éclate-Roc|Rock Smash|50% de baisser la Défense.|50% chance to lower Defense.
+WHIRLPOOL|Siphon|Whirlpool|Piège et blesse pendant 2 à 5 tours.|Traps and hurts for 2 to 5 turns.
+BEAT_UP|Baston|Beat Up|Les alliés en forme frappent à tour de rôle.|Healthy teammates attack in turn.
+FAKE_OUT|Bluff|Fake Out|Apeure. Uniquement au premier tour.|Flinches. Only works on first turn out.
+UPROAR|Brouhaha|Uproar|Empêche le sommeil pendant 2 à 5 tours.|Prevents sleep for 2 to 5 turns.
+STOCKPILE|Stockage|Stockpile|Amasse de l'énergie jusqu'à trois fois.|Stores energy up to three times.
+SPIT_UP|Relâche|Spit Up|Frappe avec l'énergie de Stockage.|Strikes with stockpiled energy.
+SWALLOW|Avale|Swallow|Convertit l'énergie de Stockage en PV.|Heals with stockpiled energy.
+HEAT_WAVE|Canicule|Heat Wave|10% de chances de brûler.|10% chance to burn.
+HAIL|Grêle|Hail|Fait tomber la grêle pendant 5 tours.|Calls down hail for 5 turns.
+TORMENT|Tourmente|Torment|Interdit de répéter une même capacité.|Prevents using a move twice in a row.
+FLATTER|Flatterie|Flatter|Rend confus et augmente l'Atq. Spé.|Confuses but raises Sp. Attack.
+WILL_O_WISP|Feu Follet|Will-O-Wisp|Inflige une brûlure.|Burns the target.
+MEMENTO|Souvenir|Memento|Se sacrifie. Baisse les deux Attaques de 2.|Faints to sharply lower both offenses.
+FACADE|Façade|Facade|x2 si brûlé, paralysé ou empoisonné.|x2 if burned, paralyzed or poisoned.
+FOCUS_PUNCH|Mitra-Poing|Focus Punch|Échoue si touché avant de frapper.|Fails if hit while focusing.
+SMELLING_SALT|Stimulant|SmellingSalt|Double sur une cible paralysée et la soigne.|Double power on paralysis, then cures it.
+FOLLOW_ME|Par Ici|Follow Me|Attire les attaques sur le lanceur.|Draws attacks toward the user.
+NATURE_POWER|Force-Nature|Nature Power|Le terrain détermine la capacité utilisée.|The terrain determines the move.
+CHARGE|Chargeur|Charge|Renforce le coup Électrik du tour suivant.|Boosts an Electric move next turn.
+TAUNT|Provoc|Taunt|Oblige la cible à attaquer.|Forces the target to attack.
+HELPING_HAND|Coup d'Main|Helping Hand|Renforce la capacité d'un allié.|Powers up an ally's attack.
+TRICK|Tourmagik|Trick|Échange les objets tenus avec la cible.|Trades held items with the target.
+ROLE_PLAY|Imitation|Role Play|Copie le talent de la cible.|Copies the target's Ability.
+WISH|Voeu|Wish|Soigne à la fin du tour suivant.|Heals at the end of the next turn.
+ASSIST|Assistance|Assist|Emprunte une capacité à un allié au hasard.|Calls a random move from a teammate.
+INGRAIN|Racines|Ingrain|Rend des PV par tour. Empêche de sortir.|Restores HP each turn but roots the user.
+SUPERPOWER|Surpuissance|Superpower|Attaque et Défense du lanceur -1 cran.|Lowers the user's Attack and Defense.
+MAGIC_COAT|Reflet Magik|Magic Coat|Renvoie certaines capacités de statut.|Reflects certain status moves.
+RECYCLE|Recyclage|Recycle|Récupère le dernier objet consommé.|Restores the last item consumed.
+REVENGE|Vendetta|Revenge|Puissance doublée si blessé ce tour.|Double power if hurt this turn.
+BRICK_BREAK|Casse-Brique|Brick Break|Brise Protection et Mur Lumière.|Breaks Reflect and Light Screen.
+YAWN|Bâillement|Yawn|Endort à la fin du tour suivant.|Causes sleep at the end of next turn.
+KNOCK_OFF|Sabotage|Knock Off|Prive la cible de son objet tenu.|Knocks away the held item.
+ENDEAVOR|Effort|Endeavor|Ramène les PV de la cible à ceux du lanceur.|Cuts foe's HP to the user's current HP.
+ERUPTION|Éruption|Eruption|Plus puissant avec beaucoup de PV.|More powerful at high HP.
+SKILL_SWAP|Échange|Skill Swap|Échange les talents avec la cible.|Trades Abilities with the target.
+IMPRISON|Possessif|Imprison|Bloque les coups communs avec le lanceur.|Seals moves shared with the user.
+REFRESH|Régénération|Refresh|Soigne poison, paralysie ou brûlure.|Heals poison, paralysis or a burn.
+GRUDGE|Rancune|Grudge|Si mis K.O., vide les PP du coup fatal.|On fainting, empties the final move's PP.
+SNATCH|Saisie|Snatch|Dérobe l'effet d'un soin ou d'un bonus.|Steals a healing or boosting move.
+SECRET_POWER|Force Cachée|Secret Power|Le terrain détermine l'effet secondaire.|The terrain sets the extra effect.
+DIVE|Plongée|Dive|Plonge et frappe au tour suivant.|Dives underwater and hits next turn.
+ARM_THRUST|Cogne|Arm Thrust|Donne 2 à 5 coups de paume.|Strikes with the palms 2 to 5 times.
+CAMOUFLAGE|Camouflage|Camouflage|Change de type selon le terrain.|Changes type to suit the terrain.
+TAIL_GLOW|Lumiqueue|Tail Glow|Attaque Spéciale +2 crans.|Raises Sp. Attack by two stages.
+LUSTER_PURGE|Lumi-Éclat|Luster Purge|50% de baisser la Défense Spéciale.|50% chance to lower Sp. Defense.
+MIST_BALL|Ball'Brume|Mist Ball|50% de baisser l'Attaque Spéciale.|50% chance to lower Sp. Attack.
+FEATHER_DANCE|Danse-Plume|FeatherDance|Réduit l'Attaque adverse de deux crans.|Lowers the foe's Attack by two stages.
+TEETER_DANCE|Danse-Folle|Teeter Dance|Rend les autres combattants confus.|Confuses all other battlers.
+BLAZE_KICK|Pied Brûleur|Blaze Kick|Critiques fréquents. Peut brûler.|High critical hit rate. May burn.
+MUD_SPORT|Lance-Boue|Mud Sport|Affaiblit les capacités Électrik.|Weakens Electric moves.
+ICE_BALL|Ball'Glace|Ice Ball|Puissance croissante sur cinq tours.|Power grows for up to 5 turns.
+NEEDLE_ARM|Poing Dard|Needle Arm|30% de chances d'apeurer.|30% chance to make the foe flinch.
+SLACK_OFF|Paresse|Slack Off|Récupère la moitié des PV max.|Restores half of maximum HP.
+HYPER_VOICE|Mégaphone|Hyper Voice|Une onde sonore qui inflige des dégâts.|A loud sound wave that deals damage.
+POISON_FANG|Crochetvenin|Poison Fang|30% de gravement empoisonner la cible.|30% chance to badly poison.
+CRUSH_CLAW|Éclategriffe|Crush Claw|50% de baisser la Défense.|50% chance to lower Defense.
+BLAST_BURN|Rafale Feu|Blast Burn|Recharge au tour suivant si le coup porte.|Must recharge next turn if it hits.
+HYDRO_CANNON|Hydroblast|Hydro Cannon|Recharge au tour suivant si le coup porte.|Must recharge next turn if it hits.
+METEOR_MASH|Poing Météor|Meteor Mash|20% de chances de gagner +1 en Atq.|20% chance to raise Attack.
+ASTONISH|Étonnement|Astonish|30% de chances d'apeurer.|30% chance to make the foe flinch.
+WEATHER_BALL|Ball'Météo|Weather Ball|Varie selon les conditions météo.|Power and type depend on weather.
+AROMATHERAPY|Aromathérapi|Aromatherapy|Soigne les altérations de toute l'équipe.|Cures status conditions across the team.
+FAKE_TEARS|Croco Larme|Fake Tears|Défense Spéciale adverse -2 crans.|Sharply lowers Sp. Defense.
+AIR_CUTTER|Tranch'Air|Air Cutter|Taux de critiques élevé.|High critical hit rate.
+OVERHEAT|Surchauffe|Overheat|Baisse l'Attaque Spéciale de deux crans.|Lowers user's Sp. Atk by two stages.
+ODOR_SLEUTH|Flair|Odor Sleuth|Annule l'esquive et expose les Spectres.|Ignores evasion and exposes Ghosts.
+ROCK_TOMB|Tomberoche|Rock Tomb|Réduit la Vitesse de la cible d'un cran.|Lowers the foe's Speed by one stage.
+SILVER_WIND|Vent Argenté|Silver Wind|10% de gagner +1 dans les cinq stats.|10% chance to raise all five stats.
+METAL_SOUND|Strido-Son|Metal Sound|Défense Spéciale adverse -2.|Lowers the foe's Sp. Def by two stages.
+GRASS_WHISTLE|Siffl'Herbe|GrassWhistle|Une mélodie qui endort la cible.|A melody that puts the target to sleep.
+TICKLE|Chatouille|Tickle|Attaque et Défense adverses -1 cran.|Lowers the target's Attack and Defense.
+COSMIC_POWER|Force Cosmik|Cosmic Power|Défense et Défense Spéciale +1 cran.|Raises Defense and Sp. Defense.
+WATER_SPOUT|Giclédo|Water Spout|Puissance proportionnelle aux PV.|Higher power at higher HP.
+SIGNAL_BEAM|Rayon Signal|Signal Beam|10% de chances de rendre confus.|10% chance to confuse the target.
+SHADOW_PUNCH|Poing Ombre|Shadow Punch|Ignore la précision et l'esquive.|Bypasses accuracy and evasion.
+EXTRASENSORY|Extrasenseur|Extrasensory|10% de chances d'apeurer.|10% chance to make the foe flinch.
+SKY_UPPERCUT|Stratopercut|Sky Uppercut|Touche aussi un adversaire en vol.|Also hits foes in the air.
+SAND_TOMB|Tourbi-Sable|Sand Tomb|Piège et blesse pendant 2 à 5 tours.|Traps and hurts for 2 to 5 turns.
+SHEER_COLD|Glaciation|Sheer Cold|Met la cible K.O. d'un seul coup.|Knocks out the target in one hit.
+MUDDY_WATER|Ocroupi|Muddy Water|30% de baisser la précision.|30% chance to lower accuracy.
+BULLET_SEED|Balle Graine|Bullet Seed|Tire 2 à 5 graines sur la cible.|Fires 2 to 5 seeds.
+AERIAL_ACE|Aéropique|Aerial Ace|Ignore la précision et l'esquive.|Bypasses accuracy and evasion.
+ICICLE_SPEAR|Stalactite|Icicle Spear|Lance 2 à 5 pics de glace.|Fires 2 to 5 icicles.
+IRON_DEFENSE|Mur de Fer|Iron Defense|Défense +2 crans.|Raises Defense by two stages.
+BLOCK|Barrage|Block|Empêche la fuite ou le remplacement.|Prevents switching and escape.
+HOWL|Grondement|Howl|Attaque +1 cran.|Raises Attack by one stage.
+DRAGON_CLAW|Dracogriffe|Dragon Claw|Taillade la cible avec ses griffes.|Slashes the target with sharp claws.
+FRENZY_PLANT|Végé-Attak|Frenzy Plant|Recharge au tour suivant si le coup porte.|Must recharge next turn if it hits.
+BULK_UP|Gonflette|Bulk Up|Attaque et Défense +1 cran.|Raises Attack and Defense.
+BOUNCE|Rebond|Bounce|Bondit, puis frappe. Peut paralyser.|Bounces up, then hits. May paralyze.
+MUD_SHOT|Tir de Boue|Mud Shot|Vitesse de la cible -1 cran.|Lowers Speed by one stage.
+POISON_TAIL|Queue-Poison|Poison Tail|Critiques fréquents. Peut empoisonner.|High critical hit rate. May poison.
+COVET|Implore|Covet|Dérobe l'objet si le lanceur est sans objet.|Steals an item if the user has none.
+VOLT_TACKLE|Électacle|Volt Tackle|Recul de 1/3 des dégâts infligés.|Takes a third of the damage as recoil.
+MAGICAL_LEAF|Feuillemagik|Magical Leaf|Ignore la précision et l'esquive.|Bypasses accuracy and evasion.
+WATER_SPORT|Tourniquet|Water Sport|Affaiblit les capacités Feu.|Weakens Fire moves.
+CALM_MIND|Plénitude|Calm Mind|Attaque et Défense Spéciales +1.|Raises Sp. Atk and Sp. Def by one.
+LEAF_BLADE|Lame-Feuille|Leaf Blade|Taux de critiques élevé.|High critical-hit ratio.
+DRAGON_DANCE|Danse Draco|Dragon Dance|Attaque et Vitesse +1 cran.|Raises Attack and Speed.
+ROCK_BLAST|Boule Roc|Rock Blast|Projette 2 à 5 rochers sur la cible.|Hurls 2 to 5 rocks.
+SHOCK_WAVE|Onde de Choc|Shock Wave|Ignore la précision et l'esquive.|Bypasses accuracy and evasion.
+WATER_PULSE|Vibraqua|Water Pulse|20% de chances de rendre confus.|20% chance to confuse the foe.
+DOOM_DESIRE|Carnareket|Doom Desire|Frappe deux tours plus tard.|Strikes two turns later.
+PSYCHO_BOOST|Psycho Boost|Psycho Boost|Baisse l'Attaque Spéciale de deux crans.|Lowers user's Sp. Atk by two stages.

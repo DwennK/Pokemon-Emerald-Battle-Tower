@@ -1,0 +1,79 @@
+# ID | Nom | Name | Effet | Effect
+NONE|Aucun|None|Aucun effet.|No effect.
+STENCH|Puanteur|Stench|Sans effet en combat de dresseurs.|No effect in trainer battles.
+DRIZZLE|Crachin|Drizzle|Fait tomber la pluie dès l'entrée.|Summons rain upon entry.
+SPEED_BOOST|Turbo|Speed Boost|Gagne en Vitesse à chaque tour.|Gains Speed each turn.
+BATTLE_ARMOR|Armurbaston|Battle Armor|Protège des coups critiques.|Blocks critical hits.
+STURDY|Fermeté|Sturdy|Bloque les attaques K.O. en un coup.|Blocks one-hit knockout moves.
+DAMP|Moiteur|Damp|Bloque Explosion et Destruction.|Prevents Explosion and Selfdestruct.
+LIMBER|Échauffement|Limber|Empêche la paralysie.|Prevents paralysis.
+SAND_VEIL|Voile Sable|Sand Veil|Esquive accrue dans le sable.|Raises evasion in sandstorms.
+STATIC|Statik|Static|Peut paralyser au contact.|May paralyze on contact.
+VOLT_ABSORB|Absorb Volt|Volt Absorb|Convertit les coups Électrik en PV.|Turns Electric hits into HP.
+WATER_ABSORB|Absorb Eau|Water Absorb|Convertit les coups Eau en PV.|Turns Water hits into HP.
+OBLIVIOUS|Benêt|Oblivious|Empêche de tomber amoureux.|Prevents infatuation.
+CLOUD_NINE|Ciel Gris|Cloud Nine|Neutralise les effets du climat.|Negates weather effects.
+COMPOUND_EYES|Oeil Composé|Compoundeyes|Augmente la précision de 30%.|Increases accuracy by 30%.
+INSOMNIA|Insomnia|Insomnia|Empêche de s'endormir.|Prevents sleep.
+COLOR_CHANGE|Déguisement|Color Change|Prend le type de l'attaque reçue.|Takes the type of the last hit.
+IMMUNITY|Vaccin|Immunity|Empêche l'empoisonnement.|Prevents poisoning.
+FLASH_FIRE|Torche|Flash Fire|Absorbe le Feu et renforce le sien.|Absorbs Fire to boost Fire moves.
+SHIELD_DUST|Écran Poudre|Shield Dust|Bloque les effets ajoutés aux coups.|Blocks added effects of attacks.
+OWN_TEMPO|Tempo Perso|Own Tempo|Empêche la confusion.|Prevents confusion.
+SUCTION_CUPS|Ventouse|Suction Cups|Empêche une sortie forcée.|Prevents forced switches.
+INTIMIDATE|Intimidation|Intimidate|Baisse l'Attaque adverse en entrant.|Lowers the foe's Attack upon entry.
+SHADOW_TAG|Marque Ombre|Shadow Tag|Empêche l'ennemi de se retirer.|Prevents the foe from switching.
+ROUGH_SKIN|Peau Dure|Rough Skin|Blesse le rival au contact.|Damages the foe on contact.
+WONDER_GUARD|Garde Mystik|Wonder Guard|Seuls les coups super efficaces passent.|Only super effective attacks hit.
+LEVITATE|Lévitation|Levitate|Immunise aux attaques Sol.|Grants immunity to Ground moves.
+EFFECT_SPORE|Pose Spore|Effect Spore|Contact pouvant altérer le statut.|Contact can cause a status condition.
+SYNCHRONIZE|Synchro|Synchronize|Renvoie poison, brûlure ou paralysie.|Passes poison, burn or paralysis back.
+CLEAR_BODY|Corps Sain|Clear Body|Bloque les baisses de stats adverses.|Blocks stat drops caused by foes.
+NATURAL_CURE|Médic Nature|Natural Cure|Soigne le statut en sortant.|Heals status when switching out.
+LIGHTNING_ROD|Paratonnerre|Lightningrod|Attire les attaques Électrik en duo.|Draws Electric moves in doubles.
+SERENE_GRACE|Sérénité|Serene Grace|Double les chances d'effets ajoutés.|Doubles added effect chances.
+SWIFT_SWIM|Glissade|Swift Swim|Double la Vitesse sous la pluie.|Doubles Speed in rain.
+CHLOROPHYLL|Chlorophylle|Chlorophyll|Double la Vitesse sous le soleil.|Doubles Speed in sunlight.
+ILLUMINATE|Lumiattir.|Illuminate|Sans effet en combat de dresseurs.|No effect in trainer battles.
+TRACE|Calque|Trace|Copie le talent adverse à l'entrée.|Copies the foe's ability on entry.
+HUGE_POWER|Coloforce|Huge Power|Double l'Attaque.|Doubles Attack.
+POISON_POINT|Point Poison|Poison Point|Peut empoisonner au contact.|May poison on contact.
+INNER_FOCUS|Attention|Inner Focus|Empêche la peur.|Prevents flinching.
+MAGMA_ARMOR|Armumagma|Magma Armor|Empêche le gel.|Prevents freezing.
+WATER_VEIL|Ignifu-Voile|Water Veil|Empêche les brûlures.|Prevents burns.
+MAGNET_PULL|Magnépiège|Magnet Pull|Piège les adversaires de type Acier.|Traps Steel-type foes.
+SOUNDPROOF|Anti-Bruit|Soundproof|Immunise aux capacités sonores.|Blocks sound-based moves.
+RAIN_DISH|Cuvette|Rain Dish|Rend des PV sous la pluie.|Restores HP in rain.
+SAND_STREAM|Sable Volant|Sand Stream|Déclenche une tempête de sable.|Summons a sandstorm upon entry.
+PRESSURE|Pression|Pressure|Les attaques adverses coûtent 1 PP de plus.|Foe's moves cost one more PP.
+THICK_FAT|Isograisse|Thick Fat|Réduit les dégâts Feu et Glace.|Reduces Fire and Ice damage.
+EARLY_BIRD|Matinal|Early Bird|Réduit la durée du sommeil.|Shortens sleep.
+FLAME_BODY|Corps Ardent|Flame Body|Peut brûler au contact.|May burn on contact.
+RUN_AWAY|Fuite|Run Away|Sans effet en combat de dresseurs.|No effect in trainer battles.
+KEEN_EYE|Regard Vif|Keen Eye|Empêche les baisses de précision.|Prevents accuracy drops.
+HYPER_CUTTER|Hyper Cutter|Hyper Cutter|Empêche les baisses d'Attaque.|Prevents Attack drops.
+PICKUP|Ramassage|Pickup|Sans effet en combat de dresseurs.|No effect in trainer battles.
+TRUANT|Absentéisme|Truant|N'agit qu'un tour sur deux.|Loafs around every other turn.
+HUSTLE|Agitation|Hustle|Attaque +50%, précision physique -20%.|Attack +50%, physical accuracy -20%.
+CUTE_CHARM|Joli Sourire|Cute Charm|Peut attirer au contact.|Contact can cause infatuation.
+PLUS|Plus|Plus|Renforce l'Atq. Spé. avec un allié Minus.|Boosts Sp. Atk with a Minus ally.
+MINUS|Minus|Minus|Renforce l'Atq. Spé. avec un allié Plus.|Boosts Sp. Atk with a Plus ally.
+FORECAST|Météo|Forecast|Le type varie avec le climat.|Changes type with the weather.
+STICKY_HOLD|Glue|Sticky Hold|Empêche le vol de l'objet tenu.|Protects the held item from theft.
+SHED_SKIN|Mue|Shed Skin|Peut soigner le statut en fin de tour.|May heal status at turn end.
+GUTS|Cran|Guts|Attaque +50% en cas de statut.|Attack +50% with a status condition.
+MARVEL_SCALE|Écaille Spé.|Marvel Scale|Défense +50% en cas de statut.|Defense +50% with a status condition.
+LIQUID_OOZE|Suintement|Liquid Ooze|Blesse qui tente de drainer ses PV.|Hurts foes that drain HP.
+OVERGROW|Engrais|Overgrow|Renforce Plante à 1/3 de PV ou moins.|Boosts Grass at 1/3 HP or less.
+BLAZE|Brasier|Blaze|Renforce Feu à 1/3 de PV ou moins.|Boosts Fire at 1/3 HP or less.
+TORRENT|Torrent|Torrent|Renforce Eau à 1/3 de PV ou moins.|Boosts Water at 1/3 HP or less.
+SWARM|Essaim|Swarm|Renforce Insecte à 1/3 de PV ou moins.|Boosts Bug at 1/3 HP or less.
+ROCK_HEAD|Tête de Roc|Rock Head|Annule le recul des attaques.|Prevents recoil damage.
+DROUGHT|Sécheresse|Drought|Intensifie le soleil dès l'entrée.|Summons sunlight upon entry.
+ARENA_TRAP|Piège Sable|Arena Trap|Piège les adversaires au sol.|Traps grounded foes.
+VITAL_SPIRIT|Esprit Vital|Vital Spirit|Empêche de s'endormir.|Prevents sleep.
+WHITE_SMOKE|Écran Fumée|White Smoke|Bloque les baisses de stats adverses.|Blocks stat drops caused by foes.
+PURE_POWER|Force Pure|Pure Power|Double l'Attaque.|Doubles Attack.
+SHELL_ARMOR|Coque Armure|Shell Armor|Protège des coups critiques.|Blocks critical hits.
+CACOPHONY|Cacophonie|Cacophony|Talent non utilisé.|Unused ability.
+AIR_LOCK|Air Lock|Air Lock|Neutralise les effets du climat.|Negates weather effects.

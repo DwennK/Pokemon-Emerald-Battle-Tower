@@ -1,0 +1,340 @@
+# Key | French | English
+RENT|Locations|Rentals
+TEAM|Mon équipe|My team
+FILTER|Tri et filtres|Sort and filter
+EMPTY|Aucun résultat|No matches
+FILTER_HELP|SELECT  Modifier les filtres|SELECT  Change filters
+RENT_HINT|A Fiche   SELECT Filtres   START Équipe|A View   SELECT Filter   START Team
+RENT_HINT2|L/R Page     B Retour     A Fiche|L/R Page     B Back     A View
+MENU_HINT|A Choisir     B Retour|A Select     B Back
+BACK_HINT|B Retour|B Back
+BACK|Retour|Back
+OK_HINT|A Valider     B Retour|A Confirm     B Back
+NEXT_HINT|A Suite|A Next
+APPLY|Appliquer|Apply
+RESET|Réinitialiser|Reset
+SORT|Trier par|Sort by
+NUMBER|Numéro|Number
+ALPHA|Nom|Name
+TYPE|Type|Type
+SHOW|Afficher|Show
+ALLOWED|Admissibles|Eligible
+ALL|Tous|All
+RESTRICTED|Hors règle|Ineligible
+RESTRICT_REASON|Espèce non admise dans cette coupe.|Species excluded from this cup.
+LV|N.|Lv.
+DEX|No|No
+DASH|--|--
+DIVIDER|/|/
+INDICATOR|>|>
+ADD|Ajouter|Add
+ITEM|Objet|Item
+ITEMS|Objets|Items
+INFO|Identité|Profile
+STATS|Stats|Stats
+MOVES|Capacités|Moves
+NATURE|Nature|Nature
+ABILITY|Talent|Ability
+POWER|Puiss.|Power
+ACCURACY|Préc.|Acc.
+PP|PP|PP
+HP|PV|HP
+ATTACK|Atq.|Atk
+DEFENSE|Déf.|Def
+SPEED|Vit.|Speed
+SPATTACK|Atq. S.|Sp. Atk
+SPDEFENSE|Déf. S.|Sp. Def
+STATS_HINT|L/R Pages     A Ajouter     B Liste|L/R Pages     A Add     B List
+VIEW_HINT|L/R Pages     B Retour|L/R Pages     B Back
+EDIT_HINT|L/R Pages     A Modifier     B Liste|L/R Pages     A Edit     B List
+REPL_HINT|L/R Pages     A Remplacer     B Liste|L/R Pages     A Replace     B List
+REPLACE|Remplacer|Replace
+SWAP|Permuter|Swap
+REMOVE|Retirer|Remove
+SEE|Voir la fiche|View details
+MOVE|Déplacer|Move
+SLOT|Place libre|Empty slot
+FULL|Équipe pleine. Choisis qui remplacer.|Full team. Choose a slot to replace.
+ALREADY|Déjà dans l'équipe.|Already on the team.
+NEED_SIX|Choisis six Pokémon.|Choose six Pokémon.
+NO_TRIO|Aucun trio ne respecte le plafond.|No trio fits the level cap.
+BAD_ITEM|Objet incompatible avec le porteur.|This holder cannot use that item.
+USED_ITEM|Objet déjà attribué.|Item already assigned.
+BAD_SLOT|Emplacement non valide.|Invalid slot.
+ADDED|Rejoint ton équipe !|Added to your team!
+READY|Équipe prête|Team ready
+TEAM_HINT|A Menu  SELECT Modèles  START Prêt|A Menu  SELECT Teams  START Ready
+SWAP_HINT|A Permuter     B Annuler|A Swap     B Cancel
+REPLACE_HINT|A Remplacer     B Annuler|A Replace     B Cancel
+CHOOSE_HINT|Choisis une place.   B Annuler|Choose a slot.   B Cancel
+SAVED_DRAFT|Équipe prête pour le stade.|Your team is ready for the stadium.
+TRIOS|Trios possibles|Legal trios
+CAP|Plafond|Level cap
+ROSTER_OK|Valider les six|Confirm six
+HELD|Équipé|Held
+AVAILABLE|Disponible|Available
+INVALID|Incompatible|Incompatible
+GEAR_HINT|L/R Catégorie    A Équiper    B Retour|L/R Group    A Equip    B Back
+GEAR_SWAP|L/R Catégorie    A Échanger    B Retour|L/R Group    A Swap    B Back
+GEAR_GROUP0|Sans objet|Unequip
+GEAR_GROUP1|Soins|Recovery
+GEAR_GROUP2|Duel|Battle
+GEAR_GROUP3|Baies|Berries
+GEAR_GROUP4|Baies rares|Rare berries
+GEAR_GROUP5|Types|Types
+GEAR_GROUP6|Spécifiques|Species
+SWAP_ASK|Échanger ces deux objets ?|Swap these two items?
+REPLACE_ASK|Remplacer ce membre ?|Replace this member?
+REMOVE_ASK|Retirer ce membre ?|Remove this member?
+CONFIRM|Confirmer|Confirm
+CANCEL|Annuler|Cancel
+YES|Oui|Yes
+NO|Non|No
+EXIT|Quitter|Exit
+RULES|Règlement|Rules
+LIMIT|Somme du trio|Trio total
+LEVELS|Niveaux|Levels
+INFINITE|Libre|Open
+COUNT|Membres|Members
+PAGE|Page|Page
+
+CUPS|Stade|Stadium
+CORAL|Coupe Corail|Coral Cup
+FOAM|Coupe Écume|Seafoam Cup
+TRADEWIND|Coupe Alizé|Trade Wind Cup
+ZENITH|Coupe Zénith|Zenith Cup
+BATTLES|Combats|Battles
+REGISTER|Inscrire mon équipe|Enter my team
+RENT_FIRST|Composer mon équipe|Build my team
+LOCK_HINT|Six fixes pendant toute la série.|Same six for the entire run.
+MATCH|Manche|Round
+OPPONENT|Adversaire|Opponent
+REFEREE|Arbitre|Referee
+VS|VS|VS
+PREVIEW|Choisis ton trio|Pick your three
+TRIO_HINT|A Choisir   B Annuler   START Valider|A Pick   B Undo   START Confirm
+RIVAL_HINT|Gauche  Mon équipe    B Retour|Left  My team    B Back
+PREVIEW_HINT|A Équipes   START Pause   B Quitter|A Teams   START Pause   B Leave
+NO_FIT|Ce choix rend le trio impossible.|No legal trio can include this pick.
+ENOUGH|Trois choisis. START pour valider.|Three picked. START to confirm.
+NEED_TRIO|Choisis trois Pokémon.|Pick three Pokémon.
+PREPARE|Préparer le combat|Prepare battle
+START_MATCH|A Combattre    B Modifier le trio|A Battle    B Adjust order
+GIVE_UP|Quitter la série ?|Leave this run?
+VICTORY|Victoire !|Victory!
+DEFEAT|Défaite|Defeat
+DRAW|Match nul|Draw
+FORFEIT|Forfait|Forfeit
+KOS|K.O. subis|Your KOs
+TURNS|Tours|Turns
+PERFECT|Sans K.O. !|No fainting!
+CREDITS|Revanche|Retries
+BONUS|Revanche +1|Retry +1
+RETRY|Rejouer ?|Try again?
+FREE_RETRY|Nul, revanche gratuite.|Draw. Free rematch.
+TAKE_RETRY|Utiliser une revanche ?|Use a retry?
+FINISHED|Série terminée|End of run
+CHAMP|Vainqueur|Winner
+MATCH_ERROR|Rencontre invalide. Retour au stade.|Invalid match. Back to stadium.
+NEXT_MATCH|Manche suivante|Next round
+CHECK_ORDER|Vérifie ton ordre de départ.|Check your lead and order.
+STYLE_RUSH|Attaque rapide|Fast offense
+STYLE_WALL|Défense|Defense
+STYLE_SUN|Grand soleil|Sunlight
+STYLE_RAIN|Pluie|Rain
+STYLE_RELAY|Relais|Baton pass
+STYLE_STATUS|Altérations|Status
+STYLE_PIVOT|Changements|Switching
+STYLE_TRICK|Ruses|Tricks
+STYLE_SAND|Sable|Sand
+STYLE_FROST|Givre|Frost
+STYLE_PRESSURE|Pression|Pressure
+STYLE_BURST|Coup d'éclat|All-out attack
+
+SERIES_PROGRESS|Victoires|Victories
+DEFEAT_NOTE|Le stade reste ouvert. Reviens vite !|The stadium is open. Come back soon!
+CELEBRATE|Trophée obtenu !|Trophy earned!
+RETRY_NOTE|Même équipe, même adversaire.|Same team, same opponent.
+RETRY_DECLINE|Renoncer à la revanche ?|Give up this retry?
+RETRY_HINT|A Rejouer    B Terminer|A Retry    B Finish
+RETAIN|Équipe inscrite|Registered team
+TROPHY|Palmarès|Trophies
+PLAY_AGAIN|Nouvelle inscription|New entry
+EXIT_EVENT|Retour au stade|Back to stadium
+
+FILE_TITLE|Sauvegarde|Save game
+SUSPEND|Sauvegarder et quitter ?|Save and quit?
+SAVE_NOW|Sauvegarder la partie ?|Save game now?
+OVERWRITE_PROFILE|Écraser le profil existant ?|Overwrite the existing profile?
+WAIT_SAVE|Ne coupe pas le courant.|Keep the power on.
+WRITING|Sauvegarde en cours...|Saving...
+SAVE_DONE|Partie sauvegardée !|Game saved!
+SAVE_FAIL|Échec. Sauvegarde protégée.|Save failed. File protected.
+TITLE_BACK|A Retour au titre|A Back to title
+AWARD_HINT|A Suite       START Sauvegarder|A Next       START Save
+MODELS|Mes modèles|My teams
+FREE_SLOT|Libre|Empty
+TEAM_NAME|Nom du modèle|Team name
+MODEL_SAVE|Enregistrer les six|Store these six
+MODEL_READ|Charger|Load
+MODEL_VIEW|Consulter|View
+MODEL_RENAME|Renommer|Rename
+MODEL_REPLACE|Remplacer|Overwrite
+MODEL_ERASE|Supprimer|Delete
+MODEL_LOAD_ASK|Remplacer ton équipe actuelle ?|Replace the current team?
+MODEL_OVER_ASK|Remplacer le modèle ?|Overwrite this team?
+MODEL_DROP_ASK|Supprimer ce modèle ?|Delete this team?
+MODEL_TIP|Modifié. START pour sauvegarder.|Updated. Press START to save.
+MODELS_HINT|A Ouvrir     START Sauver    B Retour|A Open     START Save    B Back
+MODEL_NAME_HINT|A Lettre   B Effacer   START Valider|A Letter   B Delete   START Confirm
+CASE_HINT|SELECT  Casse|SELECT  Case
+MODEL_NONE|Choisis six membres valides.|Choose six legal members.
+MODEL_WRONG|Modèle incompatible.|Incompatible team.
+MODELS_COUNT|Places prises|Slots used
+MODEL_NUMBER|Modèle|Team
+MODEL_INPUT|Entre un nom.|Enter a name.
+MODEL_CANCEL|B pour annuler à vide.|B to cancel when empty.
+
+TEAM_FREE_HINT|L/R Règle  SELECT Modèles  START Prêt|L/R Rule  SELECT Teams  START Ready
+
+CUP_HINT|L/R Coupe   Haut/Bas Division   A Entrer|L/R Cup   Up/Down Division   A Enter
+CUP_OPTIONS|SELECT Règles      B Retour|SELECT Rules      B Back
+PREV_DIV|Gagne la division précédente.|Win the previous division.
+LOCKED|Verrouillée|Locked
+DIVISION|Division|Division
+OPENED|Nouvelle division disponible !|Next division unlocked!
+REG_HINT|A Retour     B Retour|A Back     B Back
+CL_LOW|Total de base de 460 au maximum.|Base stat total at most 460.
+CL_SMALL|1 m et 20 kg au maximum.|At most 1 m and 20 kg.
+CL_MIDDLE|Certains légendaires sont exclus.|Some legendary species excluded.
+CL_SUPREME|Tous au niveau 100.|Everyone at level 100.
+CL_LOW2|Aucun légendaire.|No legendary species.
+CL_SMALL2|Forme de base qui peut évoluer.|Unevolved and able to evolve.
+CL_MIDDLE2|Consulte les espèces au centre.|See eligible species at team center.
+CL_SUPREME2|Les 386 espèces sont admises.|All 386 species allowed.
+CL_TEAM|Six espèces, objets différents.|Six species, distinct held items.
+CL_PLAY|Trois au combat. Soins après.|Three fight. Full heal after battle.
+CL_BONUS|Sans K.O., tu gagnes une revanche.|Win with no KOs for a retry.
+CL_PAUSE|START avant le trio pour sauver.|START before picking three to save.
+PRACTICE|Combat libre|Free battle
+LEVEL_AI|Difficulté|Difficulty
+TERRAIN|Terrain|Arena
+TRAIN_HINT|Gauche/Droite Régler   START Jouer|Left/Right Adjust   START Play
+TRAIN_RULE|Hors classement|Unranked
+TRAIN_OK|Choisir mes six|Pick my six
+TRAIN_NEXT|A Équipes    B Retour au dojo|A Teams    B Back to dojo
+AI_FIRST|Initiation|Rookie
+AI_SECOND|Amateur|Amateur
+AI_THIRD|Confirmé|Skilled
+AI_FOURTH|Expert|Expert
+AI_FIFTH|Maître|Master
+AI_SIXTH|Extrême|Extreme
+VENUE_FIRST|Stade|Stadium
+VENUE_SEA|Grand large|Open sea
+VENUE_GRASS|Prairie|Meadow
+VENUE_SAND|Dunes|Dunes
+VENUE_PEAK|Sommet|Summit
+VENUE_DARK|Grotte|Cave
+VENUE_POND|Lagon|Lagoon
+VENUE_REED|Roseaux|Reeds
+VENUE_DEEP|Abysses|Deep sea
+VENUE_HALL|Dojo|Dojo
+BOOK|Palmarès|Records
+ROUTE_DAY|Soleil|Sun
+ROUTE_NIGHT|Lune|Moon
+FESTIVAL|Tour|Tower
+BOOK_HINT|L/R Épreuve   A Bilan   B Fermer|L/R Event   A Totals   B Close
+STATS_NAV|L/R Parcours   A Palmarès   B Retour|L/R Route   A Records   B Back
+BEST_TURNS|Record de tours|Fewest turns
+BEST_WIN|Meilleur score|Best score
+BEST_PERFECT|Sans K.O.|No KOs
+TITLES|Titres|Titles
+TRIES|Inscriptions|Entries
+EMPTY_TROPHY|A gagner|Unclaimed
+STAT_WON|Victoires|Victories
+STAT_LOST|Défaites|Defeats
+STAT_DRAW|Nuls|Draws
+STAT_QUIT|Forfaits|Forfeits
+STAT_SWEEP|Sans K.O.|Flawless
+STAT_TURNS|Tours|Turns
+STAT_RETRIES|Revanches|Retries
+STAT_RUNS|Inscriptions|Entries
+STAGE_0|Coupe Corail|Coral Cup
+STAGE_1|Coupe Écume|Seafoam Cup
+STAGE_2|Alizé I|Trade Wind I
+STAGE_3|Alizé II|Trade Wind II
+STAGE_4|Alizé III|Trade Wind III
+STAGE_5|Alizé IV|Trade Wind IV
+STAGE_6|Zénith I|Zenith I
+STAGE_7|Zénith II|Zenith II
+STAGE_8|Zénith III|Zenith III
+STAGE_9|Zénith IV|Zenith IV
+STAGE_10|Brisants|Breakers
+STAGE_11|Verrière|Glasshouse
+STAGE_12|Falaise|Cliff
+STAGE_13|Cyclone|Cyclone
+STAGE_14|Caldeira|Caldera
+STAGE_15|Miroirs|Mirrors
+STAGE_16|Orage|Thunderhead
+STAGE_17|Éclipse|Eclipse
+STAGE_18|Haute Ligue|High League
+STAGE_19|Crochet d'or|Golden Fang
+
+TOWER|Tour des champions|Champions Tower
+FLOOR|Étage|Floor
+TOWER_HINT|L/R Étage    A Inscription    B Sortir|L/R Floor    A Enter    B Leave
+BOSS|Champion|Leader
+TOWER_GATE|Remporte les huit groupes.|Win all eight groups.
+TOWER_SIX|Six fixes. Aucun joker.|Same six. No retries.
+TOWER_GROUP|Trois rivaux puis le champion.|Three rivals, then the leader.
+TOWER_FIVE|Quatre élites puis le champion.|Four elites, then the champion.
+TOWER_MARK|Insigne obtenu !|Crest earned!
+TOWER_LOST|Une autre ascension t'attend.|Another climb awaits.
+TOWER_EXIT|Retour à la tour|Back to the tower
+FANG|Crochet d'or|Golden Fang
+FANG_HINT|A Relever le défi     B Sortir|A Take the challenge     B Leave
+FANG_ENTRY|Une manche. Un seul essai.|One battle. One chance.
+FANG_GATE|Dix titres et la Haute Ligue.|Ten cups and the High League.
+FANG_CUPS|Titres|Cups
+FANG_TOWER|Groupes|Groups
+FANG_LEAGUE|Haute Ligue|High League
+FANG_EXIT|Retour au pavillon|Back to pavilion
+FANG_LOST|Le gardien reste à son poste.|The guardian keeps watch.
+FANG_WON|Le Crochet d'or est à toi !|The Golden Fang is yours!
+FLOOR_0|Vitesse sous la pluie|Speed in rain
+FLOOR_1|Soleil et croissance|Sun and growth
+FLOOR_2|Endurance et riposte|Stamina and counters
+FLOOR_3|Relais et vitesse|Baton pass and speed
+FLOOR_4|Explosions et pression|Blasts and pressure
+FLOOR_5|Pièges et contres|Traps and counters
+FLOOR_6|Couverture et relais|Coverage and pivots
+FLOOR_7|Contrôle du terrain|Field control
+FLOOR_8|Cinq duels au sommet|Five battles at the top
+FLOOR_9|Gardien de l'île|Island guardian
+SELECT_ROUTE|Parcours|Route
+ROUTE_HINT|Gauche/Droite   A Choisir   B Retour|Left/Right   A Select   B Back
+ROUTE_GATE|Gagne le Crochet d'or de jour.|Win the Golden Fang by day.
+ROUTE_1|Le festival sous le soleil.|The festival in daylight.
+ROUTE_2|La revanche sous les étoiles.|A rematch under the stars.
+FINISH_HINT|A Suite      START Passer|A Next      START Skip
+EPILOGUE|Le large|Open water
+MOONRISE|La nuit tombe sur la baie.|Night falls over the bay.
+DAYBREAK|L'aube se lève sur les deux quais.|Dawn breaks over both piers.
+FINISH_LOG|Le phare salue ton équipe.|The beacon salutes your team.
+FINISH_BOTH|Soleil et Lune portent ton nom.|Sun and Moon bear your name.
+CREDITS_TITLE|Générique|Credits
+CREDIT_GAME|Conception du festival|Festival concept
+CREDIT_SOURCE|Moteur et outils|Engine and tools
+CREDIT_BASE|Ressources du jeu de base|Original game assets
+CREDIT_WINNER|Champion de la baie|Champion of the bay
+CREDIT_PLAYER|Merci d'avoir joué !|Thank you for playing!
+CREDIT_WORLD|L'île t'attend encore.|The island awaits you.
+MOON_OPEN|Parcours Lune débloqué !|Moon route unlocked!
+OPEN_BOTH|Les deux parcours sont ouverts.|Both routes are open.
+SWAP_HELP|Menu START, puis Parcours.|START menu, then Route.
+SAVE_HINT|START Sauver      A Revenir|START Save      A Return
+INSIGNIA|Insignes|Crests
+FANG_SUN|Crochet solaire|Solar Fang
+FANG_MOON|Crochet lunaire|Lunar Fang
+SHINE|Le défi de Séviper est ouvert !|Seviper's challenge is open!
+LEAGUE_READY|Haute Ligue disponible !|High League now open!

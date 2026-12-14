@@ -1,0 +1,18 @@
+/build/
+/.local/
+__pycache__/
+*.sav
+*.ss[0-9]*
+.DS_Store
+
+# Private series lineups, input strategies and tests that import them.
+/tools/tests/series.py
+/tools/tests/archive.py
+/tools/tests/venues.py
+/tools/tests/progression.py
+/tools/tests/expedition.py
+/tools/tests/campaign.py
+/tools/tests/audit_campaign.py
+/tools/tests/bench.py
+/tools/tests/coach.py
+/tools/tests/fair.py

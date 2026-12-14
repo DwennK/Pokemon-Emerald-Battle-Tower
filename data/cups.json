@@ -1,0 +1,10 @@
+{
+  "version": 1,
+  "defaults": {"rounds": 8, "initialRetries": 0, "uniqueItems": true},
+  "rules": [
+    {"id": 1, "key": "low", "min": 15, "max": 20, "cap": 50, "divisions": 1, "sizePolicy": false, "fr": "Bas niveau", "en": "Low level"},
+    {"id": 2, "key": "small", "min": 25, "max": 30, "cap": 80, "divisions": 1, "sizePolicy": true, "fr": "Petites créatures", "en": "Small creatures"},
+    {"id": 3, "key": "middle", "min": 50, "max": 55, "cap": 155, "divisions": 4, "sizePolicy": false, "fr": "Intermédiaire", "en": "Intermediate"},
+    {"id": 4, "key": "supreme", "min": 100, "max": 100, "cap": null, "divisions": 4, "sizePolicy": false, "fr": "Suprême", "en": "Supreme"}
+  ]
+}

@@ -1,0 +1,62 @@
+# ID | category | optional holder(s) | French name | English name | FR | EN
+NONE|0|-|Aucun|None|Retire l'objet tenu.|Remove this held item.
+LEFTOVERS|1|-|Restes|Leftovers|Rend 1/16 des PV à chaque tour.|Heals 1/16 HP every turn.
+SHELL_BELL|1|-|Grelot Coque|Shell Bell|Rend 1/8 des dégâts infligés en PV.|Heals 1/8 of damage dealt.
+BERRY_JUICE|1|-|Jus de Baie|Berry Juice|A mi-vie, rend 20 PV.|Restores 20 HP at half health.
+WHITE_HERB|1|-|HerbeBlanche|White Herb|Annule les baisses de stats une fois.|Clears stat drops once.
+MENTAL_HERB|1|-|Herbe Mental|Mental Herb|Guérit une fois l'attirance.|Cures infatuation once.
+CHOICE_BAND|2|-|Band. Choix|Choice Band|Attaque +50%, une seule capacité.|Attack +50%, locks one move.
+SCOPE_LENS|2|-|Lentilscope|Scope Lens|Taux de critiques +1 cran.|Critical hit rate +1 stage.
+KINGS_ROCK|2|-|Roche Royale|King's Rock|Certaines attaques apeurent à 10%.|Some moves get a 10% flinch chance.
+QUICK_CLAW|2|-|Vive Griffe|Quick Claw|20% de devancer à priorité égale.|20% to go first at equal priority.
+FOCUS_BAND|2|-|Band. Focus|Focus Band|10% de résister au K.O. avec 1 PV.|10% to survive a hit with 1 HP.
+BRIGHT_POWDER|2|-|PoudreClaire|BrightPowder|Précision ennemie réduite de 10%.|Foe accuracy reduced by 10%.
+LAX_INCENSE|2|-|Encens Doux|Lax Incense|Précision ennemie réduite de 5%.|Foe accuracy reduced by 5%.
+MACHO_BRACE|2|-|Brac. Macho|Macho Brace|Vitesse réduite de moitié.|Halves Speed.
+CHERI_BERRY|3|-|Baie Ceriz|Cheri Berry|Soigne la paralysie.|Cures paralysis.
+CHESTO_BERRY|3|-|Baie Maron|Chesto Berry|Réveille le porteur.|Wakes the holder.
+PECHA_BERRY|3|-|Baie Pêcha|Pecha Berry|Soigne le poison.|Cures poison.
+RAWST_BERRY|3|-|Baie Fraive|Rawst Berry|Soigne la brûlure.|Cures a burn.
+ASPEAR_BERRY|3|-|Baie Willia|Aspear Berry|Soigne le gel.|Thaws the holder.
+LEPPA_BERRY|3|-|Baie Mepo|Leppa Berry|Rend 10 PP à une attaque à 0 PP.|Restores 10 PP to a depleted move.
+ORAN_BERRY|3|-|Baie Oran|Oran Berry|A mi-vie, rend 10 PV.|Restores 10 HP at half health.
+PERSIM_BERRY|3|-|Baie Kika|Persim Berry|Soigne la confusion.|Cures confusion.
+LUM_BERRY|3|-|Baie Prine|Lum Berry|Soigne le statut et la confusion.|Cures status and confusion.
+SITRUS_BERRY|3|-|Baie Sitrus|Sitrus Berry|A mi-vie, rend 30 PV.|Restores 30 HP at half health.
+FIGY_BERRY|3|-|Baie Figuy|Figy Berry|Mi-vie +1/8 PV. Confus si anti-épicé.|Half HP +1/8. Spicy can confuse.
+WIKI_BERRY|3|-|Baie Wiki|Wiki Berry|Mi-vie +1/8 PV. Confus si anti-sec.|Half HP +1/8. Dry can confuse.
+MAGO_BERRY|3|-|Baie Mago|Mago Berry|Mi-vie +1/8 PV. Confus si anti-sucré.|Half HP +1/8. Sweet can confuse.
+AGUAV_BERRY|3|-|Baie Gowav|Aguav Berry|Mi-vie +1/8 PV. Confus si anti-amer.|Half HP +1/8. Bitter can confuse.
+IAPAPA_BERRY|3|-|Baie Papaya|Iapapa Berry|Mi-vie +1/8 PV. Confus si anti-acide.|Half HP +1/8. Sour can confuse.
+LIECHI_BERRY|4|-|Baie Lichii|Liechi Berry|A 1/4 PV, Attaque +1 cran.|At 1/4 HP, Attack +1 stage.
+GANLON_BERRY|4|-|Baie Lingan|Ganlon Berry|A 1/4 PV, Défense +1 cran.|At 1/4 HP, Defense +1 stage.
+SALAC_BERRY|4|-|Baie Sailak|Salac Berry|A 1/4 PV, Vitesse +1 cran.|At 1/4 HP, Speed +1 stage.
+PETAYA_BERRY|4|-|Baie Pitaye|Petaya Berry|A 1/4 PV, Atq. Spé. +1 cran.|At 1/4 HP, Sp. Atk +1 stage.
+APICOT_BERRY|4|-|Baie Abriko|Apicot Berry|A 1/4 PV, Déf. Spé. +1 cran.|At 1/4 HP, Sp. Def +1 stage.
+LANSAT_BERRY|4|-|Baie Lansat|Lansat Berry|A 1/4 PV, augmente les critiques.|At 1/4 HP, increases critical hits.
+STARF_BERRY|4|-|Baie Frista|Starf Berry|A 1/4 PV, une stat au hasard +2.|At 1/4 HP, one random stat +2.
+SILK_SCARF|5|-|Mouch. Soie|Silk Scarf|Attaques Normal +10%.|Normal moves +10%.
+BLACK_BELT|5|-|Ceint. Noire|Black Belt|Attaques Combat +10%.|Fighting moves +10%.
+SHARP_BEAK|5|-|Bec Pointu|Sharp Beak|Attaques Vol +10%.|Flying moves +10%.
+POISON_BARB|5|-|Pic Venin|Poison Barb|Attaques Poison +10%.|Poison moves +10%.
+SOFT_SAND|5|-|Sable Doux|Soft Sand|Attaques Sol +10%.|Ground moves +10%.
+HARD_STONE|5|-|Pierre Dure|Hard Stone|Attaques Roche +10%.|Rock moves +10%.
+SILVER_POWDER|5|-|PoudreArgent|SilverPowder|Attaques Insecte +10%.|Bug moves +10%.
+SPELL_TAG|5|-|Rune Sort|Spell Tag|Attaques Spectre +10%.|Ghost moves +10%.
+METAL_COAT|5|-|Peau Métal|Metal Coat|Attaques Acier +10%.|Steel moves +10%.
+CHARCOAL|5|-|Charbon|Charcoal|Attaques Feu +10%.|Fire moves +10%.
+MYSTIC_WATER|5|-|Eau Mystique|Mystic Water|Attaques Eau +10%.|Water moves +10%.
+SEA_INCENSE|5|-|Encens Mer|Sea Incense|Attaques Eau +5%.|Water moves +5%.
+MIRACLE_SEED|5|-|GrainMiracle|Miracle Seed|Attaques Plante +10%.|Grass moves +10%.
+MAGNET|5|-|Aimant|Magnet|Attaques Électrik +10%.|Electric moves +10%.
+TWISTED_SPOON|5|-|Cuill. Tordu|TwistedSpoon|Attaques Psy +10%.|Psychic moves +10%.
+NEVER_MELT_ICE|5|-|GlaceÉternel|NeverMeltIce|Attaques Glace +10%.|Ice moves +10%.
+DRAGON_FANG|5|-|Croc Dragon|Dragon Fang|Attaques Dragon +10%.|Dragon moves +10%.
+BLACK_GLASSES|5|-|Lunet.Noires|BlackGlasses|Attaques Ténèbres +10%.|Dark moves +10%.
+LIGHT_BALL|6|PIKACHU|Balle Lumière|Light Ball|Pikachu double son Atq. Spé.|Doubles Pikachu's Sp. Atk.
+THICK_CLUB|6|CUBONE MAROWAK|Masse Os|Thick Club|Atq. x2 pour Osselait et Ossatueur.|Cubone and Marowak get 2x Attack.
+LUCKY_PUNCH|6|CHANSEY|Poing Chance|Lucky Punch|Leveinard, critiques +2 crans.|Chansey gets +2 critical stages.
+STICK|6|FARFETCHD|Bâton|Stick|Canarticho, critiques +2 crans.|Farfetch'd gets +2 critical stages.
+METAL_POWDER|6|DITTO|Poudre Métal|Metal Powder|Défense x2 de Métamorph non copié.|Doubles untransformed Ditto's Def.
+DEEP_SEA_TOOTH|6|CLAMPERL|Dent Océan|DeepSeaTooth|Coquiperl double son Atq. Spé.|Doubles Clamperl's Sp. Atk.
+DEEP_SEA_SCALE|6|CLAMPERL|ÉcailleOcéan|DeepSeaScale|Coquiperl double sa Déf. Spé.|Doubles Clamperl's Sp. Def.
