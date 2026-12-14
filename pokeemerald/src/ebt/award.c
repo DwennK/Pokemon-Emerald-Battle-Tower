@@ -58,19 +58,8 @@ void UiTrophy(u8 x, u8 y, u8 kind)
 
 void UiAward(void)
 {
-    u8 i;
     UiBegin(EbtPrizeLabel(), gSaveBlock2Ptr->playerName, L(AWARD_HINT));
-    for (i = 0; i < 33; i++)
-    {
-        u8 x = (i*37 + 13) % 228;
-        u8 y = 22 + (i*23) % 61;
-        if (x < 84 || x > 154)
-        {
-            UiBox(x+3,y,3,2,i%3 ? I_MINT : I_RED);
-            UiBox(x+4,y+2,1,2,i%3 ? I_TEAL : I_SAND);
-        }
-    }
-    UiCard(86,20,68,64,I_ROW);
+    UiPoster(RUN.route ? POSTER_MOON : POSTER_PRIZE);
     if (EbtGateKey() == EBT_FINAL)
         UiFang(95,25,RUN.route);
     else

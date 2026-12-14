@@ -9,6 +9,7 @@
 #include "fonts.h"
 #include "../data/ebt/tile_ink.h"
 #include "constants/rgb.h"
+#include "constants/characters.h"
 #include "gpu_regs.h"
 #include "menu.h"
 #include "overworld.h"
@@ -41,6 +42,85 @@ EWRAM_DATA static u8 sCount = 0;
 EWRAM_DATA static bool8 sDirty = FALSE;
 
 static void CB2_Desk(void);
+
+// Tile 0 is blank. The full-screen window starts at tile 1. The middle
+// eleven tile rows leave the title, controls and team ribbon independent.
+#define POSTER_WORDS (30 * 11 * 8)
+#define POSTER_FRAMES 12
+#define POSTER_START_TILE (1 + 2 * 30)
+
+struct PosterFrame
+{
+    u32 offset;
+    u16 count;
+};
+
+static const u32 sIntermissions[] = INCBIN_U32("data/ebt/stage/posters.bin");
+static const struct PosterFrame sFilm[] =
+{
+    #include "../../data/ebt/stage/frames.h"
+};
+typedef char check_frames[ARRAY_COUNT(sFilm) == POSTER_NONE * POSTER_FRAMES ? 1 : -1];
+
+static EWRAM_DATA u8 sPoster = POSTER_NONE;
+static EWRAM_DATA u8 sArrival = 0;
+static EWRAM_DATA u8 sFilmTick = 0;
+static EWRAM_DATA u8 sGlint = 0;
+
+void UiPoster(u8 poster)
+{
+    if (poster >= POSTER_NONE)
+        return;
+    CpuFastCopy(sIntermissions + poster * POSTER_WORDS,
+                gWindows[0].tileData + 2 * 30 * TILE_SIZE_4BPP,
+                POSTER_WORDS * sizeof(u32));
+    sPoster = poster;
+}
+
+static void AnimatePoster(void)
+{
+    static const u8 slide[] = {34,28,22,17,13,9,6,4,2,1,0};
+    static const u16 focus[] =
+    {
+        RGB(31,20,7), RGB(31,21,8), RGB(31,22,9), RGB(31,23,9),
+        RGB(31,24,10), RGB(31,23,9), RGB(31,22,9), RGB(31,21,8)
+    };
+    if (!gPaletteFade.active)
+    {
+        gPlttBufferFaded[I_GOLD] = focus[(sGlint++ >> 3) & 7];
+        if (sPoster == POSTER_VS && sPeopleCount == 2 && sArrival < ARRAY_COUNT(slide))
+        {
+            u8 x = slide[sArrival++];
+            gSprites[sPeople[0]].x2 = -x;
+            gSprites[sPeople[1]].x2 = x;
+        }
+    }
+}
+
+// No extra windows, palettes or sound timers. Only tile differences in
+// regions without text are copied. A complete redraw always wins the frame.
+static void PosterVBlank(void)
+{
+    const struct PosterFrame *slice;
+    const u32 *pixels;
+    unsigned count;
+    if (sDirty || sPoster < POSTER_VS || sPoster >= POSTER_NONE || gPaletteFade.active)
+        return;
+    if (++sFilmTick >= 5 * POSTER_FRAMES)
+        sFilmTick = 0;
+    if (sFilmTick % 5 != 0)
+        return;
+    slice = sFilm + sPoster * POSTER_FRAMES + sFilmTick / 5;
+    count = slice->count;
+    pixels = sIntermissions + slice->offset;
+    while (count--)
+    {
+        u32 tile = *pixels++;
+        CpuFastCopy(pixels, (void *)(BG_CHAR_ADDR(0) + tile * TILE_SIZE_4BPP), TILE_SIZE_4BPP);
+        pixels += 8;
+    }
+}
+
 
 void EbtResetDrafts(void)
 {
@@ -100,6 +180,7 @@ static void LabelText(u8 x, u8 y, u8 font, u8 color, const u8 *str)
     const u8 *width = font == FONT_SMALL ? gFontSmallLatinGlyphWidths : gFontSmallNarrowLatinGlyphWidths;
     u32 *base = (u32 *)gWindows[0].tileData;
     unsigned right = x;
+    bool8 word = TRUE;
     while (*str != EOS)
     {
         u8 ch = *str++;
@@ -109,6 +190,14 @@ static void LabelText(u8 x, u8 y, u8 font, u8 color, const u8 *str)
         u32 *dst = base + (y >> 3) * 240 + (y & 7) + (right & ~7);
         if (right + width[ch] > 240)
             break;
+        if (y == 145 && word && ch)
+        {
+            const u8 *next = str - 1;
+            while ((*next >= CHAR_A && *next <= CHAR_Z) || *next == CHAR_SLASH)
+                next++;
+            ink = sInk[(*next == CHAR_SPACE || *next == EOS) ? I_SAND : color];
+        }
+        word = ch == CHAR_SPACE;
         if (ch)
         {
             for (row = 0; row < 13 && row + y < 160; row++)
@@ -224,6 +313,11 @@ void UiCard(u8 x, u8 y, u8 w, u8 h, u8 color)
     UiBox(x, y + 2, w, h - 4, color);
     UiBox(x + 1, y + h - 2, w - 2, 1, color);
     UiBox(x + 2, y + h - 1, w - 4, 1, color);
+    if (color == I_GOLD && w >= 8)
+    {
+        UiBox(x + 2, y, w - 4, 1, I_SAND);
+        UiBox(x + 2, y + h - 1, w - 4, 1, I_SHADE);
+    }
 }
 
 void UiOption(u8 x, u8 y, u8 w, bool8 active, const u8 *str)
@@ -392,6 +486,9 @@ static void ClearArt(void)
 
 static void Draw(void)
 {
+    sDirty = TRUE;
+    sPoster = POSTER_NONE;
+    sArrival = sFilmTick = 0;
     ClearArt();
     if (UI.scene == ST_NOTE || UI.scene == ST_CONFIRM)
     {
@@ -427,6 +524,7 @@ static void VBlank(void)
     LoadOam();
     ProcessSpriteCopyRequests();
     TransferPlttBuffer();
+    PosterVBlank();
 }
 
 static void InitDesk(void)
@@ -456,6 +554,7 @@ static void InitDesk(void)
     UI.exit = 0;
     Draw();
     AnimateSprites();
+    AnimatePoster();
     BuildOamBuffer();
     BeginNormalPaletteFade(PALETTES_ALL, 0, 16, 0, RGB_BLACK);
     EnableInterrupts(INTR_FLAG_VBLANK);
@@ -584,6 +683,7 @@ static void CB2_Desk(void)
         }
     }
     AnimateSprites();
+    AnimatePoster();
     BuildOamBuffer();
     UpdatePaletteFade();
 }

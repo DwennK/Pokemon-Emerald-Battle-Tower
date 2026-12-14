@@ -79,8 +79,8 @@ static void DrawCup(void)
     struct EbtRecord record = EbtGetRecord(EbtRoute(),key);
     const struct EbtRival *rival = EbtRival(gEbtStages[key].first[EbtRoute()]);
     UiBegin(L(CUPS), EbtRuleName(UI.rule), L(CUP_HINT));
-    UiCard(5, 20, 230, 82, I_ROW);
-    UiBold(14, 21, I_MINT, EbtText(ET_CORAL + UI.rule - 1));
+    UiPoster(POSTER_CUP + UI.rule - 1);
+    UiBold(34, 21, I_WHITE, EbtText(ET_CORAL + UI.rule - 1));
     UiPrint(14, 39, I_GRAY, L(DIVISION));
     UiRatio(143, 39, I_ICE, GATE.division+1, r->divisions);
     UiPrint(14, 54, I_GRAY, L(LEVELS));
@@ -97,11 +97,13 @@ static void DrawCup(void)
         UiRight(143, 69, I_SAND, L(INFINITE));
     UiPrint(14, 84, I_GRAY, L(BEST_WIN));
     UiRatio(143, 84, I_WHITE, record.bestRound, r->rounds);
-    UiCard(154, 24, 76, 72, open ? I_CYAN : I_BAY);
     if (won)
-        UiTrophy(167, 34, UI.rule);
+        UiTrophy(167, 34, UI.rule + 4*EbtRoute());
     else if (!open)
-        UiCenter(192, 53, I_GRAY, L(LOCKED));
+    {
+        UiCard(160, 48, 63, 20, I_INK);
+        UiCenter(192, 51, I_ICE, L(LOCKED));
+    }
     else if (rival)
         UiTrainer(rival->look,192,60);
     if (open)

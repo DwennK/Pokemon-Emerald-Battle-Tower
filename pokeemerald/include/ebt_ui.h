@@ -39,6 +39,12 @@ extern struct EbtRoster gEbtDrafts[EBT_RULES];
 #define MEMBER(i) EbtGetSet(SLOT(i).setId)
 #define KEY(k) (JOY_NEW(k) != 0)
 
+enum EbtPoster {
+    POSTER_CUP = 0, POSTER_BRIEF = 4, POSTER_VS = 8,
+    POSTER_PRIZE, POSTER_MOON, POSTER_RETRY, POSTER_NONE
+};
+
+void UiPoster(u8 poster);
 void UiOpen(u8 scene);
 void UiExit(void);
 void UiSave(u8 back);

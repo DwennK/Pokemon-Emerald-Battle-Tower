@@ -855,6 +855,7 @@ void DrawMainBattleBackground(void)
             break;
         }
     }
+    EbtLoadArena();
 }
 
 void LoadBattleTextboxAndBackground(void)
@@ -1407,6 +1408,7 @@ bool8 LoadChosenBattleElement(u8 caseId)
         }
         break;
     case 6:
+        EbtLoadArena();
         LoadBattleMenuWindowGfx();
         break;
     default:

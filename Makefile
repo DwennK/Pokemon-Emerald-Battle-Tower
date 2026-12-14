@@ -27,6 +27,8 @@ catalog:
 	python3 tools/catalog.py
 	python3 tools/language.py
 	python3 tools/badges.py
+	python3 tools/arenas.py
+	python3 tools/posters.py
 
 GROUP_SRC := pokeemerald/src/ebt/defs.c pokeemerald/src/ebt/selection.c
 build/test_groups: tools/tests/groups.c $(GROUP_SRC) src/competition/rules.c $(HEADERS) catalog | build
@@ -95,6 +97,10 @@ coast-test: game .local/runner
 .PHONY: party-test
 party-test: game .local/runner
 	python3 tools/tests/party.py
+
+.PHONY: vistas-test
+vistas-test: game .local/runner
+	python3 tools/tests/vistas.py $(VISTA_ARGS)
 
 .PHONY: archive-test
 archive-test: game .local/runner

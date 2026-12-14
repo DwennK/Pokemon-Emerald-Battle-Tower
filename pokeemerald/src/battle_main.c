@@ -2103,6 +2103,7 @@ void VBlankCB_Battle(void)
     LoadOam();
     ProcessSpriteCopyRequests();
     TransferPlttBuffer();
+    EbtAnimateArena();
     ScanlineEffect_InitHBlankDmaTransfer();
 }
 

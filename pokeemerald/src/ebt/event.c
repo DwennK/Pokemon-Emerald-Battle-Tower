@@ -12,9 +12,7 @@ static void DrawBrief(void)
     UiBegin(EbtStageName(), NULL, RUN.mode == EBT_FREE ? L(TRAIN_NEXT) : L(PREVIEW_HINT));
     UiPrint(147, 1, I_MINT, L(MATCH));
     UiRatio(234, 1, I_WHITE, RUN.round + 1, SERIES.length);
-    UiCard(5, 21, 76, 80, I_CYAN);
-    UiBox(9, 25, 68, 72, I_ICE);
-    UiBox(9, 81, 68, 16, I_MINT);
+    UiPoster(POSTER_BRIEF + RUN.ruleId - 1);
     UiTrainer(r->look, 43, 62);
     UiPrint(93, 25, I_GRAY, L(OPPONENT));
     UiBold(93, 40, I_SAND, r->name);
@@ -84,19 +82,12 @@ static void DrawPreview(void)
 static void DrawVersus(void)
 {
     u8 i;
-    UiBegin(EbtStageName(), L(MATCH), L(START_MATCH));
-    UiCard(6, 21, 100, 81, I_CYAN);
-    UiCard(134, 21, 100, 81, I_SHADE);
-    for (i = 0; i < 6; i++)
-    {
-        UiBox(6, 28 + i * 9, 100, 2, I_TEAL);
-        UiBox(134, 28 + i * 9, 100, 2, I_RED);
-    }
-    UiBox(0, 81, 240, 20, I_INK);
+    UiBegin(EbtStageName(), NULL, L(START_MATCH));
+    UiPrint(147, 1, I_MINT, L(MATCH));
+    UiRatio(234, 1, I_WHITE, RUN.round + 1, SERIES.length);
+    UiPoster(POSTER_VS);
     UiTrainer(gSaveBlock2Ptr->playerGender ? FACILITY_CLASS_MAY : FACILITY_CLASS_BRENDAN, 55, 52);
     UiTrainer(EbtRivalClass(), 184, 52);
-    UiCard(100, 44, 40, 26, I_GOLD);
-    UiBold(112, 48, I_INK, L(VS));
     UiCenter(54, 84, I_MINT, gSaveBlock2Ptr->playerName);
     UiCenter(185, 84, I_SAND, EbtRivalName());
     for (i = 0; i < EBT_ACTIVE; i++)
@@ -129,7 +120,14 @@ static void DrawResult(void)
         UiPrint(14, 67, I_MINT, RUN.mode == EBT_FREE ? L(TRAIN_RULE) : L(FESTIVAL));
     if (SERIES.perfect)
         UiPrint(130, 67, I_SAND, L(BONUS));
-    UiBox(12, 88, 215, 1, I_BLUE);
+    {
+        u8 i;
+        for (i = 0; i < SERIES.length; i++)
+        {
+            u8 w = 216 / SERIES.length;
+            UiBox(12 + w*i, 86, w-2, 3, i < RUN.round ? I_MINT : I_BLUE);
+        }
+    }
     UiPrint(14, 93, I_MINT, r->name);
     UiFit(14, 111, 212, I_WHITE, SERIES.result.outcome == EBT_DRAW ? L(FREE_RETRY)
         : win ? r->loss[EBT_LANGUAGE] : r->win[EBT_LANGUAGE]);
@@ -138,11 +136,11 @@ static void DrawResult(void)
 static void DrawRetry(void)
 {
     UiBegin(EbtStageName(), EbtRivalName(), L(RETRY_HINT));
-    UiCard(6, 24, 228, 77, I_ROW);
-    UiCenter(120, 30, I_SAND, SERIES.result.outcome == EBT_DRAW ? L(FREE_RETRY) : L(TAKE_RETRY));
-    UiCenter(120, 50, I_ICE, L(RETRY_NOTE));
-    UiPrint(50, 74, I_MINT, L(CREDITS));
-    UiNumber(190, 74, I_WHITE, RUN.retries);
+    UiPoster(POSTER_RETRY);
+    UiCenter(150, 29, I_SAND, SERIES.result.outcome == EBT_DRAW ? L(FREE_RETRY) : L(TAKE_RETRY));
+    UiFit(73, 50, 155, I_ICE, L(RETRY_NOTE));
+    UiPrint(75, 73, I_MINT, L(CREDITS));
+    UiNumber(215, 73, I_WHITE, RUN.retries);
     UiRibbon(EBT_ROSTER);
 }
 

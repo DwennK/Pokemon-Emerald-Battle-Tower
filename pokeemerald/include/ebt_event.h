@@ -44,6 +44,8 @@ void EbtOpenFree(void);
 void EbtOpenRecords(void);
 u8 EbtEnvironment(void);
 u8 EbtBattleScene(void);
+void EbtLoadArena(void);
+void EbtAnimateArena(void);
 void UiEventDraw(void);
 void UiEventInput(void);
 void UiBeginRun(void);
