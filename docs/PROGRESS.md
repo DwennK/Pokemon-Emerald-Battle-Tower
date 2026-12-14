@@ -2,13 +2,17 @@
 
 **14 décembre 2026 · Les phases 0 à 10 sont terminées et vérifiées dans mGBA 0.10.5.** La version jouable est une cartouche de 32 Mio, autonome et hors ligne. La sauvegarde est manuelle. Ouvrir la ROM dans mGBA et appuyer sur START.
 
-[ROM GBA](pokeemerald/emerald_battle_tower.gba) · [Guide de jeu](GUIDE.md) · [Plan de l’île](docs/guide/carte-soleil.png) · [Vérifications](TESTING.md) · [Équilibrage](BALANCING.md)
+[ROM GBA](../dist/emerald_battle_tower.gba) · [Guide de jeu](GUIDE.md) · [Plan de l’île](guide/carte-soleil.png) · [Vérifications](TESTING.md) · [Équilibrage](BALANCING.md)
 
-SHA-256 de la ROM `0c453ba6aa0c33c49b4a5474f44733f804164abfd18c60c90a27d35ae50e4fb6`. La [base fournie](pokeemerald/) et le [brief](PROMPT/EMERALD_BATTLE_TOWER.md) restent dans le dossier du projet. Le jeu et ses preuves ont été construits localement. Les ROM, les stratégies et le contenu de `.local/` restent privés. Aucun envoi ou déploiement.
+SHA-256 de la ROM `0c453ba6aa0c33c49b4a5474f44733f804164abfd18c60c90a27d35ae50e4fb6`. La [base fournie](../pokeemerald/) et le [brief](../PROMPT/EMERALD_BATTLE_TOWER.md) restent dans le dossier du projet. Le jeu et ses preuves ont été construits localement. Les ROM, les stratégies et le contenu de `.local/` restent privés. Le dépôt contient les sources et la documentation.
+
+## Séparation du jeu et de la référence · 14 décembre 2026
+
+Le [jeu autonome](../game/) compile sans la [référence](../pokeemerald/). Les 11 560 fichiers d’origine correspondent au manifeste initial. La commande `make -j6 game` produit `dist/emerald_battle_tower.gba`. Le jeu seul, la reconstruction isolée et la régénération du littoral ont reproduit exactement la cartouche antérieure. Voir les [essais d’indépendance](TESTING.md#indépendance-du-jeu).
 
 ## Phase 10 · Version jouable
 
-L’île réunit le stade, la Tour, les locations, la galerie et le dojo. Le [pavillon Séviper](docs/guide/seviper-lune-4x.png) garde son jardin, l’escalier dans la gueule et son pont à l’ouest. Le Crochet d’or s’y joue à la fin de chaque parcours. Les [deux cartes](docs/island/TODO.md) partagent les mêmes chemins. Les 88 contrôles du littoral couvrent les deux langues et les deux éclairages. Les deux profils terminés ont ensuite servi à 88 nouveaux contrôles de nuit. Les anciens profils extérieurs ont retrouvé leur rive et conservé leur progression.
+L’île réunit le stade, la Tour, les locations, la galerie et le dojo. Le [pavillon Séviper](guide/seviper-lune-4x.png) garde son jardin, l’escalier dans la gueule et son pont à l’ouest. Le Crochet d’or s’y joue à la fin de chaque parcours. Les [deux cartes](island/TODO.md) partagent les mêmes chemins. Les 88 contrôles du littoral couvrent les deux langues et les deux éclairages. Les deux profils terminés ont ensuite servi à 88 nouveaux contrôles de nuit. Les anciens profils extérieurs ont retrouvé leur rive et conservé leur progression.
 
 Le catalogue propose 1 109 configurations fixes, 386 espèces et 60 objets. Chaque parcours comprend dix épreuves de coupe, huit étages, la Haute Ligue et le Crochet d’or. Les 118 dresseurs de Soleil reviennent sur Lune avec six autres espèces. Le dojo permet d’essayer les quatre règlements, six niveaux d’IA et dix terrains sans modifier les résultats officiels.
 
@@ -52,7 +56,7 @@ Dix épreuves au stade et 80 adversaires du parcours Soleil écrits à la main. 
 
 V2 dans les deux banques Flash 1 Mbit. Les 40 modèles ont été créés dans les quatre règlements puis rechargés sur disque. Le nom, l’ordre et les objets concordent. Les écrasements, suppressions et leurs annulations ont été testés. Sur la présentation adverse, START propose de sauvegarder et quitter. Continuer restaure la manche et les décisions déjà verrouillées.
 
-- `make check`, construction et lancement mGBA, tests de l'île, `tools/tests/archive.py` et série complète avec sauvegarde du titre puis réouverture. 126 cas sur copies isolées, dont 112 interruptions simulées aux quatre étapes de chacun des 14 secteurs des deux banques. Migration d'une véritable sauvegarde v1. Aucun débit de revanche en double. Les coupures sont simulées dans les octets du fichier, sans matériel physique.
+- `make check`, construction et lancement mGBA, tests de l'île, `tests/archive.py` et série complète avec sauvegarde du titre puis réouverture. 126 cas sur copies isolées, dont 112 interruptions simulées aux quatre étapes de chacun des 14 secteurs des deux banques. Migration d'une véritable sauvegarde v1. Aucun débit de revanche en double. Les coupures sont simulées dans les octets du fichier, sans matériel physique.
 - Témoin de coupe reproduit en 76 169 images, onze combats. Un titre, huit victoires et 88 tours persistants. Journaux `.local/p6-{clean,series,trophy}.log`. SHA-256 `aa183e9805bd17f2611fd002828ec06da3efd64a492c769d80dc0fc586f302ef`. Le lieur indique 253 083 octets EWRAM et 30 892 IWRAM. Stockage 35 712 sur 35 712 octets. L’avertissement historique de segment RWX subsiste.
 - Les dossiers de tests et compositions restent privés. Les nouveaux services lisant les records seront intégrés en phase 7.
 
@@ -68,11 +72,11 @@ La première coupe se joue de l’inscription à la remise du trophée avec huit
 
 L’inscription se fait au guichet de gauche du stade. Les deux équipes sont consultables simultanément. Gauche et droite changent de camp, haut et bas inspectent le porteur et son objet. A bascule une sélection. B revient sur le dernier choix. START présente le VS et A lance la rencontre.
 
-`make battle-test` a validé sur mGBA les quatre issues avec des entrées au clavier émulé, la fermeture du sac, le changement de titulaire, le contrôle d’une paire impossible et l’ordre adverse fixé avant toute entrée du joueur. Les deux trios utilisent les configurations immuables. Après chaque combat les douze emplacements retrouvent l’état natif vide. 23 188 octets de tas libre relevés en combat. [Aperçu](.local/outcomes-0n8qk46o/1/order-4x.png) · [VS](.local/outcomes-0n8qk46o/1/vs-4x.png) · [Résultat](.local/outcomes-0n8qk46o/1/result-1-4x.png). SHA-256 de cette étape `63659905de448f99008fe3a8f91f64f193f97a55994aa6aa5cfbea5795504d5a`. Les dialogues natifs restent en anglais à cette étape.
+`make battle-test` a validé sur mGBA les quatre issues avec des entrées au clavier émulé, la fermeture du sac, le changement de titulaire, le contrôle d’une paire impossible et l’ordre adverse fixé avant toute entrée du joueur. Les deux trios utilisent les configurations immuables. Après chaque combat les douze emplacements retrouvent l’état natif vide. 23 188 octets de tas libre relevés en combat. [Aperçu](../.local/outcomes-0n8qk46o/1/order-4x.png) · [VS](../.local/outcomes-0n8qk46o/1/vs-4x.png) · [Résultat](../.local/outcomes-0n8qk46o/1/result-1-4x.png). SHA-256 de cette étape `63659905de448f99008fe3a8f91f64f193f97a55994aa6aa5cfbea5795504d5a`. Les dialogues natifs restent en anglais à cette étape.
 
 ## Phase 3 · Centre des équipes
 
-[Catalogue](.local/rental-qnm28pg6/list-4x.png) · [Fiche](.local/rental-qnm28pg6/identity-4x.png) · [Objets](.local/rental-qnm28pg6/gear-4x.png) · [Équipe](.local/rental-qnm28pg6/six-4x.png) · [Rapport](.local/rental-qnm28pg6/report.json)
+[Catalogue](../.local/rental-qnm28pg6/list-4x.png) · [Fiche](../.local/rental-qnm28pg6/identity-4x.png) · [Objets](../.local/rental-qnm28pg6/gear-4x.png) · [Équipe](../.local/rental-qnm28pg6/six-4x.png) · [Rapport](../.local/rental-qnm28pg6/report.json)
 
 SELECT ouvre les locations. L et R font défiler les pages. A ouvre la fiche, puis ajoute ou modifie. START rejoint les six, puis contrôle les 20 trios. Les brouillons de cette étape restent en mémoire de session.
 
@@ -80,7 +84,7 @@ La tranche initiale contient 74 configurations au premier règlement et 60 objet
 
 ## Phase 2 · Île jouable
 
-**[ROM à ouvrir dans mGBA](pokeemerald/emerald_battle_tower.gba)** · [Titre](.local/island-svrh8eso/title-4x.png) · [Carte de travail](.local/EbtIsland.png) · [Séviper](.local/island-svrh8eso/garden-4x.png) · [Mesures locales](.local/island-svrh8eso/report.json)
+**[ROM à ouvrir dans mGBA](../dist/emerald_battle_tower.gba)** · [Titre](../.local/island-svrh8eso/title-4x.png) · [Carte de travail](../.local/EbtIsland.png) · [Séviper](../.local/island-svrh8eso/garden-4x.png) · [Mesures locales](../.local/island-svrh8eso/report.json)
 
 - Choisis la langue, le personnage et le nom. Sur le clavier, A ajoute une lettre, B efface, SELECT change la casse et START valide. L’arrivée se fait directement au quai.
 - Remonte vers la place. Le stade est au nord, la réception à gauche et le centre de sélection à droite. Pour le pavillon Séviper, tourne à gauche au niveau de l’arche, longe la mer et remonte le petit pont. L’escalier traverse la gueule et mène au hall.
@@ -92,9 +96,9 @@ La tranche initiale contient 74 configurations au premier règlement et 60 objet
 ## Phase 1 · Référence historique
 
 - **Référence.** 11 560 fichiers comparés à [6794a61](https://github.com/pret/pokeemerald/commit/6794a61d4d2d1efdc5a8002bd0fd05ac2a06f516). Seuls 2 642 fichiers différaient par les fins de ligne. Aucune conversion sur disque. Les empreintes des fichiers locaux sont inchangées après compilation.
-- **ROM.** [pokeemerald.gba](pokeemerald/pokeemerald.gba), 16 Mio. Deux compilations indépendantes identiques octet par octet. SHA-1 `f3ae088181bf583e55daf962a92bb46f4f1d07b7` conforme à `rom.sha1`. Voir [BUILD](BUILD.md).
-- **mGBA 0.10.5.** Profil EBT, sauvegarde native, fermeture du premier processus, reprise dans un second, premier combat gagné et retour à la carte. [Sauvegarde](.local/reference-79u6ugxp/saved-4x.png) · [Reprise](.local/reference-79u6ugxp/continue-4x.png) · [Combat](.local/reference-79u6ugxp/battle-4x.png) · [Retour](.local/reference-79u6ugxp/returned-4x.png) · [Mesures](.local/reference-79u6ugxp/report.json). Le contrôleur de sélection des attaques est actif à la cinquième image après validation de FIGHT. Ces preuves restent locales.
-- **Données EBT.** [Quatre règlements](data/cups.json), identifiants stables, libellés de travail FR/EN, dix divisions et 80 rencontres prévues par parcours. Génération C, six tests Python, vérifications C sur Mac et compilation ARM avec contrôle des tailles des [structures](include/ebt/). Les adversaires restent à concevoir.
+- **ROM.** [pokeemerald.gba](../pokeemerald/pokeemerald.gba), 16 Mio. Deux compilations indépendantes identiques octet par octet. SHA-1 `f3ae088181bf583e55daf962a92bb46f4f1d07b7` conforme à `rom.sha1`. Voir [BUILD](BUILD.md).
+- **mGBA 0.10.5.** Profil EBT, sauvegarde native, fermeture du premier processus, reprise dans un second, premier combat gagné et retour à la carte. [Sauvegarde](../.local/reference-79u6ugxp/saved-4x.png) · [Reprise](../.local/reference-79u6ugxp/continue-4x.png) · [Combat](../.local/reference-79u6ugxp/battle-4x.png) · [Retour](../.local/reference-79u6ugxp/returned-4x.png) · [Mesures](../.local/reference-79u6ugxp/report.json). Le contrôleur de sélection des attaques est actif à la cinquième image après validation de FIGHT. Ces preuves restent locales.
+- **Données EBT.** [Quatre règlements](../game/data/ebt/source/cups.json), identifiants stables, libellés de travail FR/EN, dix divisions et 80 rencontres prévues par parcours. Génération C, six tests Python, vérifications C sur Mac et compilation ARM avec contrôle des tailles des [structures](../game/include/ebt/). Les adversaires restent à concevoir.
 - **Mémoire.** 12 444 octets d’EWRAM disponibles hors réservations actuelles. Le plus grand bloc libre du tas passe de 102 944 à 23 188 octets au menu de combat et retrouve 102 944 au retour. Voir [architecture §10](TECHNICAL_ARCHITECTURE.md).
 
 ## Rappel de l’audit de phase 0

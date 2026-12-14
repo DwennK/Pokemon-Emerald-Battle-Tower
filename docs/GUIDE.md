@@ -1,10 +1,10 @@
 # Bienvenue sur l’île
 
-Ouvre `pokeemerald/emerald_battle_tower.gba` dans mGBA. Appuie sur **START** à l’écran titre. Choisis la langue, ton personnage et ton nom. Sur le clavier, SELECT change la casse, B efface une lettre et START valide. Tu débarques au sud, sur le quai du ferry Wailord.
+Ouvre `dist/emerald_battle_tower.gba` dans mGBA. Appuie sur **START** à l’écran titre. Choisis la langue, ton personnage et ton nom. Sur le clavier, SELECT change la casse, B efface une lettre et START valide. Tu débarques au sud, sur le quai du ferry Wailord.
 
 | Écran titre | Débarquement | Options de l’île |
 |:---:|:---:|:---:|
-| ![Titre](docs/guide/titre.png) | ![Le quai](docs/guide/quai.png) | ![Menu START](docs/guide/options.png) |
+| ![Titre](guide/titre.png) | ![Le quai](guide/quai.png) | ![Menu START](guide/options.png) |
 
 **Sauvegarde avant de fermer le jeu.** Sur l’île, ouvre **START → Sauvegarder** et confirme. Attends le message de réussite. La sauvegarde est manuelle. Conserve le fichier `.sav` associé à cette ROM. Si un fichier est signalé comme incompatible, mets-en une copie à l’abri avant de commencer avec un fichier vierge.
 
@@ -19,13 +19,13 @@ Ouvre `pokeemerald/emerald_battle_tower.gba` dans mGBA. Appuie sur **START** à 
 
 | Guichet du stade | Catalogue | Fiche des capacités |
 |:---:|:---:|:---:|
-| ![Choisir une coupe](docs/guide/stade.png) | ![Liste des locations](docs/guide/locations.png) | ![Détails d’une capacité](docs/guide/capacites.png) |
+| ![Choisir une coupe](guide/stade.png) | ![Liste des locations](guide/locations.png) | ![Détails d’une capacité](guide/capacites.png) |
 | **Avant le trio** | **Dans l’arène** | **Après le combat** |
-| ![Présentation du rival](docs/guide/adversaire.png) | ![Menu de combat](docs/guide/combat.png) | ![Résultat de la manche](docs/guide/resultat.png) |
+| ![Présentation du rival](guide/adversaire.png) | ![Menu de combat](guide/combat.png) | ![Résultat de la manche](guide/resultat.png) |
 
 Dans le menu **Pokémon** du combat, choisis un membre puis **Résumé** pour revoir son talent, ses statistiques et ses capacités. Sur la page des capacités, A affiche leur effet. B revient en arrière. Tu peux consulter ces informations sans passer ton tour.
 
-[![Fiche en combat et description de Giga-Sangsue](docs/guide/fiche-combat.png)](docs/guide/fiche-combat.png)
+[![Fiche en combat et description de Giga-Sangsue](guide/fiche-combat.png)](guide/fiche-combat.png)
 
 ## Faire une pause et retrouver son équipe
 
@@ -36,9 +36,9 @@ Dans le menu **Pokémon** du combat, choisis un membre puis **Résumé** pour re
 
 ## Les deux parcours
 
-[Plan de jour](docs/guide/carte-soleil.png) · [Plan de nuit](docs/guide/carte-lune.png)
+[Plan de jour](guide/carte-soleil.png) · [Plan de nuit](guide/carte-lune.png)
 
-[![Plan de l’île avec le ferry au sud, le pavillon à l’ouest et la Tour à l’est](docs/guide/carte-soleil.png)](docs/guide/carte-soleil.png)
+[![Plan de l’île avec le ferry au sud, le pavillon à l’ouest et la Tour à l’est](guide/carte-soleil.png)](guide/carte-soleil.png)
 
 Ces plans assemblent le décor de la ROM à sa résolution native. Le jeu affiche une fenêtre de 240 × 160 pixels et ajoute ton personnage et les visiteurs.
 
@@ -52,7 +52,7 @@ Ces plans assemblent le décor de la ROM à sa résolution native. Le jeu affich
 
 | Jardin de Séviper · Soleil | Jardin de Séviper · Lune |
 |:---:|:---:|
-| [![Séviper de jour](docs/guide/seviper-soleil.png)](docs/guide/seviper-soleil-4x.png) | [![Séviper de nuit](docs/guide/seviper-lune.png)](docs/guide/seviper-lune-4x.png) |
+| [![Séviper de jour](guide/seviper-soleil.png)](guide/seviper-soleil-4x.png) | [![Séviper de nuit](guide/seviper-lune.png)](guide/seviper-lune-4x.png) |
 
 Après le Crochet d’or de Soleil, utilise **START → Parcours** sur l’île pour passer à Lune. Les deux parcours gardent leurs propres titres et records. Les adversaires changent leurs six Pokémon.
 
@@ -60,7 +60,7 @@ Après le Crochet d’or de Soleil, utilise **START → Parcours** sur l’île 
 
 | Dojo Hariyama | Préparer un match libre | Galerie des titres |
 |:---:|:---:|:---:|
-| ![Le dojo de nuit](docs/guide/dojo.png) | ![Choix du terrain](docs/guide/combat-libre.png) | ![Palmarès de départ](docs/guide/palmares.png) |
+| ![Le dojo de nuit](guide/dojo.png) | ![Choix du terrain](guide/combat-libre.png) | ![Palmarès de départ](guide/palmares.png) |
 
 Au **dojo**, choisis un réglage avec haut ou bas, puis modifie-le avec gauche ou droite. Choisis le règlement en premier car il détermine la liste des adversaires. START passe à la composition des six. Tu peux essayer une équipe sur les dix terrains et face à six niveaux de difficulté sans toucher à ton classement.
 
@@ -68,4 +68,4 @@ Au **dojo**, choisis un réglage avec haut ou bas, puis modifie-le avec gauche o
 
 **Rythme et langue.** START sur l’île donne accès à la langue, au son, aux animations et à la vitesse de combat. Les réglages ×1 à ×4 raccourcissent les textes et certains délais. Les commandes et la musique gardent leur cadence. Les animations d’attaque se désactivent séparément. Pense à enregistrer tes réglages.
 
-[Les quatre règlements](COMPETITION_RULES.md) · [Les locations et les objets](RENTAL_SYSTEM.md) · [Retour au projet](README.md)
+[Les quatre règlements](COMPETITION_RULES.md) · [Les locations et les objets](RENTAL_SYSTEM.md) · [Retour au projet](../README.md)

@@ -1,6 +1,6 @@
 # Règlements et progression
 
-Les [tables des coupes](data/cups.json) définissent les niveaux et les plafonds. Les [critères d’admission](data/eligibility.json) sont communs aux deux camps. Les seuils retenus à titre d’hypothèses sont détaillés dans [les décisions](DECISIONS.md).
+Les [tables des coupes](../game/data/ebt/source/cups.json) définissent les niveaux et les plafonds. Les [critères d’admission](../game/data/ebt/source/eligibility.json) sont communs aux deux camps. Les seuils retenus à titre d’hypothèses sont détaillés dans [les décisions](DECISIONS.md).
 
 | Coupe | Niveau | Somme des trois | Divisions | Combats par parcours | Espèces admises |
 |---|---:|---:|---:|---:|---|
@@ -45,7 +45,7 @@ Un même résultat ne peut être compté qu’une fois. Le nul donne droit à un
 
 ## Déblocages
 
-Le [calendrier](pokeemerald/src/ebt/schedule.c) fixe l’ordre des rencontres. Les quatre coupes sont ouvertes au départ. Dans Alizé et Zénith, remporter un titre ouvre la division suivante de la même coupe.
+Le [calendrier](../game/src/ebt/schedule.c) fixe l’ordre des rencontres. Les quatre coupes sont ouvertes au départ. Dans Alizé et Zénith, remporter un titre ouvre la division suivante de la même coupe.
 
 On peut aborder les huit étages de la Tour dans l’ordre choisi. Les étages 1 à 4 suivent le règlement intermédiaire et les étages 5 à 8 le règlement suprême. Chacun verrouille les six et leurs objets pour quatre rencontres. Les huit insignes ouvrent la Haute Ligue, une série de cinq duels au niveau 100. Les dix titres de coupe, les huit insignes et la Haute Ligue du même parcours ouvrent le Crochet d’or au pavillon Séviper. Le duel final accepte une nouvelle équipe. Seules les coupes accordent des crédits.
 

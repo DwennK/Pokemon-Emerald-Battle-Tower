@@ -2,7 +2,7 @@
 
 ## Deux parties complètes sur la version jouable
 
-Le 14 décembre 2026, le pilote a remporté les **40 titres dans chacune des deux langues** sur la même [ROM](pokeemerald/emerald_battle_tower.gba), SHA-256 `0c453ba6aa0c33c49b4a5474f44733f804164abfd18c60c90a27d35ae50e4fb6`. Chaque partie démarre avec une Flash vierge. Le pilote crée un profil avec les boutons de la GBA et rejoint à pied le stade, la Tour et le pavillon Séviper. À chaque titre, il sauvegarde par le jeu et redémarre à froid sur la sauvegarde qu’il vient de créer.
+Le 14 décembre 2026, le pilote a remporté les **40 titres dans chacune des deux langues** sur la même [ROM](../dist/emerald_battle_tower.gba), SHA-256 `0c453ba6aa0c33c49b4a5474f44733f804164abfd18c60c90a27d35ae50e4fb6`. Chaque partie démarre avec une Flash vierge. Le pilote crée un profil avec les boutons de la GBA et rejoint à pied le stade, la Tour et le pavillon Séviper. À chaque titre, il sauvegarde par le jeu et redémarre à froid sur la sauvegarde qu’il vient de créer.
 
 | Mesure | Soleil FR | Lune FR | Soleil EN | Lune EN |
 |---|---:|---:|---:|---:|
@@ -18,7 +18,7 @@ Le 14 décembre 2026, le pilote a remporté les **40 titres dans chacune des deu
 | Tours de combat | 1 883 | 2 056 | 1 212 | 2 002 |
 | Images GBA | 2 236 138 | 2 328 402 | 1 183 485 | 1 977 027 |
 
-Le [rapport français](.local/qualification/qualification.json) couvre 554 combats en 3 939 tours, avec les animations désactivées et la vitesse ×1. Le [rapport anglais](.local/qualification-en/qualification.json) couvre 456 combats en 3 214 tours, avec l’autre personnage, un nom de sept lettres, les animations, le son stéréo et la vitesse ×4. Les historiques et les totaux des deux profils sont indépendants.
+Le [rapport français](../.local/qualification/qualification.json) couvre 554 combats en 3 939 tours, avec les animations désactivées et la vitesse ×1. Le [rapport anglais](../.local/qualification-en/qualification.json) couvre 456 combats en 3 214 tours, avec l’autre personnage, un nom de sept lettres, les animations, le son stéréo et la vitesse ×4. Les historiques et les totaux des deux profils sont indépendants.
 
 À la cadence de la GBA, ces séquences correspondent à environ **21 h 14** pour le profil français et **14 h 42** pour le profil anglais. Ces durées incluent les déplacements, les menus, les délais du pilote et les redémarrages. Elles ne prédisent pas le temps de jeu d’une personne.
 
@@ -59,11 +59,11 @@ Sur les deux profils, Zénith III de Lune a demandé le plus de combats. Il en a
 
 ### Relecture et contrôle des sauvegardes
 
-Chaque partie a été rejouée à partir des seules commandes enregistrées, dans un nouveau cœur mGBA par épreuve. Les contrôles retrouvent les graines, les trios actifs, les résultats et les 131 072 octets de Flash après chaque titre. Les éventuels 16 octets d’horloge ajoutés par l’émulateur ne font pas partie de la Flash. Le [vérificateur indépendant](tools/tests/qualify.py) recalcule les crédits et les compteurs depuis les journaux. Il vérifie les secteurs, la copie de la banque précédente, le CRC du supplément, les empreintes des journaux et les 40 fiches de palmarès des deux parcours. Les compositions, les graines et les commandes restent privées.
+Chaque partie a été rejouée à partir des seules commandes enregistrées, dans un nouveau cœur mGBA par épreuve. Les contrôles retrouvent les graines, les trios actifs, les résultats et les 131 072 octets de Flash après chaque titre. Les éventuels 16 octets d’horloge ajoutés par l’émulateur ne font pas partie de la Flash. Le [vérificateur indépendant](../tests/qualify.py) recalcule les crédits et les compteurs depuis les journaux. Il vérifie les secteurs, la copie de la banque précédente, le CRC du supplément, les empreintes des journaux et les 40 fiches de palmarès des deux parcours. Les compositions, les graines et les commandes restent privées.
 
 ### Difficulté de Lune
 
-Les [données des adversaires](data/encounters.txt) décrivent 118 dresseurs et 236 compositions. Chaque dresseur garde son identité et remplace ses six espèces pour la revanche. Les 708 places de chaque parcours sont équipées. Les douze styles tactiques sont présents dans les deux parcours. 53 dresseurs changent de style.
+Les [données des adversaires](../game/data/ebt/source/encounters.txt) décrivent 118 dresseurs et 236 compositions. Chaque dresseur garde son identité et remplace ses six espèces pour la revanche. Les 708 places de chaque parcours sont équipées. Les douze styles tactiques sont présents dans les deux parcours. 53 dresseurs changent de style.
 
 | Niveau de l’IA | Soleil | Lune |
 |---|---:|---:|
@@ -79,13 +79,13 @@ Sur Lune, 97 dresseurs progressent d’un niveau, 14 de deux et un de trois. Les
 
 ## Résultats de phase 9
 
-La ROM privée porte l’empreinte SHA-256 `9d8fc2a617c8783665764eaae77e1200877630397cb9d8f5dbeecd3cba3df12f`. Le [dossier local](.local/p9-trip/) contient la ROM, les symboles, le pilote mGBA, 40 journaux de série, les paramètres, les graines et les sauvegardes correspondantes. Les outils privés `campaign.py`, `expedition.py` et `audit_campaign.py` lancent, enregistrent et relisent la partie. La relecture part d’une Flash vierge puis utilise les 128 Kio effectivement écrits après chaque titre. Les 16 octets éventuels d’horloge de l’émulateur sont externes à la cartouche.
+La ROM privée porte l’empreinte SHA-256 `9d8fc2a617c8783665764eaae77e1200877630397cb9d8f5dbeecd3cba3df12f`. Le [dossier local](../.local/p9-trip/) contient la ROM, les symboles, le pilote mGBA, 40 journaux de série, les paramètres, les graines et les sauvegardes correspondantes. Les outils privés `campaign.py`, `expedition.py` et `audit_campaign.py` lancent, enregistrent et relisent la partie. La relecture part d’une Flash vierge puis utilise les 128 Kio effectivement écrits après chaque titre. Les 16 octets éventuels d’horloge de l’émulateur sont externes à la cartouche.
 
 La chaîne retenue couvre 236 rencontres distinctes en 539 combats, avec défaites, nouveaux départs et revanches. Les 40 relectures ont retrouvé les mêmes graines, les mêmes résultats et les mêmes 128 Kio de Flash à chaque titre. Le registre compte 134 inscriptions et 3 838 tours. Soleil compte 279 combats et Lune 260. La chaîne prend 4 187 660 trames, temps des commandes automatisées compris. Les équipes sont verrouillées par tableau de huit, groupe de quatre, Haute Ligue de cinq ou duel final. Aucune sauvegarde préparée pour ouvrir un menu ne sert de preuve de victoire.
 
-Le [décompte de phase 9](.local/p9-trip/final-tally.json) distingue aussi les 20 lots exploratoires écartés. Ils comprennent 157 inscriptions terminées, 439 combats résolus et 3 579 tours supplémentaires. Deux erreurs techniques y sont signalées. Aucun combat inachevé n’est compté comme une défaite.
+Le [décompte de phase 9](../.local/p9-trip/final-tally.json) distingue aussi les 20 lots exploratoires écartés. Ils comprennent 157 inscriptions terminées, 439 combats résolus et 3 579 tours supplémentaires. Deux erreurs techniques y sont signalées. Aucun combat inachevé n’est compté comme une défaite.
 
-Pendant la phase 10, une [première partie en français](.local/release/qualification.json) a demandé 406 combats. Cette mesure précède l’optimisation du choix du personnage. Les résultats de la version jouable sont séparés, car une différence de cadence peut changer les tirages du moteur.
+Pendant la phase 10, une [première partie en français](../.local/release/qualification.json) a demandé 406 combats. Cette mesure précède l’optimisation du choix du personnage. Les résultats de la version jouable sont séparés, car une différence de cadence peut changer les tirages du moteur.
 
 ### Comparaison des pilotes
 
@@ -102,7 +102,7 @@ Pendant la phase 10, une [première partie en français](.local/release/qualific
 | Crédits obtenus / dépensés | 90 / 0 | 202 / 54 |
 | Proportion et intervalle de Wilson à 95 % | 58,1 % [53,1 – 62,9] | 45,4 % [36,3 – 54,8] |
 
-Le [premier banc](.local/p9-scan/statistics.json) croise 16 étapes, deux équipes, quatre décalages et trois politiques. Le [second](.local/p9-complete/statistics.json) croise six étapes, deux équipes, trois décalages et trois politiques. Il inclut les deux premières coupes, le haut niveau, la tour et les deux duels finaux. Les intervalles sont descriptifs. Les stratégies partagent les mêmes départs dans 128 et 36 groupes appariés, ce qui rend les observations dépendantes. Huit dépassements de délai du premier banc ont fait l’objet d’une correction du pilote et d’une reprise des mêmes paramètres. Aucun cas indéterminé ne subsiste dans ces tableaux.
+Le [premier banc](../.local/p9-scan/statistics.json) croise 16 étapes, deux équipes, quatre décalages et trois politiques. Le [second](../.local/p9-complete/statistics.json) croise six étapes, deux équipes, trois décalages et trois politiques. Il inclut les deux premières coupes, le haut niveau, la tour et les deux duels finaux. Les intervalles sont descriptifs. Les stratégies partagent les mêmes départs dans 128 et 36 groupes appariés, ce qui rend les observations dépendantes. Huit dépassements de délai du premier banc ont fait l’objet d’une correction du pilote et d’une reprise des mêmes paramètres. Aucun cas indéterminé ne subsiste dans ces tableaux.
 
 Les politiques divergent sur 12 des 128 départs puis 4 des 36. Le même couple équipe et politique change d’issue selon la graine dans 30 puis 17 cas. Sur les séries entières, deux des douze couples équipe et étape sont invaincus et trois restent sans victoire. Sur les seules ouvertures, ces effectifs passent à douze et sept sur trente-deux. Cette différence justifie de tester une série jusqu’à son terme. Une équipe dominante dans un échantillon local ne prouve aucune domination générale. Les membres absents des trios sur chaque banc restent répertoriés dans les journaux. Le contrôle indépendant en C trouve pour chacune des 1 109 configurations une inscription légale et une place en tête de trio. Il ne mesure pas sa valeur tactique.
 

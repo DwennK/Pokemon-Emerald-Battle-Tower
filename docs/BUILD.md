@@ -1,17 +1,21 @@
 # Compiler Emerald Battle Tower sur Mac
 
-**14 décembre 2026.** Lancer les commandes à la racine du projet, dans le dossier qui contient `pokeemerald/`. Le chemin peut contenir des espaces. La chaîne de compilation fonctionne hors ligne une fois les dépendances installées.
+**14 décembre 2026.** Lancer les commandes à la racine du projet, dans le dossier qui contient `Makefile`, `game/`, `tools/` et `tests/`. Le chemin peut contenir des espaces. La chaîne de compilation fonctionne hors ligne une fois les dépendances installées.
 
 ## Construire et jouer
 
 ```sh
 make -j6 game
-shasum -a 256 pokeemerald/emerald_battle_tower.gba
+shasum -a 256 dist/emerald_battle_tower.gba
 ```
 
-Ouvrir [emerald_battle_tower.gba](pokeemerald/emerald_battle_tower.gba) dans mGBA. La cartouche fait **32 Mio** après remplissage. L’ELF et le fichier MAP servent au développement. La ROM se suffit à elle-même pour jouer. La Flash de 128 Kio porte son propre nom. Ne pas réutiliser la sauvegarde du jeu historique. Voir le [guide](GUIDE.md).
+Ouvrir [emerald_battle_tower.gba](../dist/emerald_battle_tower.gba) dans mGBA. La cartouche fait **32 Mio** après remplissage. L’ELF et le fichier MAP servent au développement. La ROM se suffit à elle-même pour jouer. La Flash de 128 Kio porte son propre nom. Ne pas réutiliser la sauvegarde du jeu historique. Voir le [guide](GUIDE.md).
 
-`make game` exécute d’abord `make check`. Celui-ci génère les données de location et de rencontre, les textes bilingues, les insignes, les panoramas et les illustrations de compétition. Il lance les tests Python et C et vérifie les contrats de taille avec agbcc et l’assembleur ARM. Le Makefile de la base compile ensuite le jeu.
+`make game` exécute d’abord `make check`. Celui-ci génère les données de location et de rencontre, les textes bilingues, les insignes, les panoramas et les illustrations de compétition. Il lance les tests Python et C et vérifie les contrats de taille avec agbcc et l’assembleur ARM. Le Makefile de `game/` compile ensuite le jeu dans `game/build/`. La racine copie la ROM terminée dans `dist/`. L’ELF et le fichier MAP restent dans `game/build/`. Seuls les contrôles historiques ont besoin de `pokeemerald/`.
+
+## Compiler uniquement le dossier du jeu
+
+Pour recompiler les données déjà générées, il suffit de disposer de [game/](../game/), de sa chaîne agbcc et des outils système. Lancer `make -j6` depuis ce dossier. La ROM est alors dans `game/build/`. Ce chemin a été vérifié sur les fichiers Git seuls avec le même résultat. Utiliser le Makefile racine pour régénérer les tables, exécuter les tests et produire `dist/`.
 
 ## Vérification de la version jouable
 
@@ -19,20 +23,21 @@ Ouvrir [emerald_battle_tower.gba](pokeemerald/emerald_battle_tower.gba) dans mGB
 python3 tools/rebuild.py
 ```
 
-Le [contrôle de reconstruction](tools/rebuild.py) copie les sources du dossier de travail recensées par Git, y compris les nouveaux fichiers non ignorés, et l’installation locale d’agbcc dans un dossier temporaire vide. Il reconstruit le jeu, régénère le littoral, contrôle les données produites puis recompile. Il vérifie l’en-tête GBA, sa somme de contrôle, le titre, le pilote Flash 1 Mbit et la présence de chaque banque graphique de l’île en un exemplaire. Il compare les 33 554 432 octets de chacune des deux ROM avec le binaire de travail. Il retire ensuite son propre dossier.
+Le [contrôle de reconstruction](../tools/rebuild.py) copie le Makefile racine et les entrées de `game/`, `tests/` et `tools/` recensées par Git, y compris les nouveaux fichiers non ignorés, et l’installation locale d’agbcc dans un dossier temporaire vide. Il reconstruit le jeu, régénère le littoral, contrôle les données produites puis recompile. Il vérifie l’en-tête GBA, sa somme de contrôle, le titre, le pilote Flash 1 Mbit et la présence de chaque banque graphique de l’île en un exemplaire. Il compare les 33 554 432 octets de chacune des deux ROM avec le binaire de travail. Il retire ensuite son propre dossier.
 
-Le 14 décembre, le contrôle a copié 11 735 fichiers de travail ainsi que l’installation locale d’agbcc. Les deux constructions ont produit le même SHA-256 `0c453ba6aa0c33c49b4a5474f44733f804164abfd18c60c90a27d35ae50e4fb6`. Le journal privé est dans `.local/qualification-clean.log`. La compilation complète retrouve les quatre avertissements historiques détaillés plus bas. La seconde liaison réémet celui du segment RWX. Aucun avertissement supplémentaire lié à EBT.
+Le 14 décembre après séparation, le contrôle a copié 11 684 entrées de compilation et de test avec agbcc. Le journal privé se trouve dans `.local/separation/isolated.log`. Les deux constructions ont produit le même SHA-256 `0c453ba6aa0c33c49b4a5474f44733f804164abfd18c60c90a27d35ae50e4fb6`. La compilation complète retrouve les quatre avertissements historiques détaillés plus bas. La seconde liaison réémet celui du segment RWX. Aucun avertissement supplémentaire lié à EBT.
 
-Les deux listes d’empreintes locales permettent de vérifier les sources de cette version ainsi que les principaux fichiers de preuve, les pilotes et les binaires. À lancer depuis la racine du projet. Une modification ultérieure d’un document, d’un test ou d’un fichier généré apparaîtra aussi dans le contrôle.
+Avec mGBA installé, `make isolated-test` ajoute un démarrage, deux sauvegardes, une reprise et les issues de combat dans le dossier temporaire sans référence. Pour vérifier uniquement les fichiers originaux, lancer `make reference-check` depuis la racine du dépôt Git. Cette commande compare les chemins et les octets des 11 560 fichiers au manifeste d’origine. Elle fonctionne sans ROM historique.
+
+Les manifestes de `.local/qualification/` utilisent les chemins du projet avant séparation. Le manifeste privé `.local/separation/proofs.sha256` conserve les 448 empreintes des preuves et pointe vers leurs emplacements actuels. Depuis la racine du poste de qualification, vérifier ces fichiers avec
 
 ```sh
-shasum -a 256 --check --quiet --strict .local/qualification/sources.sha256
-shasum -a 256 --check --quiet --strict .local/qualification/proofs.sha256
+shasum -a 256 --check --quiet --strict .local/separation/proofs.sha256
 ```
 
 ## Régénérer le décor
 
-- Après un premier `make -j6 game`, `make coast` compile [le générateur de l’île](tools/coast/island.c) en C11 puis lance [le générateur de cartes](tools/island.py). Il utilise les fichiers 4 bpp préparés par la base. Les banques graphiques et les deux cartes extérieures sont livrées avec les sources.
+- Après un premier `make -j6 game`, `make coast` compile [le générateur de l’île](../tools/coast/island.c) en C11 puis lance [le générateur de cartes](../tools/island.py). Il utilise les fichiers 4 bpp préparés par la base. Les banques graphiques et les deux cartes extérieures sont livrées avec les sources.
 - `make atlas` décode les banques compilées de l’île dans `build/atlas/sun.png` et `build/atlas/moon.png`. Cette commande nécessite FFmpeg. Elle permet de voir les deux parcours en entier, sans les personnages du moteur.
 - `python3 tools/title.py` régénère les illustrations des deux titres. Après une modification des données du jeu, reconstruire la ROM.
 
@@ -85,13 +90,13 @@ Une seconde compilation en répertoire vide à partir des 11 571 entrées de tra
 
 ### Préparer un environnement vierge uniquement
 
-Sur un Mac avec Xcode, Git, Make, Python et Homebrew, installer uniquement les paquets manquants. Les commandes suivantes supposent la même base complète fournie dans `pokeemerald/` et des répertoires d’outils libres. Les versions Homebrew peuvent évoluer. Les [instructions de la base](pokeemerald/INSTALL.md) décrivent également devkitPro. La chaîne vérifiée ici fonctionne sans installation de devkitARM.
+Sur un Mac avec Xcode, Git, Make, Python et Homebrew, installer uniquement les paquets manquants. Les commandes suivantes supposent les sources du jeu dans `game/` et des répertoires d’outils libres. Les versions Homebrew peuvent évoluer. La chaîne vérifiée ici fonctionne sans installation de devkitARM.
 
 ```sh
 brew install arm-none-eabi-gcc arm-none-eabi-binutils libpng cmake ninja ffmpeg
 mkdir -p .local
 git clone https://github.com/pret/agbcc.git .local/agbcc
-(cd .local/agbcc && git checkout --detach da598c1d918402c42c0c0d7128ba14567f3175e9 && ./build.sh && ./install.sh ../../pokeemerald)
+(cd .local/agbcc && git checkout --detach da598c1d918402c42c0c0d7128ba14567f3175e9 && ./build.sh && ./install.sh ../../game)
 git clone --depth=1 --branch 0.10.5 https://github.com/mgba-emu/mgba.git .local/mgba
 git -C .local/mgba rev-parse HEAD
 cmake -G Ninja -S .local/mgba -B .local/lib -DCMAKE_POLICY_VERSION_MINIMUM=3.5 -DCMAKE_BUILD_TYPE=Release -DLIBMGBA_ONLY=ON -DM_CORE_GB=OFF -DM_CORE_GBA=ON -DBUILD_LTO=OFF
@@ -101,11 +106,13 @@ make island-test
 
 ## Reproductibilité et avertissements de phase 1
 
-Avant la compilation, les empreintes des 11 560 entrées locales ont été enregistrées dans `.local/input.sha256`. Pour le second essai, seules ces entrées et `tools/agbcc` ont été copiées dans un dossier vide. `make -j6 compare` dans cette copie et `cmp` entre les deux ROM ont réussi. La copie de travail temporaire a ensuite été supprimée. Les journaux locaux restent disponibles dans `.local/build.log`, `.local/compare.log`, `.local/smoke.log`. La phase 2 a modifié douze entrées. Leurs originaux restent sous `.local/vanilla/` sur ce Mac. Les 11 560 empreintes historiques se vérifient en prenant ces originaux pour les douze fichiers modifiés.
+Avant la compilation, les empreintes des 11 560 entrées locales ont été enregistrées dans `.local/input.sha256`. Pour le second essai, seules ces entrées et `tools/agbcc` ont été copiées dans un dossier vide. `make -j6 compare` dans cette copie et `cmp` entre les deux ROM ont réussi. La copie de travail temporaire a ensuite été supprimée. Les journaux locaux restent disponibles dans `.local/build.log`, `.local/compare.log`, `.local/smoke.log`. La phase 2 a modifié douze entrées. Leurs originaux restent sous `.local/vanilla/` sur ce Mac. Depuis la séparation, `make reference-check` vérifie directement le dossier restauré.
 
 Quatre avertissements sur la première compilation du jeu. Deux déclarations de littéraux dépréciées dans `nlohmann/json.hpp` des outils hôtes, un argument assembleur inutilisé dans `shake_mon_or_platform` et un segment ELF RWX. L’empreinte de la ROM est conforme. Les compilations des dépendances ont aussi leurs propres avertissements, notamment sur l’ancien C d’agbcc et la cible macOS de libmgba. Voir `.local/agbcc.log` et `.local/cmake.log`. La cible `modern` n’a pas été exécutée.
 
-## Deux contrôles distincts
+## Archives des contrôles de la référence
+
+Les commandes suivantes décrivent le témoin historique. Utiliser une copie de travail isolée pour toute reconstruction de ce témoin.
 
 | Voie | Commandes depuis une base compatible | Preuve recherchée |
 |---|---|---|

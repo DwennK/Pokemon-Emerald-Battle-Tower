@@ -2,6 +2,12 @@
 
 **Phases 0 à 10 terminées et vérifiées sous mGBA.** [Version jouable et limites](PROGRESS.md) · [Guide](GUIDE.md) · [Résultats des tests](TESTING.md). Chaque étape ci-dessous décrit le critère de passage à la suivante.
 
+## Après la phase 10 · Séparation des sources
+
+- [x] Conserver dans `pokeemerald/` les 11 560 entrées originales vérifiées par empreinte.
+- [x] Isoler le moteur et les données dans `game/`, les outils dans `tools/`, les tests dans `tests/` et la documentation dans `docs/`.
+- [x] Recompiler sans la référence, comparer les octets, régénérer les rives et vérifier les parcours de base dans mGBA.
+
 ## Phase 0 · Audit
 
 - [x] Vérifier le périmètre et identifier la révision de référence.
@@ -87,7 +93,7 @@
 
 ### Refonte de l’île
 
-- [x] Réaliser la [refonte tropicale validée et ses cinq nouveaux repères](docs/island/TODO.md) en préservant le pavillon Séviper et son accès à pied. Suivre les maquettes [Soleil](docs/island/soleil.png) et [Lune](docs/island/lune.png).
+- [x] Réaliser la [refonte tropicale validée et ses cinq nouveaux repères](island/TODO.md) en préservant le pavillon Séviper et son accès à pied. Suivre les maquettes [Soleil](island/soleil.png) et [Lune](island/lune.png).
 
 ### Qualification finale
 
@@ -95,4 +101,4 @@
 - [x] Qualifier vitesses natives, animations indépendantes, durée réelle par segment, mémoire et cadence.
 - [x] Rejouer l’ensemble des tests, examiner chaque écran FR/EN et revalider les témoins après toute modification de comportement.
 
-**Résultat du 14 décembre 2026.** [ROM locale](pokeemerald/emerald_battle_tower.gba) reconstruite à l’identique dans un dossier vierge. Les deux [parties complètes](BALANCING.md) ont été reproduites depuis une Flash vierge. Les 80 contrôles des titres et les 1 010 combats concordent. Les [essais](TESTING.md) couvrent les écrans et parcours décrits en français et en anglais. Les tests ne couvrent pas toutes les combinaisons de capacités et d’effets du moteur. Aucun test sur cartouche physique ni évaluation humaine complète du mixage ou de la difficulté. La publication reste soumise à autorisation séparée.
+**Résultat du 14 décembre 2026.** [ROM locale](../dist/emerald_battle_tower.gba) reconstruite à l’identique dans un dossier vierge. Les deux [parties complètes](BALANCING.md) ont été reproduites depuis une Flash vierge. Les 80 contrôles des titres et les 1 010 combats concordent. Les [essais](TESTING.md) couvrent les écrans et parcours décrits en français et en anglais. Les tests ne couvrent pas toutes les combinaisons de capacités et d’effets du moteur. Aucun test sur cartouche physique ni évaluation humaine complète du mixage ou de la difficulté. La publication reste soumise à autorisation séparée.

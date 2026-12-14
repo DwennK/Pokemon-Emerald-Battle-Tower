@@ -1,6 +1,6 @@
 # Emerald Battle Tower · Cahier des charges
 
-**Version de cadrage du 14 décembre 2026.** Ce document décrit le jeu cible. Le [brief intégral](PROMPT/EMERALD_BATTLE_TOWER.md) conserve toutes les exigences d’origine. Les choix de réalisation sont consignés dans [DECISIONS](DECISIONS.md). Voir [la progression](PROGRESS.md) pour le périmètre jouable.
+**Version de cadrage du 14 décembre 2026.** Ce document décrit le jeu cible. Le [brief intégral](../PROMPT/EMERALD_BATTLE_TOWER.md) conserve toutes les exigences d’origine. Les choix de réalisation sont consignés dans [DECISIONS](DECISIONS.md). Voir [la progression](PROGRESS.md) pour le périmètre jouable.
 
 ## Promesse
 

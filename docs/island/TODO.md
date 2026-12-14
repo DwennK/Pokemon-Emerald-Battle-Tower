@@ -1,6 +1,6 @@
 # TODO · Refonte de l’île des compétitions
 
-**Direction validée et intégrée le 14 décembre 2026 en [phase 10](../../ROADMAP.md#refonte-de-lîle).**
+**Direction validée et intégrée le 14 décembre 2026 en [phase 10](../ROADMAP.md#refonte-de-lîle).**
 
 Le joueur descend du ferry Wailord dans une baie au sud. Depuis le quai, il voit la fontaine Milobellus et rejoint rapidement le stade. À l’ouest, un petit pont mène au jardin de Séviper. À l’est, la rivière sépare la place de la tour et du dojo. Les deux parcours partagent les mêmes chemins.
 
@@ -39,8 +39,8 @@ Ces maquettes ImageGen servent de références pour dessiner les tuiles, les spr
 
 ## Contrôle sur la cartouche émulée
 
-[Plan du jeu de jour](../guide/carte-soleil.png) · [Plan du jeu de nuit](../guide/carte-lune.png) · [Guide illustré](../../GUIDE.md)
+[Plan du jeu de jour](../guide/carte-soleil.png) · [Plan du jeu de nuit](../guide/carte-lune.png) · [Guide illustré](../GUIDE.md)
 
 Les images ci-dessus restent les maquettes. Les scènes du jeu sont dessinées et assemblées par le [compilateur de tuiles](../../tools/coast/island.c). Le rendu des deux rives couvre 105 × 56 cases. Les deux banques de graphismes n’occupent que les 13 premières palettes de terrain. Un tampon de 240 cases suit la caméra et les portes conservent leurs emplacements graphiques.
 
-Le [contrôle des promenades](../../tools/tests/coast.py) rejoue le parcours par boutons. Les quatre combinaisons de langue et d’éclairage totalisent 88 arrêts, 192 dialogues et 28 allers-retours par les portes. À chacun des arrêts, les tuiles et les couleurs ont été comparées aux banques, avec 96 mises à jour sur 96 images observées. Les deux anciennes sauvegardes de rive sont chargées en copie, puis sauvées et rouvertes. Un identifiant de carte plus récent que le jeu est refusé sans écriture. Voir les [commandes de vérification](../../TESTING.md).
+Le [contrôle des promenades](../../tests/coast.py) rejoue le parcours par boutons. Les quatre combinaisons de langue et d’éclairage totalisent 88 arrêts, 192 dialogues et 28 allers-retours par les portes. À chacun des arrêts, les tuiles et les couleurs ont été comparées aux banques, avec 96 mises à jour sur 96 images observées. Les deux anciennes sauvegardes de rive sont chargées en copie, puis sauvées et rouvertes. Un identifiant de carte plus récent que le jeu est refusé sans écriture. Voir les [commandes de vérification](../TESTING.md).

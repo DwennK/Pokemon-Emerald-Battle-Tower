@@ -2,9 +2,9 @@
 
 ## Source de vérité
 
-Le joueur dispose immédiatement des [386 espèces](data/rentals.txt), sous réserve du règlement de l’épreuve. Le [compilateur](tools/catalog.py) prépare 1 109 configurations immuables. Il applique l’un des quinze profils de nature et d’efforts, la personnalité, le coût de niveau et les valeurs individuelles. Une même espèce garde son jeu de capacités et son talent. Les niveaux suivent les quatre règlements.
+Le joueur dispose immédiatement des [386 espèces](../game/data/ebt/source/rentals.txt), sous réserve du règlement de l’épreuve. Le [compilateur](../tools/catalog.py) prépare 1 109 configurations immuables. Il applique l’un des quinze profils de nature et d’efforts, la personnalité, le coût de niveau et les valeurs individuelles. Une même espèce garde son jeu de capacités et son talent. Les niveaux suivent les quatre règlements.
 
-Parmi les 386 espèces, 377 ont quatre capacités. Quatre espèces en ont trois, deux en ont deux et trois en ont une. Ces neuf exceptions utilisent toutes les capacités distinctes des tables autorisées. Les places restantes sont vides avec zéro PP. Le jeu ne fabrique aucune capacité supplémentaire. L’amitié vaut 255 et aucun PP Plus n’est appliqué. Les [60 objets](data/equipment.txt) sont disponibles dans le centre de sélection. Un emplacement sans objet ne compte pas comme doublon.
+Parmi les 386 espèces, 377 ont quatre capacités. Quatre espèces en ont trois, deux en ont deux et trois en ont une. Ces neuf exceptions utilisent toutes les capacités distinctes des tables autorisées. Les places restantes sont vides avec zéro PP. Le jeu ne fabrique aucune capacité supplémentaire. L’amitié vaut 255 et aucun PP Plus n’est appliqué. Les [60 objets](../game/data/ebt/source/equipment.txt) sont disponibles dans le centre de sélection. Un emplacement sans objet ne compte pas comme doublon.
 
 Le banc de location compare les 1 109 configurations aux données déchiffrées dans le moteur, y compris les valeurs calculées et les variantes à moins de quatre capacités. Un test indépendant recherche un trio légal avec chaque configuration en première position.
 

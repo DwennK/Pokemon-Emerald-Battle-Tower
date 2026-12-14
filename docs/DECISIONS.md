@@ -1,6 +1,6 @@
 # Registre des décisions
 
-**14 décembre 2026 · Phases 1 à 10.** Architecture du [projet](PROMPT/EMERALD_BATTLE_TOWER.md) approuvée. Les arbitrages de gameplay restent classés par échéance.
+**14 décembre 2026 · Phases 1 à 10.** Architecture du [projet](../PROMPT/EMERALD_BATTLE_TOWER.md) approuvée. Les arbitrages de gameplay restent classés par échéance.
 
 ## Décisions acquises
 
@@ -14,13 +14,13 @@
 | D06 | IA loyale, difficulté fixe par profil, tentatives de coupe gagnées sans K.O. | Aucun accès aux choix privés, aucun ajustement caché |
 | D07 | FR et EN complets, vitesse ×1 à ×4, animation indépendante | Mesures de longueur, cadence, audio et parité moteur |
 | D08 | Audit de phase 0 terminé, architecture GBA validée par le propriétaire | Phase 1 autorisée et réalisée localement |
-| D09 | Utiliser directement le dossier complet `./pokeemerald/` fourni par le propriétaire | Conserver le code et toutes les ressources. Aucun second clone ni ROM de diagnostic. |
+| D09 | Décision initiale remplacée par D22. Utiliser directement le dossier complet `./pokeemerald/` fourni par le propriétaire | Conserver le code et toutes les ressources. Aucun second clone ni ROM de diagnostic. |
 | D10 | Utiliser agbcc pour le témoin et contrôler les modules de compétition séparément | Deux ROM identiques et essai mGBA reproductible. Conserver cette référence pour les comparaisons. |
 
 - **D11 · 14 décembre 2026.** Le propriétaire demande de conserver le bâtiment Séviper. Le jardin et le bâtiment proviennent des blocs fournis. Le pavillon est accessible à l’ouest. Le hall abrite les conseils et le défi final du Crochet d’or.
 - **D12 · 14 décembre 2026.** La ROM de travail a un nom distinct pour isoler sa sauvegarde. La version 1 du profil utilise la zone réservée du bloc 2. Une sauvegarde partielle, inconnue ou endommagée bloque l’écriture. La restauration d’une autre génération reste un chantier de phase 6.
 - **D13 · 14 décembre 2026.** Quatre intérieurs réutilisent des plans fournis avec leurs propres événements EBT. Le stade et le centre présentent les futurs services. Aucun lancement de compétition avant les phases suivantes.
-- **D14 · 14 décembre 2026.** Le propriétaire valide les [deux maquettes de l’île](docs/island/TODO.md) pour la phase 10. Conserver le pavillon Séviper de D11. Intégrer le ferry Wailord, le bar Ludicolo, la fontaine Milobellus, le dojo Hariyama et le phare Pharamp sur une île aux côtes irrégulières. Garder la même géographie pour Soleil et Lune.
+- **D14 · 14 décembre 2026.** Le propriétaire valide les [deux maquettes de l’île](island/TODO.md) pour la phase 10. Conserver le pavillon Séviper de D11. Intégrer le ferry Wailord, le bar Ludicolo, la fontaine Milobellus, le dojo Hariyama et le phare Pharamp sur une île aux côtes irrégulières. Garder la même géographie pour Soleil et Lune.
 
 ## Architecture retenue et compromis
 
@@ -37,7 +37,7 @@
 
 Le propriétaire a demandé de poursuivre les phases jusqu’au jeu complet. Les points suivants sont des choix de conception par défaut, à distinguer de ses décisions explicites.
 
-- Seuils dans `data/eligibility.json`. Bas niveau hors légendaires avec total de base ≤ 460. Petits limités aux formes initiales évolutives ≤ 10 dm et ≤ 200 hg. Intermédiaire hors liste restreinte. Suprême symétrique au niveau 100.
+- Seuils dans `game/data/ebt/source/eligibility.json`. Bas niveau hors légendaires avec total de base ≤ 460. Petits limités aux formes initiales évolutives ≤ 10 dm et ≤ 200 hg. Intermédiaire hors liste restreinte. Suprême symétrique au niveau 100.
 - Les niveaux sont des prix de location. Les capacités sont prises dans les tables de l’espèce ou de ses pré-évolutions, indépendamment du niveau d’apprentissage. Les capacités de reproduction sont vérifiées individuellement. Les rares répertoires de moins de quatre coups distincts gardent des places vides. Gribouille est traité selon sa mécanique. Personnalité, sexe dérivé, nature, IV, EV, talent et origine fixes, amitié 255, sans PP Plus. Les objets spécifiques exigent le bon porteur. Rosée Âme ne fonctionne pas en Frontier et reste exclue.
 - Nul rejoué gratuitement. Abandon de manche traité comme une défaite. Refuser de rejouer clôt la série. Un nouveau calcul déterministe de l’ordre adverse sur les mêmes informations donne le même trio.
 - Les six restent verrouillés par groupe de quatre puis pour les cinq rencontres de la ligue. Défi général séparé. La reprise utilise le dernier point écrit avec succès entre deux combats.
@@ -64,6 +64,10 @@ Le propriétaire a demandé de poursuivre les phases jusqu’au jeu complet. Les
 - **D19** · Le catalogue et la fiche d’équipe en combat utilisent le numéro national pour maintenir le même repère parmi les 386 espèces. L’affichage ne dépend plus de l’activation du Pokédex de l’aventure. Les identifiants internes et les données de sauvegarde ne changent pas.
 - **D20** · Le générateur du littoral s’exécute en C11 sur le poste de développement. Les cartes et les sept banques sont livrées avec le jeu. Python contrôle les chemins et copie les données générées après validation. Les cartes de référence se reconstruisent depuis les banques du jeu.
 - **D21** · Le démarrage partage les fonctions de dessin des guichets. Les deux utilisent une fenêtre de 30 × 20 tuiles. Le dessin par rangées de huit pixels évite les pressions manquées observées pendant le choix du personnage. Voir [les cadences testées](TESTING.md#réactivité-du-démarrage).
+
+## Séparation des sources
+
+- **D22** · Le propriétaire demande de conserver la référence complète dans `pokeemerald/` et de développer le jeu indépendamment dans `game/`. Cette décision remplace D09. Les cartes et plans restent dans `game/data/maps/` et `game/data/layouts/` pour conserver les conventions du moteur. Les deux arbres contiennent des fichiers autonomes. Aucun lien symbolique ni copie depuis la référence pendant la compilation. Le format de sauvegarde et les règles restent inchangés.
 
 ## Application · persistance
 

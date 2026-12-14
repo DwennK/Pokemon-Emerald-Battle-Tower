@@ -2,7 +2,13 @@
 
 **14 décembre 2026 · De la référence à la version jouable**
 
-[Décisions](DECISIONS.md) · [Plan par phase](ROADMAP.md) · [Tests](TESTING.md) · [Dossier de départ](PROMPT/EMERALD_BATTLE_TOWER.md)
+[Décisions](DECISIONS.md) · [Plan par phase](ROADMAP.md) · [Tests](TESTING.md) · [Dossier de départ](../PROMPT/EMERALD_BATTLE_TOWER.md)
+
+## Organisation actuelle
+
+Le [moteur du jeu](../game/) possède ses propres ressources et inclut les définitions de compétition depuis [son dossier d’en-têtes](../game/include/ebt/). Les [règles communes](../game/src/ebt/rules.inc.c) sont compilées par les contrôles C et incluses par `defs.c` pour conserver le même placement dans la ROM. Les [tables sources](../game/data/ebt/source/) alimentent les générateurs hôtes. Les résultats nécessaires au moteur sont versionnés pour permettre une compilation du dossier seul.
+
+La [référence](../pokeemerald/) conserve les fichiers fournis. Les contrôles historiques et la vérification du manifeste la consultent séparément. Voir [D22](DECISIONS.md#séparation-des-sources) et les [commandes](BUILD.md). Les sections d’audit suivantes décrivent le contexte initial.
 
 **Conclusion.** Le point d’intégration le plus prometteur se situe entre la préparation des équipes et `CB2_InitBattle`. Une compétition doit posséder ses six locations et son état indépendamment du moteur. Fournir au moteur deux groupes de trois entièrement reconstruits, puis ne récupérer que le résultat. Cette séparation évite de faire dépendre les règles du tirage de la Tour, du stockage de l’Usine ou de la survie d’un écran en mémoire.
 
@@ -198,30 +204,30 @@ Limites recoupées avec [include/gba/defines.h L26](https://github.com/pret/poke
 
 ### Chemin du combat
 
-Le [démarrage du premier combat](pokeemerald/src/battle_setup.c#L930) affecte `CB2_EndFirstBattle` au rappel de sortie, lance `CB2_InitBattle` et modifie les compteurs d’aventure. Le retour passe par `CB2_ReturnToFieldContinueScriptPlayMapMusic`. Le parcours mGBA confirme les drapeaux `FIRST_BATTLE | IS_MASTER` et le retour effectif après victoire. Le futur adaptateur devra isoler les compteurs et posséder son propre rappel.
+Le [démarrage du premier combat](../pokeemerald/src/battle_setup.c#L930) affecte `CB2_EndFirstBattle` au rappel de sortie, lance `CB2_InitBattle` et modifie les compteurs d’aventure. Le retour passe par `CB2_ReturnToFieldContinueScriptPlayMapMusic`. Le parcours mGBA confirme les drapeaux `FIRST_BATTLE | IS_MASTER` et le retour effectif après victoire. Le futur adaptateur devra isoler les compteurs et posséder son propre rappel.
 
-- [Entrée du moteur](pokeemerald/src/battle_main.c#L588). `MoveSaveBlocks_ResetHeap` déplace les blocs de sauvegarde et réinitialise le tas. Conserver la demande de rencontre par valeur hors du tas.
-- [Contrôleurs](pokeemerald/src/battle_controllers.c#L80). `SetBattlePartyIds` cherche un premier membre valide sur les six positions. [La copie des équipes](pokeemerald/src/recorded_battle.c#L626) lit les six de chaque camp. Vider les deux tableaux avant d’y créer les trois membres retenus dans leur ordre d’entrée.
-- [Enregistrement](pokeemerald/src/recorded_battle.c#L128). `RecordedBattle_SetTrainerInfo` lit la graine, `VAR_FRONTIER_FACILITY` et le symbole. Fournir un contexte cohérent même si le menu d’enregistrement est masqué.
-- [Initialisation de l’IA](pokeemerald/src/battle_controllers.c#L59). La remise à zéro de `gActiveBattler` dépend de `UBFIX`. Rejouer plusieurs rencontres consécutives avant de décider d’une correction. [Les historiques de capacités et talents](pokeemerald/src/battle_main.c#L3260) sont effacés sur changement ou K.O. Définir les informations révélées que l’IA pourra retenir.
+- [Entrée du moteur](../pokeemerald/src/battle_main.c#L588). `MoveSaveBlocks_ResetHeap` déplace les blocs de sauvegarde et réinitialise le tas. Conserver la demande de rencontre par valeur hors du tas.
+- [Contrôleurs](../pokeemerald/src/battle_controllers.c#L80). `SetBattlePartyIds` cherche un premier membre valide sur les six positions. [La copie des équipes](../pokeemerald/src/recorded_battle.c#L626) lit les six de chaque camp. Vider les deux tableaux avant d’y créer les trois membres retenus dans leur ordre d’entrée.
+- [Enregistrement](../pokeemerald/src/recorded_battle.c#L128). `RecordedBattle_SetTrainerInfo` lit la graine, `VAR_FRONTIER_FACILITY` et le symbole. Fournir un contexte cohérent même si le menu d’enregistrement est masqué.
+- [Initialisation de l’IA](../pokeemerald/src/battle_controllers.c#L59). La remise à zéro de `gActiveBattler` dépend de `UBFIX`. Rejouer plusieurs rencontres consécutives avant de décider d’une correction. [Les historiques de capacités et talents](../pokeemerald/src/battle_main.c#L3260) sont effacés sur changement ou K.O. Définir les informations révélées que l’IA pourra retenir.
 
 ### Contrats compilés
 
-[Les en-têtes EBT](include/ebt/) séparent équipe verrouillée, aperçu public, sélection privée et demande de combat. [Le contrôle ARM](tools/tests/layout.c) vérifie notamment 4 octets par emplacement, 24 par équipe, 40 par état de série, 36 par demande et 8 par résultat. Ces tailles en RAM ne définissent pas un format de sauvegarde.
+[Les en-têtes EBT](../game/include/ebt/) séparent équipe verrouillée, aperçu public, sélection privée et demande de combat. [Le contrôle ARM](../tests/layout.c) vérifie notamment 4 octets par emplacement, 24 par équipe, 40 par état de série, 36 par demande et 8 par résultat. Ces tailles en RAM ne définissent pas un format de sauvegarde.
 
-[Le générateur](tools/generate.py) vérifie la version, les clés, les identifiants et les bornes, puis ordonne les règlements par identifiant. Les libellés de travail utilisent UTF-8 côté outils. La conversion via la table de caractères du jeu et les mesures de largeur précéderont leur affichage. Les seuils de la catégorie petites créatures restent ouverts.
+[Le générateur](../tools/generate.py) vérifie la version, les clés, les identifiants et les bornes, puis ordonne les règlements par identifiant. Les libellés de travail utilisent UTF-8 côté outils. La conversion via la table de caractères du jeu et les mesures de largeur précéderont leur affichage. Les seuils de la catégorie petites créatures restent ouverts.
 
 ## 11. Île et profil historiques de phase 2
 
-- [Entrée du jeu](pokeemerald/src/main.c) → [CB2_EbtBoot](pokeemerald/src/ebt.c). Après initialisation matérielle, contrôle Flash puis introduction courte. Fenêtre de 30 × 20 tuiles, fond de titre natif 4 bpp, portraits fournis et clavier de sept caractères. La session met à jour le marqueur du profil en RAM. Seul le choix explicite de sauvegarde écrit les secteurs.
-- [Nouvelle partie](pokeemerald/src/new_game.c) → [CB2_NewGame](pokeemerald/src/overworld.c). Le départ et le rappel du camion sont remplacés. Position initiale (26, 31) sur une carte de 53 × 36 blocs. Groupe dédié `gMapGroup_Ebt` sans connexion d’aventure. Les sorties des quatre halls reviennent sur la place ou dans le jardin de Séviper. Les interactions de terrain sont limitées aux événements explicites sur les cartes EBT.
-- [Scripts locaux](pokeemerald/data/maps/EbtIsland/scripts.inc). Le menu START et la réception ouvrent la même tâche. Les préférences sonores et d’animation utilisent les champs du moteur d’origine. Le changement de langue est immédiat. La cadence des combats se traitera avec le moteur.
-- [Validation Flash](pokeemerald/src/save.c). Les quatre octets de signature à l’offset 0x90 du bloc 2 sont suivis de la version et de la langue. Les deux derniers octets restent réservés. Validation de chaque copie non vide avant le lecteur natif, avec contrôles des identifiants, de la génération, des sommes, du profil et de la carte. Seuls les octets effacés à 0xFF constituent une mémoire vierge. Une copie incomplète bloque actuellement le chargement, même si sa voisine est valide. Le protocole de récupération de la section 6 reste à réaliser.
+- [Entrée du jeu](../game/src/main.c) → [CB2_EbtBoot](../game/src/ebt.c). Après initialisation matérielle, contrôle Flash puis introduction courte. Fenêtre de 30 × 20 tuiles, fond de titre natif 4 bpp, portraits fournis et clavier de sept caractères. La session met à jour le marqueur du profil en RAM. Seul le choix explicite de sauvegarde écrit les secteurs.
+- [Nouvelle partie](../game/src/new_game.c) → [CB2_NewGame](../game/src/overworld.c). Le départ et le rappel du camion sont remplacés. Position initiale (26, 31) sur une carte de 53 × 36 blocs. Groupe dédié `gMapGroup_Ebt` sans connexion d’aventure. Les sorties des quatre halls reviennent sur la place ou dans le jardin de Séviper. Les interactions de terrain sont limitées aux événements explicites sur les cartes EBT.
+- [Scripts locaux](../game/data/maps/EbtIsland/scripts.inc). Le menu START et la réception ouvrent la même tâche. Les préférences sonores et d’animation utilisent les champs du moteur d’origine. Le changement de langue est immédiat. La cadence des combats se traitera avec le moteur.
+- [Validation Flash](../game/src/save.c). Les quatre octets de signature à l’offset 0x90 du bloc 2 sont suivis de la version et de la langue. Les deux derniers octets restent réservés. Validation de chaque copie non vide avant le lecteur natif, avec contrôles des identifiants, de la génération, des sommes, du profil et de la carte. Seuls les octets effacés à 0xFF constituent une mémoire vierge. Une copie incomplète bloque actuellement le chargement, même si sa voisine est valide. Le protocole de récupération de la section 6 reste à réaliser.
 - **Mesures.** 249 724 octets d’EWRAM réservés, soit 12 420 libres hors réservations. IWRAM inchangée à 30 892 octets. Marge minimale de pile échantillonnée en fin d’image de 960 octets. Bloc libre du tas de 102 944 octets sur la carte, 92 688 pendant le menu, 102 944 après fermeture et retour. Ces points ne mesurent pas les pics entre deux images.
 
 ## 12. Sauvegarde native v2
 
-Les 1 968 octets réservés à partir de `PokemonStorage + 0x83D0` terminent le secteur logique 13. Le stockage mesure désormais 35 712 octets. Un test de taille à la compilation et le script de liens empêchent tout dépassement. Aucun autre secteur ne change de taille. Le jeu n'emploie ni pointeur sauvegardé ni copie brute d'une structure C pour ce supplément. Voir [archive.c](pokeemerald/src/ebt/archive.c).
+Les 1 968 octets réservés à partir de `PokemonStorage + 0x83D0` terminent le secteur logique 13. Le stockage mesure désormais 35 712 octets. Un test de taille à la compilation et le script de liens empêchent tout dépassement. Aucun autre secteur ne change de taille. Le jeu n'emploie ni pointeur sauvegardé ni copie brute d'une structure C pour ce supplément. Voir [archive.c](../game/src/ebt/archive.c).
 
 | Octets relatifs | Format |
 | --- | --- |
@@ -232,48 +238,48 @@ Les 1 968 octets réservés à partir de `PokemonStorage + 0x83D0` terminent le 
 | 480–527 | Réserve |
 | 528–1967 | Quatre règlements de dix modèles de 36 octets. Clé de règlement ou zéro, nom de dix caractères et terminaison, six paires location et objet en petit-boutiste |
 
-[Le lecteur Flash](pokeemerald/src/save.c) vérifie séparément les deux banques de 14 secteurs. Il refuse les formats étrangers, les versions et révisions inconnues, les identifiants hors plage, doublons, mélanges de générations et archives incohérentes. Une banque endommagée laisse l'autre lisible sous réserve de compatibilité. Le profil indique cette récupération. Deux générations valides doivent être consécutives, y compris au retour de 0xFFFFFFFF à zéro. Le contrôle final exige de retrouver la nouvelle génération après écriture. Une banque isolée incomplète reste protégée.
+[Le lecteur Flash](../game/src/save.c) vérifie séparément les deux banques de 14 secteurs. Il refuse les formats étrangers, les versions et révisions inconnues, les identifiants hors plage, doublons, mélanges de générations et archives incohérentes. Une banque endommagée laisse l'autre lisible sous réserve de compatibilité. Le profil indique cette récupération. Deux générations valides doivent être consécutives, y compris au retour de 0xFFFFFFFF à zéro. Le contrôle final exige de retrouver la nouvelle génération après écriture. Une banque isolée incomplète reste protégée.
 
 La v1 possédait un complément nul dans le secteur 13. Son contrôle natif reste valide. La migration vers v2 initialise seulement en RAM le supplément vide, sans toucher à la Flash jusqu'à une confirmation. La première écriture utilise l'autre banque. La suspension s'effectue à la présentation d'un adversaire et se consomme en RAM avant tout accès au terrain. Une extinction ultérieure ramène au dernier point explicitement écrit. Chaque résultat est comptabilisé uniquement par la transition combat vers résultat. Les crédits et les records restent isolés du combat libre.
 
 ## 13. Version jouable · Données, moteur et Flash
 
-Le jeu compile les quatre règlements et les rencontres prédéfinies dans la ROM. [catalog.py](tools/catalog.py) et [encounters.py](tools/encounters.py) valident les références dans les tables de la base fournie. [schedule.c](pokeemerald/src/ebt/schedule.c) fixe l’ordre et les prérequis des vingt épreuves sur chaque parcours. [selection.c](pokeemerald/src/ebt/selection.c) vérifie les six et les trios. [progress.c](pokeemerald/src/ebt/progress.c) applique la transition de résultat. L’état de la série survit au changement d’écran.
+Le jeu compile les quatre règlements et les rencontres prédéfinies dans la ROM. [catalog.py](../tools/catalog.py) et [encounters.py](../tools/encounters.py) valident les références dans les tables de la base fournie. [schedule.c](../game/src/ebt/schedule.c) fixe l’ordre et les prérequis des vingt épreuves sur chaque parcours. [selection.c](../game/src/ebt/selection.c) vérifie les six et les trios. [progress.c](../game/src/ebt/progress.c) applique la transition de résultat. L’état de la série survit au changement d’écran.
 
-L’[adaptateur](pokeemerald/src/ebt/bridge.c) prépare les combattants à partir des configurations immuables. Les fonctions de [stratégie](pokeemerald/src/ebt/strategy.c) et de [décision](pokeemerald/src/ebt/tactics.c) travaillent sur les informations permises. L’ordre de l’IA est arrêté avant le choix du joueur. Les PV, PP, états et objets d’une rencontre restent dans les copies temporaires. Le moteur natif assure tours, dégâts, effets, remplacements et issue. La restauration repart des références des six, quelle que soit l’issue précédente.
+L’[adaptateur](../game/src/ebt/bridge.c) prépare les combattants à partir des configurations immuables. Les fonctions de [stratégie](../game/src/ebt/strategy.c) et de [décision](../game/src/ebt/tactics.c) travaillent sur les informations permises. L’ordre de l’IA est arrêté avant le choix du joueur. Les PV, PP, états et objets d’une rencontre restent dans les copies temporaires. Le moteur natif assure tours, dégâts, effets, remplacements et issue. La restauration repart des références des six, quelle que soit l’issue précédente.
 
-Dans le supplément de sauvegarde v2, les octets 16, 17 et 18 portent le parcours, la vitesse et la révision du littoral. La valeur 0 de l’octet 18 désigne les anciennes cartes. Pour une reprise extérieure, [CB2_ContinueSavedGame](pokeemerald/src/overworld.c) recharge la rive d’origine avec ses nouveaux événements et son point d’arrivée local, (47, 39) à l’ouest ou (18, 19) à l’est. La suite des titres, les modèles et les compteurs restent en place. La révision 1 est marquée lors de la sauvegarde explicite. Une révision supérieure est refusée. La migration a été testée depuis les deux rives sur copies de fichiers de phase 9.
+Dans le supplément de sauvegarde v2, les octets 16, 17 et 18 portent le parcours, la vitesse et la révision du littoral. La valeur 0 de l’octet 18 désigne les anciennes cartes. Pour une reprise extérieure, [CB2_ContinueSavedGame](../game/src/overworld.c) recharge la rive d’origine avec ses nouveaux événements et son point d’arrivée local, (47, 39) à l’ouest ou (18, 19) à l’est. La suite des titres, les modèles et les compteurs restent en place. La révision 1 est marquée lors de la sauvegarde explicite. Une révision supérieure est refusée. La migration a été testée depuis les deux rives sur copies de fichiers de phase 9.
 
 ## 14. Île et scènes sportives
 
 ### Décor extérieur
 
-Le [générateur C](tools/coast/island.c) encode un espace de 105 × 56 blocs, réparti en deux cartes de 58 et 47 colonnes. Un bloc de 16 × 16 pixels contient quatre tuiles de 8 × 8 en 4 bpp. Pour chaque bloc, le premier mot de 16 bits indique l’index et le bit d’animation, le second les quatre numéros de palette. Les 13 palettes du décor laissent libres les palettes de fond 13 à 15 et les palettes d’objets. Une cellule animée référence huit images consécutives.
+Le [générateur C](../tools/coast/island.c) encode un espace de 105 × 56 blocs, réparti en deux cartes de 58 et 47 colonnes. Un bloc de 16 × 16 pixels contient quatre tuiles de 8 × 8 en 4 bpp. Pour chaque bloc, le premier mot de 16 bits indique l’index et le bit d’animation, le second les quatre numéros de palette. Les 13 palettes du décor laissent libres les palettes de fond 13 à 15 et les palettes d’objets. Une cellule animée référence huit images consécutives.
 
 | Banque | Blocs stockés | Cellules animées | Octets de tuiles |
 |---|---:|---:|---:|
 | Soleil | 11 041 | 821 | 1 413 248 |
 | Lune | 12 217 | 971 | 1 563 776 |
 
-Le [générateur de cartes](tools/island.py) vérifie l’accès à pied depuis le quai à 1 499 cases, aux sept portes et aux 38 visiteurs. Le voisinage le plus dense contient neuf visiteurs. Les coordonnées du joueur restent locales à la carte. Le rendu décale la rive est de 58 cases pour joindre les deux décors.
+Le [générateur de cartes](../tools/island.py) vérifie l’accès à pied depuis le quai à 1 499 cases, aux sept portes et aux 38 visiteurs. Le voisinage le plus dense contient neuf visiteurs. Les coordonnées du joueur restent locales à la carte. Le rendu décale la rive est de 58 cases pour joindre les deux décors.
 
-Le [rendu du littoral](pokeemerald/src/ebt/lighting.c) réutilise 16 colonnes et 15 rangées en mémoire vidéo. La grille occupe les tuiles 4 à 963. La rangée supplémentaire de la caméra ne doit pas écraser la première. Les confettis prennent les tuiles 964 à 979 et les emplacements des portes restent disponibles. À chaque VBlank, une colonne au plus est actualisée, soit 15 copies de 128 octets. Les confettis peuvent ajouter un transfert de 512 octets. La file native accepte vingt requêtes. Les animations changent de phase toutes les seize images du jeu.
+Le [rendu du littoral](../game/src/ebt/lighting.c) réutilise 16 colonnes et 15 rangées en mémoire vidéo. La grille occupe les tuiles 4 à 963. La rangée supplémentaire de la caméra ne doit pas écraser la première. Les confettis prennent les tuiles 964 à 979 et les emplacements des portes restent disponibles. À chaque VBlank, une colonne au plus est actualisée, soit 15 copies de 128 octets. Les confettis peuvent ajouter un transfert de 512 octets. La file native accepte vingt requêtes. Les animations changent de phase toutes les seize images du jeu.
 
 ### Menus et terrain de combat
 
-Les [douze illustrations](tools/posters.py) utilisent la fenêtre existante du [guichet](pokeemerald/src/ebt/ui.c). Les éléments animés passent en VBlank par les seules tuiles qui changent, au plus 51 par image, hors des zones de texte. Un rafraîchissement complet ou un fondu reste prioritaire.
+Les [douze illustrations](../tools/posters.py) utilisent la fenêtre existante du [guichet](../game/src/ebt/ui.c). Les éléments animés passent en VBlank par les seules tuiles qui changent, au plus 51 par image, hors des zones de texte. Un rafraîchissement complet ou un fondu reste prioritaire.
 
-Les [panoramas](tools/arenas.py) proposent douze scènes par parcours. [arena.c](pokeemerald/src/ebt/arena.c) laisse les tuiles natives 0 à 98 du BG3 en place et utilise au plus 308 des 384 tuiles 128 à 511. Les quatre rangées du haut changent toutes les douze images par copie de 256 octets. Si une attaque remplace le fond, la copie s’interrompt. Le chargement du terrain remet en place la bonne scène. Les fenêtres, les plates-formes, les sprites et les barres de vie conservent leur représentation native.
+Les [panoramas](../tools/arenas.py) proposent douze scènes par parcours. [arena.c](../game/src/ebt/arena.c) laisse les tuiles natives 0 à 98 du BG3 en place et utilise au plus 308 des 384 tuiles 128 à 511. Les quatre rangées du haut changent toutes les douze images par copie de 256 octets. Si une attaque remplace le fond, la copie s’interrompt. Le chargement du terrain remet en place la bonne scène. Les fenêtres, les plates-formes, les sprites et les barres de vie conservent leur représentation native.
 
 ### Langues et cadence
 
-La génération des [textes](tools/language.py) vérifie les variables et les largeurs. Le [résumé en combat](pokeemerald/src/pokemon_summary_screen.c) demande directement le numéro national. Le Pokédex d’aventure n’est jamais nécessaire. En combat, [language.c](pokeemerald/src/ebt/language.c) traduit les références constantes et ajuste à la volée les phrases après substitution. Les espaces utiles deviennent des contrôles de ligne ou de défilement sans allonger le tampon natif de 300 octets.
+La génération des [textes](../tools/language.py) vérifie les variables et les largeurs. Le [résumé en combat](../game/src/pokemon_summary_screen.c) demande directement le numéro national. Le Pokédex d’aventure n’est jamais nécessaire. En combat, [language.c](../game/src/ebt/language.c) traduit les références constantes et ajuste à la volée les phrases après substitution. Les espaces utiles deviennent des contrôles de ligne ou de défilement sans allonger le tampon natif de 300 octets.
 
-`EbtTempo()` vaut 1 hors combat. Dans une rencontre, les textes, certaines attentes de scripts et d’animations, les PV et les présentations des Poké Balls avancent plus vite. Le fondu d’entrée dépend du réglage. Les touches, le déroulement des tours, la musique et le mixage gardent leur cadence. Les thèmes des quatre coupes, des huit groupes, de la Ligue, de leurs champions et du pavillon sont sélectionnés dans [tour.c](pokeemerald/src/ebt/tour.c). Les [mesures](TESTING.md) séparent vitesse demandée et durée observée.
+`EbtTempo()` vaut 1 hors combat. Dans une rencontre, les textes, certaines attentes de scripts et d’animations, les PV et les présentations des Poké Balls avancent plus vite. Le fondu d’entrée dépend du réglage. Les touches, le déroulement des tours, la musique et le mixage gardent leur cadence. Les thèmes des quatre coupes, des huit groupes, de la Ligue, de leurs champions et du pavillon sont sélectionnés dans [tour.c](../game/src/ebt/tour.c). Les [mesures](TESTING.md) séparent vitesse demandée et durée observée.
 
 ## 15. Budget de la version jouable
 
-[Le script de liens](pokeemerald/ld_script.ld) place les constantes des modules EBT dans `ebt_data` après les deux banques graphiques natives à adresses fixes. Le remplissage étend le fichier à 32 Mio. Voir [les commandes et l’empreinte](BUILD.md).
+[Le script de liens](../game/ld_script.ld) place les constantes des modules EBT dans `ebt_data` après les deux banques graphiques natives à adresses fixes. Le remplissage étend le fichier à 32 Mio. Voir [les commandes et l’empreinte](BUILD.md).
 
 | Région | Occupation | Capacité | Marge arithmétique |
 |---|---:|---:|---:|

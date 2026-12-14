@@ -4,15 +4,15 @@ Le [guide illustré](GUIDE.md) et les [contrôles mGBA](TESTING.md) montrent la 
 
 ## Identité et lisibilité
 
-Le titre montre le stade depuis la baie. Sur l’île, l’arrivée se fait au quai du ferry Wailord. L’ouest conserve le jardin de Séviper et son escalier. Les [plans de jour](docs/guide/carte-soleil.png) et [de nuit](docs/guide/carte-lune.png) utilisent les tuiles GBA assemblées sans les visiteurs. L’éclairage change avec le parcours, les confettis avec le palmarès.
+Le titre montre le stade depuis la baie. Sur l’île, l’arrivée se fait au quai du ferry Wailord. L’ouest conserve le jardin de Séviper et son escalier. Les [plans de jour](guide/carte-soleil.png) et [de nuit](guide/carte-lune.png) utilisent les tuiles GBA assemblées sans les visiteurs. L’éclairage change avec le parcours, les confettis avec le palmarès.
 
-Au démarrage, le [contrôle des portraits](tools/tests/entry.py) vérifie les deux personnages et le cadre de sélection directement dans la sortie vidéo. Le dessin est commun au clavier et aux guichets.
+Au démarrage, le [contrôle des portraits](../tests/entry.py) vérifie les deux personnages et le cadre de sélection directement dans la sortie vidéo. Le dessin est commun au clavier et aux guichets.
 
 Dans les menus sportifs, le curseur est doré avec une flèche. Les choix du trio portent chacun un numéro sur fond turquoise. Les conseils de navigation restent au bas de l’écran. Les quatre coupes ont des emblèmes distincts. Les deux dresseurs entrent par les côtés à l’écran VS. A permet de lancer le combat ou B de corriger le trio. Les panoramas animés occupent le haut du terrain, en laissant le HUD et les commandes de combat natifs en place.
 
 | Sur le quai | Les locations | Combat |
 |:---:|:---:|:---:|
-| ![Wailord](docs/guide/ferry.png) | ![Catalogue](docs/guide/locations.png) | ![Tribunes](docs/guide/combat.png) |
+| ![Wailord](guide/ferry.png) | ![Catalogue](guide/locations.png) | ![Tribunes](guide/combat.png) |
 
 ## Parcours des écrans
 
@@ -32,7 +32,7 @@ Dans les menus sportifs, le curseur est doré avec une flèche. Les choix du tri
 
 ## Catalogue et fiche
 
-La [liste de locations](pokeemerald/src/ebt/rental.c) place six lignes de 137 × 14 pixels à gauche avec un pas de 15 pixels. Le compteur, le numéro national et le niveau restent visibles. Un volet de 91 × 87 pixels à droite contient le portrait et les types. Un bandeau permanent de six places montre la composition. Quand un filtre ne renvoie aucun résultat, un rappel SELECT remplace la liste et le portrait.
+La [liste de locations](../game/src/ebt/rental.c) place six lignes de 137 × 14 pixels à gauche avec un pas de 15 pixels. Le compteur, le numéro national et le niveau restent visibles. Un volet de 91 × 87 pixels à droite contient le portrait et les types. Un bandeau permanent de six places montre la composition. Quand un filtre ne renvoie aucun résultat, un rappel SELECT remplace la liste et le portrait.
 
 - Haut et bas déplacent d’une entrée avec répétition progressive. L/R déplacent d’une page en liste, changent de page sur la fiche. SELECT ouvre tri et filtres, START atteint le groupe des six, A ouvre les actions, B remonte d’un niveau. Ce schéma est proposé, hors commandes natives de combat.
 - Numéro ou alphabet localisé, filtre par type simple ou secondaire et compatibilité. Préserver la position par identifiant stable. Après filtre, revenir à l’entrée la plus proche disponible. En liste vide, laisser les filtres et le retour accessibles.
@@ -41,19 +41,19 @@ La [liste de locations](pokeemerald/src/ebt/rental.c) place six lignes de 137 ×
 
 ## Avant-match
 
-L’[aperçu](pokeemerald/src/ebt/event.c) aligne deux colonnes de 116 pixels sur six lignes. Les noms et niveaux restent affichés pour les douze membres. Le panneau de 236 × 32 pixels indique les types et l’objet du membre survolé, la somme des niveaux, le plafond éventuel et le nombre de sélections.
+L’[aperçu](../game/src/ebt/event.c) aligne deux colonnes de 116 pixels sur six lignes. Les noms et niveaux restent affichés pour les douze membres. Le panneau de 236 × 32 pixels indique les types et l’objet du membre survolé, la somme des niveaux, le plafond éventuel et le nombre de sélections.
 
 Gauche et droite changent de camp. Seule la colonne du joueur accepte A. B annule le dernier choix ou ramène le curseur sur la colonne du joueur. START ouvre le face-à-face après trois choix. L’adversaire a déjà fixé sa sélection. Les numéros 1 à 3 apparaissent uniquement chez le joueur.
 
 ## Textes bilingues
 
-Les identifiants EBT sont regroupés dans [strings.txt](data/strings.txt), les lexiques dans [data](data/) et les textes de combat et de résumé dans [battle-fr.txt](data/battle-fr.txt) et [party-fr.txt](data/party-fr.txt). [language.py](tools/language.py) associe les noms de symboles anglais aux traductions françaises et vérifie les variables et les sauts de page. Les largeurs sont lues dans les polices de la base.
+Les identifiants EBT sont regroupés dans [strings.txt](../game/data/ebt/source/strings.txt), les lexiques dans [data](../game/data/ebt/source/) et les textes de combat et de résumé dans [battle-fr.txt](../game/data/ebt/source/battle-fr.txt) et [party-fr.txt](../game/data/ebt/source/party-fr.txt). [language.py](../tools/language.py) associe les noms de symboles anglais aux traductions françaises et vérifie les variables et les sauts de page. Les largeurs sont lues dans les polices de la base.
 
 - Les 354 noms de capacités tiennent dans 64 pixels avec la police étroite. Les descriptions de capacités, talents et objets du catalogue occupent au plus 230 pixels.
 - Le plus long des 1 416 textes de rival mesure 186 pixels en petite police étroite pour une limite de 212. Les 86 dialogues des cartes EBT contiennent 172 lignes, de largeur maximale 179 pixels pour une limite de 208.
-- La fiche de combat et le catalogue partagent le numéro national. Le [test des fiches](tools/tests/party.py) vérifie en mémoire les tuiles affichées pour les numéros 025, 252 et 074 en français et en anglais.
+- La fiche de combat et le catalogue partagent le numéro national. Le [test des fiches](../tests/party.py) vérifie en mémoire les tuiles affichées pour les numéros 025, 252 et 074 en français et en anglais.
 - Les 369 identifiants de la table de combat sont couverts, y compris les entrées vides. Le dictionnaire français compte 503 symboles de combat et 43 libellés de groupe et de résumé. Les substitutions sont vérifiées à la génération. La boîte de combat adapte les retours à la ligne après substitution.
-- Voir [les tests du contenu](tools/tests/test_content.py). La validation automatique des largeurs complète les contrôles visuels et ne préjuge pas du rendu de toute combinaison dynamique possible.
+- Voir [les tests du contenu](../tests/test_content.py). La validation automatique des largeurs complète les contrôles visuels et ne préjuge pas du rendu de toute combinaison dynamique possible.
 
 ## Budget et vérification
 
