@@ -94,17 +94,30 @@ atlas:
 coast-test: game .local/runner
 	python3 tools/tests/coast.py --talk --doors $(COAST_ARGS)
 
-.PHONY: party-test
-party-test: game .local/runner
-	python3 tools/tests/party.py
-
 .PHONY: vistas-test
 vistas-test: game .local/runner
 	python3 tools/tests/vistas.py $(VISTA_ARGS)
 
-.PHONY: entry-test
+.PHONY: entry-test party-test music-test postgame-test campaign-report
 entry-test: game .local/runner
 	python3 tools/tests/entry.py $(ENTRY_ARGS)
+
+party-test: game .local/runner
+	python3 tools/tests/party.py
+
+CAMPAIGN ?= .local/qualification
+music-test: game .local/runner
+	python3 tools/tests/music.py "$(CAMPAIGN)"
+
+postgame-test: game .local/runner
+	python3 tools/tests/postgame.py "$(CAMPAIGN)"
+
+campaign-report:
+	python3 tools/tests/qualify.py "$(CAMPAIGN)"
+
+.PHONY: fair-test
+fair-test: game .local/runner
+	python3 tools/tests/fair.py
 
 .PHONY: tempo-test
 tempo-test: game .local/runner

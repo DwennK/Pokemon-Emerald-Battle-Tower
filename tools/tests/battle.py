@@ -177,14 +177,15 @@ class Journey(Game):
             lastShown=self.read(address('gLastPrintedMoves')+2)&65535)
 
     def reserve(self):
-        order = self.block("gBattlePartyCurrentOrder").hex()
-        pointer = address("gPlayerParty")
-        for i in (1,2,0):
-            if i and half(self.block(pointer+int(order[i])*100+86,2),0):
+        # Menu entry has physically reordered gPlayerParty for display.
+        # Applying the original battle indices here maps each member twice.
+        party = self.block("gPlayerParty",300)
+        for i in (1,2):
+            if half(party,i*100 + 86):
                 return i
-        return 1
+        raise RuntimeError(("no conscious reserve",self.output))
 
-    def play(self, policy=None, captures=False, limit=4500):
+    def play(self, policy=None, captures=False, limit=27000):
         policy = policy or basic
         last = ''
         loops = 0
