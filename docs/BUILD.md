@@ -9,7 +9,7 @@ make -j6 game
 shasum -a 256 dist/emerald_battle_tower.gba
 ```
 
-Ouvrir [emerald_battle_tower.gba](../dist/emerald_battle_tower.gba) dans mGBA. La cartouche fait **32 Mio** après remplissage. L’ELF et le fichier MAP servent au développement. La ROM se suffit à elle-même pour jouer. La Flash de 128 Kio porte son propre nom. Ne pas réutiliser la sauvegarde du jeu historique. Voir le [guide](GUIDE.md).
+Ouvrir [emerald_battle_tower.gba](../dist/emerald_battle_tower.gba) dans mGBA. La cartouche fait **16 Mio** après remplissage. L’ELF et le fichier MAP servent au développement. La ROM se suffit à elle-même pour jouer. La Flash de 128 Kio porte son propre nom. Ne pas réutiliser la sauvegarde du jeu historique. Voir le [guide](GUIDE.md).
 
 `make game` exécute d’abord `make check`. Celui-ci génère les données de location et de rencontre, les textes bilingues, les insignes, les panoramas et les illustrations de compétition. Il lance les tests Python et C et vérifie les contrats de taille avec agbcc et l’assembleur ARM. Le Makefile de `game/` compile ensuite le jeu dans `game/build/`. La racine copie la ROM terminée dans `dist/`. L’ELF et le fichier MAP restent dans `game/build/`. Seuls les contrôles historiques ont besoin de `pokeemerald/`.
 
@@ -23,16 +23,18 @@ Pour recompiler les données déjà générées, il suffit de disposer de [game/
 python3 tools/rebuild.py
 ```
 
-Le [contrôle de reconstruction](../tools/rebuild.py) copie le Makefile racine et les entrées de `game/`, `tests/` et `tools/` recensées par Git, y compris les nouveaux fichiers non ignorés, et l’installation locale d’agbcc dans un dossier temporaire vide. Il reconstruit le jeu, régénère le littoral, contrôle les données produites puis recompile. Il vérifie l’en-tête GBA, sa somme de contrôle, le titre, le pilote Flash 1 Mbit et la présence de chaque banque graphique de l’île en un exemplaire. Il compare les 33 554 432 octets de chacune des deux ROM avec le binaire de travail. Il retire ensuite son propre dossier.
+Le [contrôle de reconstruction](../tools/rebuild.py) copie le Makefile racine et les entrées de `game/`, `tests/` et `tools/` recensées par Git, y compris les nouveaux fichiers non ignorés, et l’installation locale d’agbcc dans un dossier temporaire vide. Il reconstruit le jeu, régénère le littoral, contrôle les données produites puis recompile. Il vérifie l’en-tête GBA, sa somme de contrôle, le titre, le pilote Flash 1 Mbit et la présence de chaque banque graphique de l’île en un exemplaire. Il compare les 16 777 216 octets de chacune des deux ROM avec le binaire de travail. Il retire ensuite son propre dossier.
 
-Le 14 décembre après séparation, le contrôle a copié 11 684 entrées de compilation et de test avec agbcc. Le journal privé se trouve dans `.local/separation/isolated.log`. Les deux constructions ont produit le même SHA-256 `0c453ba6aa0c33c49b4a5474f44733f804164abfd18c60c90a27d35ae50e4fb6`. La compilation complète retrouve les quatre avertissements historiques détaillés plus bas. La seconde liaison réémet celui du segment RWX. Aucun avertissement supplémentaire lié à EBT.
+Après optimisation, les deux reconstructions isolées ont produit la même ROM que le dossier de travail, SHA-256 `12dc254ed66e91d2badc7d88b5568a4100786f8a43e9f9f3c556675c2f4207f1`. Le journal de `python3 tools/rebuild.py --mgba` est dans `.local/memory/rebuild.log`. La taille de 16 Mio est contrôlée. Une extension au-delà de cette taille demandera de réévaluer le budget et le contrôle de reconstruction.
+
+Le 14 décembre après séparation, avant optimisation, le contrôle a copié 11 684 entrées de compilation et de test avec agbcc. Le journal privé se trouve dans `.local/separation/isolated.log`. Les deux constructions ont produit le même SHA-256 `0c453ba6aa0c33c49b4a5474f44733f804164abfd18c60c90a27d35ae50e4fb6`. La compilation complète retrouve les quatre avertissements historiques détaillés plus bas. La seconde liaison réémet celui du segment RWX. Aucun avertissement supplémentaire lié à EBT.
 
 Avec mGBA installé, `make isolated-test` ajoute un démarrage, deux sauvegardes, une reprise et les issues de combat dans le dossier temporaire sans référence. Pour vérifier uniquement les fichiers originaux, lancer `make reference-check` depuis la racine du dépôt Git. Cette commande compare les chemins et les octets des 11 560 fichiers au manifeste d’origine. Elle fonctionne sans ROM historique.
 
-Les manifestes de `.local/qualification/` utilisent les chemins du projet avant séparation. Le manifeste privé `.local/separation/proofs.sha256` conserve les 448 empreintes des preuves et pointe vers leurs emplacements actuels. Depuis la racine du poste de qualification, vérifier ces fichiers avec
+Les manifestes de `.local/qualification/` utilisent les chemins du projet avant séparation. Le manifeste privé `.local/memory/previous.sha256` reprend les 448 empreintes de `.local/separation/proofs.sha256`. Seuls les chemins des deux anciens pilotes privés `archive.py` et `series.py` changent. Leurs versions de qualification sont conservées dans `.local/memory/previous/tests/`. Depuis la racine du poste de qualification, vérifier ces fichiers avec
 
 ```sh
-shasum -a 256 --check --quiet --strict .local/separation/proofs.sha256
+shasum -a 256 --check --quiet --strict .local/memory/previous.sha256
 ```
 
 ## Régénérer le décor

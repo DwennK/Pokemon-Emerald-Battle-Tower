@@ -11,7 +11,7 @@ enum
     A_ROUTE = 16, A_SPEED = 17, A_LAND = 18, A_RESUME = 32, A_STATS = 96, A_RECORDS = 160,
     A_TEAMS = 528, MODEL_BYTES = 36, RECORD_BYTES = 8
 };
-#define ARCHIVE (gPokemonStoragePtr->ebtData)
+#define ARCHIVE (gEbtStorage.ebtData)
 #define ARCHIVE_MAGIC 0x32544241
 typedef char archive_end[(A_TEAMS + EBT_RULES * EBT_MODELS * MODEL_BYTES == EBT_ARCHIVE_BYTES
                     && sizeof(ARCHIVE) == EBT_ARCHIVE_BYTES) ? 1 : -1];

@@ -12,6 +12,7 @@ using std::vector;
 #include <algorithm>
 using std::sort; using std::find;
 
+#include <set>
 #include <map>
 using std::map;
 
@@ -440,6 +441,7 @@ string generate_groups_text(Json groups_data) {
 
     for (auto &key : groups_data["group_order"].array_items()) {
         string group = json_to_string(key);
+        if (groups_data[group].array_items().empty()) continue;
         text << group << "::\n";
         auto maps = groups_data[group].array_items();
         for (Json &map_name : maps)
@@ -449,7 +451,7 @@ string generate_groups_text(Json groups_data) {
 
     text << "\t.align 2\n" << "gMapGroups::\n";
     for (auto &group : groups_data["group_order"].array_items())
-        text << "\t.4byte " << json_to_string(group) << "\n";
+        text << "\t.4byte " << (groups_data[json_to_string(group)].array_items().empty() ? "NULL" : json_to_string(group)) << "\n";
     text << "\n";
 
     return text.str();
@@ -577,10 +579,16 @@ void process_groups(string groups_filepath, string output_asm, string output_c) 
     if (groups_data == Json())
         FATAL_ERROR("%s\n", err.c_str());
 
-    string groups_text = generate_groups_text(groups_data);
-    string connections_text = generate_connections_text(groups_data, output_asm);
-    string headers_text = generate_headers_text(groups_data, output_asm);
-    string events_text = generate_events_text(groups_data, output_asm);
+    // Keep the original numeric IDs for save files and engine constants.
+    Json::object playable = groups_data.object_items();
+    for (auto &key : groups_data["group_order"].array_items())
+        if (json_to_string(key) != "gMapGroup_Ebt")
+            playable[json_to_string(key)] = Json::array{};
+    playable["connections_include_order"] = Json::array{};
+    string groups_text = generate_groups_text(playable);
+    string connections_text = generate_connections_text(playable, output_asm);
+    string headers_text = generate_headers_text(playable, output_asm);
+    string events_text = generate_events_text(playable, output_asm);
     string map_header_text = generate_map_constants_text(groups_filepath, groups_data);
 
     write_text_file(output_asm + sep + "groups.inc", groups_text);
@@ -640,7 +648,7 @@ string generate_layouts_table_text(Json layouts_data) {
     return text.str();
 }
 
-string generate_layouts_constants_text(Json layouts_data) {
+string generate_layouts_constants_text(Json layouts_data, int cells) {
     string guard_name = "CONSTANTS_LAYOUTS";
     ostringstream text;
     text << get_include_guard_start(guard_name) << get_generated_warning("data/layouts/layouts.json", false);
@@ -652,6 +660,7 @@ string generate_layouts_constants_text(Json layouts_data) {
         i++;
     }
 
+    text << "\n#define EBT_MAP_CELLS " << ((cells + 15) & ~15) << "\n";
     text << get_include_guard_end(guard_name);
 
     return text.str();
@@ -667,9 +676,36 @@ void process_layouts(string layouts_filepath, string output_asm, string output_c
     if (layouts_data == Json())
         FATAL_ERROR("%s\n", err.c_str());
 
-    string layout_headers_text = generate_layout_headers_text(layouts_data);
-    string layouts_table_text = generate_layouts_table_text(layouts_data);
-    string layouts_constants_text = generate_layouts_constants_text(layouts_data);
+    Json groups = Json::parse(read_text_file("data/maps/map_groups.json"), err);
+    std::set<string> required;
+    for (auto &name : groups["gMapGroup_Ebt"].array_items()) {
+        Json header = Json::parse(read_text_file("data/maps/" + json_to_string(name) + "/map.json"), err);
+        required.insert(json_to_string(header, "layout"));
+    }
+
+    // Preserve table offsets even when the corresponding terrain is omitted.
+    Json::array layouts = layouts_data["layouts"].array_items();
+    int cells = 0;
+    for (auto &layout : layouts) {
+        if (layout == Json::object()) continue;
+        if (!required.erase(json_to_string(layout, "id"))) {
+            layout = Json::object{};
+            continue;
+        }
+        int width = layout["width"].int_value();
+        int height = layout["height"].int_value();
+        if (width <= 0 || height <= 0 || width > 255 || height > 255)
+            FATAL_ERROR("Invalid EBT map dimensions\n");
+        // Include MAP_OFFSET_W and MAP_OFFSET_H, then round up for CpuFastFill16.
+        cells = std::max(cells, (width + 15) * (height + 14));
+    }
+    if (!cells || !required.empty())
+        FATAL_ERROR("Missing EBT layout\n");
+    Json::object playable = layouts_data.object_items();
+    playable["layouts"] = layouts;
+    string layout_headers_text = generate_layout_headers_text(playable);
+    string layouts_table_text = generate_layouts_table_text(playable);
+    string layouts_constants_text = generate_layouts_constants_text(layouts_data, cells);
 
     write_text_file(output_asm + "layouts.inc", layout_headers_text);
     write_text_file(output_asm + "layouts_table.inc", layouts_table_text);

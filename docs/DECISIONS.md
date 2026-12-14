@@ -69,6 +69,10 @@ Le propriétaire a demandé de poursuivre les phases jusqu’au jeu complet. Les
 
 - **D22** · Le propriétaire demande de conserver la référence complète dans `pokeemerald/` et de développer le jeu indépendamment dans `game/`. Cette décision remplace D09. Les cartes et plans restent dans `game/data/maps/` et `game/data/layouts/` pour conserver les conventions du moteur. Les deux arbres contiennent des fichiers autonomes. Aucun lien symbolique ni copie depuis la référence pendant la compilation. Le format de sauvegarde et les règles restent inchangés.
 
+## Optimisation de la mémoire
+
+- **D23** · Le propriétaire demande de récupérer la mémoire des boîtes PC et de l’aventure sans changer le jeu. La sélection des cartes et des ressources se fait à la compilation. Les sources historiques et le dossier de référence sont conservés. Le jeu garde le format Flash v1/v2, les identifiants des cartes, les règles, les locations et le générateur aléatoire existants. Le temps de chargement peut décaler les tirages à saisies horodatées identiques. Chaque preuve de campagne reste attachée au SHA-256 de sa propre ROM.
+
 ## Application · persistance
 
 Le format v2 conserve dix noms de dix caractères par règlement, une seule suspension et deux profils de progression sous une même identité. Une sauvegarde est explicite. START au guichet des modèles ou sur la coupe gagnée, ou Sauvegarder dans le menu de l'île. START sur la présentation adverse enregistre la série et quitte vers le titre. Une extinction restitue le dernier point écrit avec succès. Les brouillons non enregistrés restent temporaires. Une récupération est signalée au profil. Les détails et limites figurent dans [le format](TECHNICAL_ARCHITECTURE.md) et [les vérifications](TESTING.md).

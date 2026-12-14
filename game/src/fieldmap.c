@@ -1,9 +1,9 @@
 #include "global.h"
 #include "ebt_coast.h"
 #include "ebt.h"
-#include "battle_pyramid.h"
 #include "bg.h"
 #include "fieldmap.h"
+#include "constants/layouts.h"
 #include "fldeff.h"
 #include "fldeff_misc.h"
 #include "frontier_util.h"
@@ -13,9 +13,6 @@
 #include "palette.h"
 #include "pokenav.h"
 #include "script.h"
-#include "secret_base.h"
-#include "trainer_hill.h"
-#include "tv.h"
 #include "constants/rgb.h"
 #include "constants/metatile_behaviors.h"
 
@@ -27,7 +24,12 @@ struct ConnectionFlags
     u8 east:1;
 };
 
-EWRAM_DATA static u16 ALIGNED(4) sBackupMapData[MAX_MAP_DATA_SIZE] = {0};
+#if MAP_OFFSET_W != 15 || MAP_OFFSET_H != 14
+#error Update the map margins in mapjson before changing MAP_OFFSET
+#endif
+
+// mapjson sizes this for the largest playable layout, rounded to a BIOS fill block.
+EWRAM_DATA static u16 ALIGNED(4) sBackupMapData[EBT_MAP_CELLS] = {0};
 EWRAM_DATA struct MapHeader gMapHeader = {0};
 EWRAM_DATA struct Camera gCamera = {0};
 EWRAM_DATA static struct ConnectionFlags sMapConnectionFlags = {0};
@@ -64,43 +66,27 @@ const struct MapHeader *const GetMapHeaderFromConnection(const struct MapConnect
 void InitMap(void)
 {
     InitMapLayoutData(&gMapHeader);
-    SetOccupiedSecretBaseEntranceMetatiles(gMapHeader.events);
     RunOnLoadMapScript();
 }
 
 void InitMapFromSavedGame(void)
 {
     InitMapLayoutData(&gMapHeader);
-    InitSecretBaseAppearance(FALSE);
-    SetOccupiedSecretBaseEntranceMetatiles(gMapHeader.events);
     LoadSavedMapView();
     RunOnLoadMapScript();
-    UpdateTVScreensOnMap(gBackupMapLayout.width, gBackupMapLayout.height);
-}
-
-void InitBattlePyramidMap(bool8 setPlayerPosition)
-{
-    CpuFastFill16(MAPGRID_UNDEFINED, sBackupMapData, sizeof(sBackupMapData));
-    GenerateBattlePyramidFloorLayout(sBackupMapData, setPlayerPosition);
-}
-
-void InitTrainerHillMap(void)
-{
-    CpuFastFill16(MAPGRID_UNDEFINED, sBackupMapData, sizeof(sBackupMapData));
-    GenerateTrainerHillFloorLayout(sBackupMapData);
 }
 
 static void InitMapLayoutData(const struct MapHeader *mapHeader)
 {
     const struct MapLayout *mapLayout = mapHeader->mapLayout;
-    CpuFastFill16(MAPGRID_UNDEFINED, sBackupMapData, sizeof(sBackupMapData));
+    u32 cells;
 
     gBackupMapLayout.map = sBackupMapData;
     gBackupMapLayout.width = mapLayout->width + MAP_OFFSET_W;
     gBackupMapLayout.height = mapLayout->height + MAP_OFFSET_H;
 
-    if (gBackupMapLayout.width * gBackupMapLayout.height > MAX_MAP_DATA_SIZE)
-        return;
+    cells = gBackupMapLayout.width * gBackupMapLayout.height;
+    CpuFastFill16(MAPGRID_UNDEFINED, sBackupMapData, ((cells + 15) & ~15) * sizeof(u16));
 
     InitBackupMapLayoutData(mapLayout->map, mapLayout->width, mapLayout->height);
     InitBackupMapLayoutConnections(mapHeader);

@@ -50,6 +50,13 @@ class Game:
             length = length or size
         return bytes.fromhex(self.reply(f"m {addr:x} {length}")[1])
 
+    def archive_address(self):
+        # Both builds end storage with the same 1968-byte EBT archive.
+        if 'gEbtStorage' in SYMS:
+            start, size = SYMS['gEbtStorage']
+            return start + size - 1968
+        return self.read('gPokemonStoragePtr') + 0x83d0
+
     def inputs(self, sequence):
         for spec in sequence.split():
             keys, duration = re.fullmatch(r"([abtsrludxy]*)([0-9]*)", spec).groups()
@@ -245,7 +252,7 @@ def run():
 
         # Mutate isolated test copies only. Never open a player's file.
         sector = next(i*4096 for i in range(14,28) if first[i*4096+4084:i*4096+4086] == b"\0\0")
-        for reason in ("foreign", "bad-id", "checksum", "future", "partial"):
+        for reason in ("foreign", "bad-id", "checksum", "future", "partial", "pc-first", "pc-last"):
             raw = bytearray(first[:131072])
             if reason == "foreign":
                 raw[:] = b"\xff"*131072
@@ -254,6 +261,14 @@ def run():
                 raw[sector+4084:sector+4086] = b"\xff\xff"
             elif reason == "checksum":
                 raw[sector+14] ^= 1
+            elif reason.startswith("pc-"):
+                # Valid checksum, but a non-empty slot must never be silently lost.
+                target = 5 if reason == "pc-first" else 13
+                at = next(i*4096 for i in range(14, 28)
+                          if struct.unpack_from("<H", raw, i*4096 + 4084)[0] == target)
+                raw[at + (4 if target == 5 else 1859)] = 1
+                n = sum(struct.unpack_from("<992I", raw, at)) & 0xffffffff
+                struct.pack_into("<H", raw, at+4086, (n + (n >> 16)) & 65535)
             elif reason == "future":
                 raw[sector+0x94] += 1
                 n = sum(struct.unpack_from("<971I", raw, sector)) & 0xffffffff
@@ -266,7 +281,7 @@ def run():
             game.close()
             check(sav.read_bytes()[:131072] == raw, reason+" changed Flash")
     (output/"report.json").write_text(json.dumps(report,indent=2)+"\n")
-    print("PASS: title, two profiles, four interiors, controls, two saves, reload and five protected files")
+    print("PASS: title, two profiles, four interiors, controls, two saves, reload and seven protected files")
 
 
 if __name__ == "__main__":

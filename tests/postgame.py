@@ -6,7 +6,7 @@ from pathlib import Path
 from struct import unpack_from
 import tempfile
 
-from battle import ROOT, ROM, SYMS, Journey, check, desk
+from battle import ROOT, ROM, SYMS, Game, Journey, check, desk
 from coast import LOAD, SAVE, DOORS, walk
 from gen3 import rows
 from language import codes, widths
@@ -96,7 +96,7 @@ def lcd(game):
 
 
 def history(game):
-    return game.block(game.read('gPokemonStoragePtr') + 0x83d0 + 96, 384)
+    return game.block(game.archive_address() + 96, 384)
 
 
 def page(game, number, route, scene=27):
@@ -129,20 +129,52 @@ def gallery(game, language, archive):
     game.inputs('b 150')
 
 
+def check_previous_saves(root, output):
+    """Boot each previous award with today's ROM, without saving over it."""
+    original = digest((root / 'build' / ROM.name).read_bytes())
+    print('Save compatibility', original, '->', digest(ROM.read_bytes()), flush=True)
+    for index in range(40):
+        folder = root / f'{index:02d}'
+        report = manifest(folder)
+        source = (folder / 'award.sav').read_bytes()
+        check(report['rom'] == original and report['native'] and
+              report['after'] == digest(source), ('source checkpoint', index))
+        expected = bank(source, index + 1)
+        with tempfile.TemporaryDirectory(dir=output) as tmp:
+            path = Path(tmp)
+            save = path / 'fixture.sav'
+            save.write_bytes(source)
+            with closing(Game(path, output)) as game:
+                game.inputs(LOAD)
+                state = game.state()
+                check(state['counter'] == index + 1 and state['cb'] == SYMS['CB2_Overworld'][0],
+                      ('continue', index, state))
+                check(game.block(game.archive_address(), len(expected)) == expected,
+                      ('loaded archive', index))
+            check(save.read_bytes()[:131072] == source[:131072], ('unexpected write', index))
+    print('PASS 40 previous saves, all archive bytes preserved', flush=True)
+
+
 def run():
     parser = ArgumentParser()
     parser.add_argument('campaign', type=Path)
-    root = parser.parse_args().campaign.resolve()
+    parser.add_argument('--previous', action='store_true',
+                        help='Check save compatibility against the campaign’s archived ROM')
+    args = parser.parse_args()
+    root = args.campaign.resolve()
     check(ROOT / '.local' in root.parents, 'private directory')
-    last = root / '39'
-    report = manifest(last)
-    source = (last / 'award.sav').read_bytes()
-    check(report['rom'] == digest(ROM.read_bytes()) and report['native'] and
-          report['after'] == digest(source), 'checkpoint')
-    ext = bank(source, 40)
-    check(ext[16] == 1 and all(ext[162+8*i] == 1 for i in range(40)), 'titles')
     output = Path(tempfile.mkdtemp(prefix='postgame-', dir=ROOT / '.local'))
     print(output, flush=True)
+    last = root / '39'
+    source = (last / 'award.sav').read_bytes()
+    if args.previous:
+        check_previous_saves(root, output)
+    else:
+        report = manifest(last)
+        check(report['rom'] == digest(ROM.read_bytes()) and report['native'] and
+              report['after'] == digest(source), 'checkpoint')
+    ext = bank(source, 40)
+    check(ext[16] == 1 and all(ext[162+8*i] == 1 for i in range(40)), 'titles')
     for language, name in enumerate(('fr', 'en')):
         folder = output / name
         folder.mkdir()

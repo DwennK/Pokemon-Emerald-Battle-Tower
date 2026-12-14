@@ -16,6 +16,7 @@ ROWS        0   1   2   3   4   5
             24  25  26  27  28  29
 */
 
+// Flash ABI only. Never allocate the 420 empty mons in the running game.
 struct PokemonStorage
 {
     /*0x0000*/ u8 currentBox;
@@ -25,7 +26,15 @@ struct PokemonStorage
     /*0x83D0*/ u8 ebtData[1968];
 };
 
-extern struct PokemonStorage *gPokemonStoragePtr;
+// Only this suffix of logical sector 13 needs writable memory.
+struct EbtStorage
+{
+    u8 boxNames[TOTAL_BOXES_COUNT][BOX_NAME_LENGTH + 1];
+    u8 boxWallpapers[TOTAL_BOXES_COUNT];
+    u8 ebtData[1968];
+};
+
+extern struct EbtStorage gEbtStorage;
 
 void DrawTextWindowAndBufferTiles(const u8 *string, void *dst, u8 zero1, u8 zero2, s32 bytesToBuffer);
 u8 CountMonsInBox(u8 boxId);

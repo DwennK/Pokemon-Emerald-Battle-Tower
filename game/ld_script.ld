@@ -5,12 +5,6 @@ gMaxLines = 0;
 
 INCLUDE "memory.ld"
 
-/* Modify the following load addresses as needed to make more room. Alternately, delete both the
-   declarations below and their references further down to get rid of the gaps.                  */
-
-__anim_mon_load_address = 0x8b00000;
-__gfx_load_address = 0x8c00000;
-
 SECTIONS {
 
     ewram 0x2000000 (NOLOAD) :
@@ -48,7 +42,7 @@ SECTIONS {
     ALIGN(4)
     {
         src/rom_header.o(.text);
-        src/rom_header_gf.o(.text.*);
+        KEEP(src/rom_header_gf.o(.text.*))
         src/crt0.o(.text);
         src/main.o(.text);
         src/malloc.o(.text);
@@ -344,7 +338,7 @@ SECTIONS {
     script_data :
     ALIGN(4)
     {
-        data/event_scripts.o(script_data);
+        data/event_scripts.o(script_data map_script_*);
         data/battle_anim_scripts.o(script_data);
         data/battle_scripts_1.o(script_data);
         data/field_effect_scripts.o(script_data);
@@ -1302,20 +1296,19 @@ SECTIONS {
         data/multiboot_pokemon_colosseum.o(.rodata);
     } > ROM =0
 
-    anim_mon_front_pic_data __anim_mon_load_address :
+    anim_mon_front_pic_data :
     ALIGN(4)
     {
         src/anim_mon_front_pics.o(.rodata);
     } > ROM =0
 
-    gfx_data __gfx_load_address :
+    gfx_data :
     ALIGN(4)
     {
         src/graphics.o(.rodata);
     } > ROM =0
 
-    /* Keep both fixed-address native picture banks in place. The island
-       and competition tables can grow into the second half of Game Pak ROM. */
+    /* Pack island and competition data immediately after native graphics. */
     ebt_data :
     ALIGN(4)
     {
@@ -1325,8 +1318,8 @@ SECTIONS {
     extra :
     ALIGN(4)
     {
-        src/*.o(.text);
-        src/*.o(.rodata);
+        src/*.o(.text .text.*);
+        src/*.o(.rodata .rodata.*);
         data/*.o(.rodata);
     } > ROM = 0
 

@@ -182,7 +182,6 @@ static void InitMainCallbacks(void)
     gMain.callback1 = NULL;
     SetMainCallback2(CB2_EbtBoot);
     gSaveBlock2Ptr = &gSaveblock2.block;
-    gPokemonStoragePtr = &gPokemonStorage.block;
 }
 
 static void CallCallbacks(void)

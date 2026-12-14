@@ -100,7 +100,8 @@ COMMON_DATA u32 gLinkFiller3 = 0;
 COMMON_DATA u32 gLinkFiller4 = 0;
 COMMON_DATA u32 gLinkFiller5 = 0;
 COMMON_DATA u8 gLastSendQueueCount = 0;
-COMMON_DATA struct Link gLink = {0};
+// Keep the offline game's unused link queues off the IWRAM stack boundary.
+EWRAM_DATA struct Link gLink = {0};
 COMMON_DATA u8 gLastRecvQueueCount = 0;
 COMMON_DATA u16 gLinkSavedIme = 0;
 

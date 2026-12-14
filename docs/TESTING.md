@@ -1,10 +1,44 @@
 # Validation du jeu sur GBA
 
-La [construction locale](BUILD.md) du 14 décembre 2026 a produit la ROM SHA-256 `0c453ba6aa0c33c49b4a5474f44733f804164abfd18c60c90a27d35ae50e4fb6`. Les essais de jeu utilisent le cœur GBA de mGBA 0.10.5 et des dossiers de sauvegarde jetables. Le pilote envoie les boutons de la console. Il lit les symboles de l’ELF associé, les compteurs et l’image vidéo pour ses contrôles.
+La [construction optimisée](BUILD.md) du 14 décembre 2026 a produit la ROM SHA-256 `12dc254ed66e91d2badc7d88b5568a4100786f8a43e9f9f3c556675c2f4207f1`. Les essais de jeu utilisent le cœur GBA de mGBA 0.10.5 et des dossiers de sauvegarde jetables. Le pilote envoie les boutons de la console. Il lit les symboles de l’ELF associé, les compteurs et l’image vidéo pour ses contrôles.
+
+## Optimisation de la mémoire
+
+Les journaux de cette révision sont dans `.local/memory/`. Les deux reconstructions isolées ont reproduit la ROM de 16 Mio. Les 11 560 fichiers de la référence et les 448 empreintes des preuves historiques ont été vérifiés. Les [budgets](TECHNICAL_ARCHITECTURE.md#15-budget-de-la-version-jouable) séparent le remplissage de la cartouche, la mémoire statique et le tas.
+
+| Contrôle | Résultat sur la ROM optimisée |
+|---|---|
+| Compilation et règles | 23 tests Python et quatre exécutables C réussis. Quatre avertissements historiques à la compilation propre. |
+| Île et profils | 72 créations rapides. Deux profils, sauvegarde et reprise dans mGBA. Sept fichiers incompatibles protégés, dont deux avec des données PC et une somme de contrôle valide. |
+| Littoral | 22 arrêts, 48 conversations et sept portes pour chacune des quatre combinaisons de parcours et de langue. Reprise des deux anciennes rives après migration. |
+| Locations et équipes | 1 109 fiches contrôlées. 36 captures natives FR et EN identiques aux images antérieures des menus d’équipe et de combat. |
+| Combats | Victoire, défaite, double K.-O., abandon, sac bloqué, remplacement, revanche et relecture d’une Coupe Corail en neuf combats. Les 16 combinaisons de vitesse, d’animations et de langue passent les contrôles de rythme et d’audio. |
+| Flash | 40 modèles, reprise de série, migration v1 vers v2 et 126 cas de corruption ou d’interruption. Les 80 anciens points de reprise conservent leurs 1 968 octets d’archive. Les deux profils terminés passent les contrôles de galerie dans les deux langues, avec sauvegarde, redémarrage et changement de parcours. |
+
+### Comparaison des révisions
+
+Les chargements prennent un temps différent. Les anciennes suites de boutons horodatées peuvent donc donner un autre tirage. Pour comparer les combats, le banc privé a ajusté l’attente devant l’adversaire de une à trois images, sans écriture en mémoire. Il a contrôlé l’état du générateur aléatoire en début de combat, puis rejoué les mêmes choix à l’ouverture des menus. Sur les huit manches françaises et les huit anglaises de la Coupe Corail, les trios, les coups, les PV visibles, les tours, les résultats, les crédits et les états aléatoires finaux correspondent. Les deux archives de coupe sont identiques à celles de la version antérieure. Voir `.local/memory/turns.log`. Les deux campagnes intégrales restent qualifiées sur leur ROM d’origine.
+
+Pour contrôler les sauvegardes précédentes, le mode `--previous` vérifie les empreintes de la ROM source et des 40 étapes avant de tester les copies sur la ROM actuelle. Le contrôle habituel conserve l’exigence d’une ROM identique.
+
+```sh
+python3 tests/postgame.py --previous .local/qualification
+python3 tests/postgame.py --previous .local/qualification-en
+```
+
+### Mesures de mémoire
+
+| Octets disponibles au point observé | Avant | Après |
+|---|---:|---:|
+| Tas au menu de combat | 23 188 | 64 384 |
+| Tas à la consultation d’une capacité | 14 524 | 55 720 |
+| Marge de pile à `0x03007BDC` | 816 | 8 192 |
+
+Les contrôles de pile échantillonnent la fin des images. Une pointe temporaire entre deux mesures reste possible. Les gains mesurés concernent l’espace disponible. La cadence sur console physique reste à vérifier.
 
 ## Indépendance du jeu
 
-Le 14 décembre 2026, la comparaison avec la ROM conservée avant séparation a porté sur les 33 554 432 octets. Quatre constructions ont produit le même résultat. La première utilise le dépôt réorganisé. Les deux suivantes utilisent le [contrôle isolé](../tools/rebuild.py) sans `pokeemerald/`, avant et après `make coast`. La quatrième utilise uniquement le contenu Git de `game/`, les outils système et agbcc. Les réservations mémoire sont inchangées.
+La qualification avant optimisation porte sur la ROM SHA-256 `0c453ba6aa0c33c49b4a5474f44733f804164abfd18c60c90a27d35ae50e4fb6`. Le 14 décembre 2026, la comparaison avec la ROM conservée avant séparation a porté sur les 33 554 432 octets. Quatre constructions ont produit le même résultat. La première utilise le dépôt réorganisé. Les deux suivantes utilisent le [contrôle isolé](../tools/rebuild.py) sans `pokeemerald/`, avant et après `make coast`. La quatrième utilise uniquement le contenu Git de `game/`, les outils système et agbcc. Les réservations mémoire sont inchangées.
 
 Le contrôle isolé avec `--mgba` a lancé les tests de l’île et du premier duel, y compris deux sauvegardes, la reprise, cinq fichiers invalides protégés, la victoire, la défaite, le nul et le forfait. Les essais complémentaires ont couvert les 72 démarrages, les promenades de jour dans les deux langues, les 1 109 fiches et les menus d’équipe en combat. La vérification séparée de la référence a confirmé les 11 560 fichiers du manifeste et le démarrage du témoin historique dans mGBA.
 
@@ -102,7 +136,7 @@ Le [test des thèmes](../tests/music.py) recharge les points de passage des deux
 
 Les deux contrôles retrouvent la même liste de 35 thèmes dans le même ordre. Chacun des 92 extraits contient un signal variable et 210 672 paires d’échantillons à 65 536 Hz. Le seuil contrôlé est de 32 767 en valeur absolue. Les journaux `.local/qualification-music.log` et `.local/qualification-en-music.log` indiquent les répertoires contenant les rapports `audio.json`.
 
-## Mémoire et limites
+## Mémoire et limites avant optimisation
 
 La liaison utilise 18 600 208 octets de ROM avant remplissage, 254 143 octets d’EWRAM et 30 892 octets d’IWRAM. Les deux campagnes complètes retrouvent les mêmes valeurs minimales observées pour le tas aux menus de combat et la pile en fin d’image.
 

@@ -1,10 +1,14 @@
 # Emerald Battle Tower · État du projet
 
-**14 décembre 2026 · Les phases 0 à 10 sont terminées et vérifiées dans mGBA 0.10.5.** La version jouable est une cartouche de 32 Mio, autonome et hors ligne. La sauvegarde est manuelle. Ouvrir la ROM dans mGBA et appuyer sur START.
+**14 décembre 2026 · Les phases 0 à 10 sont terminées et vérifiées dans mGBA 0.10.5.** La version jouable est une cartouche de 16 Mio, autonome et hors ligne. La sauvegarde est manuelle. Ouvrir la ROM dans mGBA et appuyer sur START.
 
 [ROM GBA](../dist/emerald_battle_tower.gba) · [Guide de jeu](GUIDE.md) · [Plan de l’île](guide/carte-soleil.png) · [Vérifications](TESTING.md) · [Équilibrage](BALANCING.md)
 
-SHA-256 de la ROM `0c453ba6aa0c33c49b4a5474f44733f804164abfd18c60c90a27d35ae50e4fb6`. La [base fournie](../pokeemerald/) et le [brief](../PROMPT/EMERALD_BATTLE_TOWER.md) restent dans le dossier du projet. Le jeu et ses preuves ont été construits localement. Les ROM, les stratégies et le contenu de `.local/` restent privés. Le dépôt contient les sources et la documentation.
+SHA-256 de la ROM `12dc254ed66e91d2badc7d88b5568a4100786f8a43e9f9f3c556675c2f4207f1`. La [base fournie](../pokeemerald/) et le [brief](../PROMPT/EMERALD_BATTLE_TOWER.md) restent dans le dossier du projet. Le jeu et ses preuves ont été construits localement. Les ROM, les stratégies et le contenu de `.local/` restent privés. Le dépôt contient les sources et la documentation.
+
+## Mémoire · 14 décembre 2026
+
+Les neuf cartes jouables et leurs ressources restent dans la ROM. Les boîtes PC ne sont plus réservées en RAM. Le [budget détaillé](TECHNICAL_ARCHITECTURE.md#15-budget-de-la-version-jouable) donne les mesures avant et après. Les fiches en combat laissent 55 720 octets de tas disponibles contre 14 524. Les [tests](TESTING.md) couvrent les anciennes sauvegardes, la reprise et une nouvelle Coupe Corail. La qualification intégrale de phase 10 ci-dessous correspond à la ROM antérieure.
 
 ## Séparation du jeu et de la référence · 14 décembre 2026
 

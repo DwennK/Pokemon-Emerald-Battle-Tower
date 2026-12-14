@@ -40,6 +40,8 @@ def inspect(game, english):
     game.begin()
     game.wait()
     game.inputs('15')
+    check(not game.read('gLinkBattleSendBuffer') and not game.read('gLinkBattleRecvBuffer'),
+          'link buffers allocated during a solo match')
     before = session(game)
     original = game.visible()
     game.cursor('gActionSelectionCursor', 2)

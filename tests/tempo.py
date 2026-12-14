@@ -3,7 +3,7 @@ from battle import *
 
 
 def pace(game):
-    return game.read(game.read('gPokemonStoragePtr')+0x83d0+17,True)
+    return game.read(game.archive_address()+17,True)
 
 
 def frames(game):

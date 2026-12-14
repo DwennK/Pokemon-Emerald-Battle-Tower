@@ -69,7 +69,7 @@ def settings(game,source,lang,night):
 def free(game,tag,night):
     walk(game,{(88,30)})
     key(game,26,'u42 150 u34 17 a 90')
-    archive = game.read('gPokemonStoragePtr')+0x83d0
+    archive = game.archive_address()
     previous = game.block(archive,1968)
     key(game,26,'d r d r d')
     for i,expected in enumerate(ENVIRONMENTS):
@@ -87,7 +87,7 @@ def free(game,tag,night):
         inspect_backdrop(game,i+12*night,name)
         key(game,26,'a 30')
         # A field/battle transition can relocate the save blocks.
-        current = game.read('gPokemonStoragePtr')+0x83d0
+        current = game.archive_address()
         after = game.block(current,1968)
         check(after==previous,('official progress modified',hex(archive),hex(current),
               [j for j,(before,value) in enumerate(zip(previous,after)) if before!=value][:16]))

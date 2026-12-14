@@ -20,7 +20,7 @@ ROM = Path('dist/emerald_battle_tower.gba')
 
 def cartridge(path):
     data = path.read_bytes()
-    if len(data) != 32 * 1024 * 1024 or data[0xb2] != 0x96:
+    if len(data) != 16 * 1024 * 1024 or data[0xb2] != 0x96:
         raise ValueError(f'Invalid GBA cartridge size or header in {path}')
     if (sum(data[0xa0:0xbe]) + 0x19) & 255:
         raise ValueError(f'Invalid GBA checksum in {path}')

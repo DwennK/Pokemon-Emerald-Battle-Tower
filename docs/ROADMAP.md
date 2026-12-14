@@ -2,6 +2,12 @@
 
 **Phases 0 à 10 terminées et vérifiées sous mGBA.** [Version jouable et limites](PROGRESS.md) · [Guide](GUIDE.md) · [Résultats des tests](TESTING.md). Chaque étape ci-dessous décrit le critère de passage à la suivante.
 
+## Après la phase 10 · Mémoire
+
+- [x] Libérer les cases PC en RAM, conserver le format Flash et tester la reprise des anciens profils.
+- [x] Limiter les cartes et les ressources intégrées, ajuster le tampon de terrain et les allocations de combat.
+- [x] Mesurer le tas et la pile, reconstruire sans la référence et rejouer une coupe complète sous mGBA.
+
 ## Après la phase 10 · Séparation des sources
 
 - [x] Conserver dans `pokeemerald/` les 11 560 entrées originales vérifiées par empreinte.

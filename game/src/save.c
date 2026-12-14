@@ -176,36 +176,53 @@ static u8 WriteSaveSectorOrSlot(u16 sectorId, const struct SaveSectorLocation *l
     return status;
 }
 
+// Storage remains nine full sectors on Flash (versions 1 and 2).
+// Sector 13 ends with names, wallpaper ids and the competition archive.
+// No RAM address is manufactured for the omitted zero prefix.
+#define STORAGE_PREFIX (SECTOR_DATA_SIZE - sizeof(struct EbtStorage))
+typedef char EbtStorageLayout[
+    (sizeof(struct PokemonStorage) == NUM_PKMN_STORAGE_SECTORS * SECTOR_DATA_SIZE
+     && offsetof(struct PokemonStorage, boxNames) + sizeof(struct EbtStorage) == sizeof(struct PokemonStorage)
+     && offsetof(struct EbtStorage, ebtData) + EBT_ARCHIVE_BYTES == sizeof(struct EbtStorage)
+     && STORAGE_PREFIX % sizeof(u32) == 0
+     && sizeof(struct EbtStorage) <= SECTOR_DATA_SIZE) ? 1 : -1];
+
+static void PrepareSector(u16 id, const struct SaveSectorLocation *location)
+{
+    struct SaveSector *s = gReadWriteSector;
+    memset(s, 0, sizeof(*s));
+    s->id = id;
+    s->signature = SECTOR_SIGNATURE;
+    s->counter = gSaveCounter;
+    if (id < SECTOR_ID_PKMN_STORAGE_START)
+        memcpy(s->data, location->data, location->size);
+    else if (id == SECTOR_ID_PKMN_STORAGE_END)
+        memcpy(s->data + STORAGE_PREFIX, &gEbtStorage, sizeof(gEbtStorage));
+    // The eight all-zero sectors already have their correct checksum.
+    if (id < SECTOR_ID_PKMN_STORAGE_START)
+        s->checksum = CalculateChecksum(s->data, location->size);
+    else if (id == SECTOR_ID_PKMN_STORAGE_END)
+        s->checksum = CalculateChecksum(s->data + STORAGE_PREFIX, sizeof(gEbtStorage));
+}
+
+static void RestoreSector(u16 id, const struct SaveSector *s)
+{
+    if (id < SECTOR_ID_PKMN_STORAGE_START)
+        memcpy(gRamSaveSectorLocations[id].data, s->data, gRamSaveSectorLocations[id].size);
+    else if (id == SECTOR_ID_PKMN_STORAGE_END)
+        memcpy(&gEbtStorage, s->data + STORAGE_PREFIX, sizeof(gEbtStorage));
+}
+
 static u8 HandleWriteSector(u16 sectorId, const struct SaveSectorLocation *locations)
 {
-    u16 i;
     u16 sector;
-    u8 *data;
-    u16 size;
 
     // Adjust sector id for current save slot
     sector = sectorId + gLastWrittenSector;
     sector %= NUM_SECTORS_PER_SLOT;
     sector += NUM_SECTORS_PER_SLOT * (gSaveCounter % NUM_SAVE_SLOTS);
 
-    // Get current save data
-    data = locations[sectorId].data;
-    size = locations[sectorId].size;
-
-    // Clear temp save sector
-    for (i = 0; i < SECTOR_SIZE; i++)
-        ((u8 *)gReadWriteSector)[i] = 0;
-
-    // Set footer data
-    gReadWriteSector->id = sectorId;
-    gReadWriteSector->signature = SECTOR_SIGNATURE;
-    gReadWriteSector->counter = gSaveCounter;
-
-    // Copy current data to temp buffer for writing
-    for (i = 0; i < size; i++)
-        gReadWriteSector->data[i] = data[i];
-
-    gReadWriteSector->checksum = CalculateChecksum(data, size);
+    PrepareSector(sectorId, &locations[sectorId]);
 
     return TryWriteSector(sector, gReadWriteSector->data);
 }
@@ -313,8 +330,6 @@ static u8 HandleReplaceSector(u16 sectorId, const struct SaveSectorLocation *loc
 {
     u16 i;
     u16 sector;
-    u8 *data;
-    u16 size;
     u8 status;
 
     // Adjust sector id for current save slot
@@ -322,24 +337,7 @@ static u8 HandleReplaceSector(u16 sectorId, const struct SaveSectorLocation *loc
     sector %= NUM_SECTORS_PER_SLOT;
     sector += NUM_SECTORS_PER_SLOT * (gSaveCounter % NUM_SAVE_SLOTS);
 
-    // Get current save data
-    data = locations[sectorId].data;
-    size = locations[sectorId].size;
-
-    // Clear temp save sector.
-    for (i = 0; i < SECTOR_SIZE; i++)
-        ((u8 *)gReadWriteSector)[i] = 0;
-
-    // Set footer data
-    gReadWriteSector->id = sectorId;
-    gReadWriteSector->signature = SECTOR_SIGNATURE;
-    gReadWriteSector->counter = gSaveCounter;
-
-    // Copy current data to temp buffer for writing
-    for (i = 0; i < size; i++)
-        gReadWriteSector->data[i] = data[i];
-
-    gReadWriteSector->checksum = CalculateChecksum(data, size);
+    PrepareSector(sectorId, &locations[sectorId]);
 
     // Erase old save data
     EraseFlashSector(sector);
@@ -505,9 +503,7 @@ static u8 CopySaveSlotData(u16 sectorId, struct SaveSectorLocation *locations)
         // Only copy data for sectors whose signature and checksum fields are correct
         if (gReadWriteSector->signature == SECTOR_SIGNATURE && gReadWriteSector->checksum == checksum)
         {
-            u16 j;
-            for (j = 0; j < locations[id].size; j++)
-                ((u8 *)locations[id].data)[j] = gReadWriteSector->data[j];
+            RestoreSector(id, gReadWriteSector);
         }
     }
 
@@ -700,9 +696,9 @@ static void UpdateSaveAddresses(void)
         gRamSaveSectorLocations[i].size = sSaveSlotLayout[i].size;
     }
 
-    for (; i <= SECTOR_ID_PKMN_STORAGE_END; i++) //setting i to SECTOR_ID_PKMN_STORAGE_START does not match
+    for (; i <= SECTOR_ID_PKMN_STORAGE_END; i++)
     {
-        gRamSaveSectorLocations[i].data = (void *)(gPokemonStoragePtr) + sSaveSlotLayout[i].offset;
+        gRamSaveSectorLocations[i].data = NULL;
         gRamSaveSectorLocations[i].size = sSaveSlotLayout[i].size;
     }
 }
@@ -1154,7 +1150,29 @@ u8 EbtCheckFlash(void)
                 continue;
             }
             id = s->id;
-            if (CalculateChecksum(s->data, sSaveSlotLayout[id].size) != s->checksum)
+            if (id >= SECTOR_ID_PKMN_STORAGE_START)
+            {
+                // Empty boxes need one scan. A non-zero prefix with a valid
+                // checksum belongs to an incompatible save. A bad checksum
+                // can still be recovered from the other generation.
+                u16 prefix = id == SECTOR_ID_PKMN_STORAGE_END ? STORAGE_PREFIX : SECTOR_DATA_SIZE;
+                const u32 *words = (const u32 *)s->data;
+                u16 n;
+                for (n = 0; n < prefix / sizeof(u32) && !words[n]; n++);
+                if (n != prefix / sizeof(u32))
+                {
+                    if (CalculateChecksum(s->data, SECTOR_DATA_SIZE) == s->checksum)
+                        return SAVE_STATUS_CORRUPT;
+                    bad = TRUE;
+                    continue;
+                }
+                if (CalculateChecksum(s->data + prefix, SECTOR_DATA_SIZE - prefix) != s->checksum)
+                {
+                    bad = TRUE;
+                    continue;
+                }
+            }
+            else if (CalculateChecksum(s->data, sSaveSlotLayout[id].size) != s->checksum)
             {
                 bad = TRUE;
                 continue;
@@ -1238,7 +1256,7 @@ bool8 EbtLoadChecked(void)
         if (!id)
             gLastWrittenSector = i;
         mask |= 1 << id;
-        memcpy(gRamSaveSectorLocations[id].data, s->data, gRamSaveSectorLocations[id].size);
+        RestoreSector(id, s);
     }
     if (gSaveBlock2Ptr->filler_90[4] == 1)
     {

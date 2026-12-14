@@ -227,7 +227,7 @@ Le [démarrage du premier combat](../pokeemerald/src/battle_setup.c#L930) affect
 
 ## 12. Sauvegarde native v2
 
-Les 1 968 octets réservés à partir de `PokemonStorage + 0x83D0` terminent le secteur logique 13. Le stockage mesure désormais 35 712 octets. Un test de taille à la compilation et le script de liens empêchent tout dépassement. Aucun autre secteur ne change de taille. Le jeu n'emploie ni pointeur sauvegardé ni copie brute d'une structure C pour ce supplément. Voir [archive.c](../game/src/ebt/archive.c).
+Les 1 968 octets réservés à partir de `PokemonStorage + 0x83D0` terminent le secteur logique 13. Ce bloc occupe 35 712 octets en Flash et 2 108 octets en mémoire de travail. Un test de taille à la compilation et le script de liens empêchent tout dépassement. Aucun autre secteur ne change de taille. Le jeu n'emploie ni pointeur sauvegardé ni copie brute d'une structure C pour ce supplément. Voir [archive.c](../game/src/ebt/archive.c).
 
 | Octets relatifs | Format |
 | --- | --- |
@@ -279,15 +279,25 @@ La génération des [textes](../tools/language.py) vérifie les variables et les
 
 ## 15. Budget de la version jouable
 
-[Le script de liens](../game/ld_script.ld) place les constantes des modules EBT dans `ebt_data` après les deux banques graphiques natives à adresses fixes. Le remplissage étend le fichier à 32 Mio. Voir [les commandes et l’empreinte](BUILD.md).
+Le [script de liens](../game/ld_script.ld) enchaîne les banques graphiques puis les données EBT sans les deux intervalles à adresses fixes. La ROM contient 15 228 264 octets avant remplissage, soit 3 371 944 de moins que lors de la séparation. La cartouche de 16 Mio conserve 1 548 952 octets avant le prochain palier. Voir [la reconstruction](BUILD.md).
 
-| Région | Occupation | Capacité | Marge arithmétique |
-|---|---:|---:|---:|
-| ROM | 18 600 208 | 33 554 432 | 14 954 224 |
-| EWRAM | 254 143 | 262 144 | 8 001 |
-| IWRAM | 30 892 | 32 768 | 1 876 |
-| SaveBlock1 | 15 752 | 15 872 | 120 |
-| SaveBlock2 | 3 884 | 3 968 | 84 |
-| PokemonStorage | 35 712 | 35 712 | 0 |
+| Région en octets | Avant | Après | Capacité | Marge après |
+|---|---:|---:|---:|---:|
+| ROM avant remplissage | 18 600 208 | 15 228 264 | 33 554 432 | 18 326 168 |
+| EWRAM avec le tas | 254 143 | 250 287 | 262 144 | 11 857 |
+| IWRAM statique | 30 892 | 23 516 | 32 768 | 9 252 |
+| SaveBlock1 | 15 752 | 15 752 | 15 872 | 120 |
+| SaveBlock2 | 3 884 | 3 884 | 3 968 | 84 |
+| PokemonStorage en Flash | 35 712 | 35 712 | 35 712 | 0 |
 
-Toutes les valeurs sont en octets. Le tas est déjà réservé dans l’EWRAM. Sur le parcours de test, une fiche en combat a laissé 14 524 octets libres dans ce tas. Les huit mille octets de marge de la liaison restent en dehors du tas. La pile et les interruptions partagent la marge d’IWRAM. Les mesures ponctuelles en émulation figurent dans [TESTING](TESTING.md). Toute extension de la sauvegarde doit respecter la taille de ses secteurs et la validation de format.
+### Cartes et ressources
+
+[mapjson](../game/tools/mapjson/mapjson.cpp) conserve les identifiants historiques et produit les neuf cartes de `gMapGroup_Ebt` avec leurs événements, leurs connexions et leurs plans. Les identifiants des plans omis ont une entrée nulle. L’accès aux sauvegardes valide le groupe, la carte, le plan et les coordonnées. La carte la plus grande nécessite (58 + 15) × (56 + 14) cases avec bordure. Le générateur arrondit à 5 120 cases de 16 bits pour les transferts du BIOS, contre 10 240 auparavant. Chaque chargement initialise uniquement la zone nécessaire arrondie à 32 octets.
+
+Le [Makefile](../game/Makefile) sépare les scripts par carte et les ressources de décors, du PC et des tuiles par symbole. `--gc-sections` conserve les références transitives. Sur les 469 sections de scripts de cartes, 428 ont été écartées. Des routines historiques restent liées aux fonctions communes du moteur. Les sources et les ressources restent disponibles pour réutilisation.
+
+### Mémoire de travail et Flash
+
+- [Sauvegarde](../game/src/save.c) · Le retrait des 420 cases du PC, de l’index et de la réserve de déplacement économise 33 732 octets d’EWRAM. Les changements d’adresse des blocs 1 et 2 ne recopient plus le PC. La partie résidente conserve 140 octets de noms et de fonds pour la compatibilité, puis les 1 968 octets d’archive. Les secteurs 5 à 12 et le début du secteur 13 sont reconstruits à zéro. Le lecteur protège les données PC inattendues même si leur somme de contrôle est valide.
+- [Combat](../game/src/battle_util2.c) · Les deux tampons de liaison, la base secrète et les statistiques de montée de niveau sont inutiles en compétition. Leur allocation conditionnelle récupère 8 428 octets, en-têtes compris. Le [tas](../game/include/malloc.h) passe de 112 à 144 Kio. La [lecture de l’adresse des sprites](../game/src/pokemon_animation.c) traite la moitié basse comme non signée pour les animations.
+- Les structures `gLink` et `gRfu` résident en EWRAM. La pile et les interruptions partagent la marge d’IWRAM. Le tas fait déjà partie de l’EWRAM réservée. Les [mesures sous mGBA](TESTING.md) distinguent les octets libres à l’exécution des marges de liaison.
