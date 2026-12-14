@@ -85,6 +85,12 @@
 
 ## Phase 10 · Finitions et qualification
 
+### Refonte de l’île
+
+- [ ] Réaliser la [refonte tropicale validée et ses cinq nouveaux repères](docs/island/TODO.md) en préservant le pavillon Séviper et son accès à pied. Suivre les maquettes [Soleil](docs/island/soleil.png) et [Lune](docs/island/lune.png).
+
+### Qualification finale
+
 - [ ] Finaliser graphismes, décors, tribunes, personnages, transitions, générique, sons, musiques et traductions.
 - [ ] Qualifier vitesses natives, animations indépendantes, durée réelle par segment, mémoire et cadence.
 - [ ] Rejouer l’ensemble des tests, examiner chaque écran FR/EN et revalider les témoins après toute modification de comportement.

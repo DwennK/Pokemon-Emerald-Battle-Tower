@@ -1,6 +1,8 @@
 # Emerald Battle Tower · État du projet
 
-**14 décembre 2026 · Phase 8 terminée.** Le propriétaire a validé l’architecture GBA. Le dossier [pokeemerald](pokeemerald/) fourni localement est la base de travail. Le [brief](PROMPT/EMERALD_BATTLE_TOWER.md) est intact. Le dépôt Git local est initialisé sur `main`, sans commit ni publication.
+**14 décembre 2026 · Phase 8 terminée, phase 9 en cours.** Le propriétaire a validé l’architecture GBA. Le dossier [pokeemerald](pokeemerald/) fourni localement est la base de travail. Le [brief](PROMPT/EMERALD_BATTLE_TOWER.md) est intact.
+
+La [refonte de l’île](docs/island/TODO.md) est validée pour la phase 10. Les maquettes Soleil et Lune restent à intégrer au jeu. Les liens vers `.local/` et les ROM dans les bilans ci-dessous désignent des fichiers de travail privés.
 
 ## Phase 8 · Champions, Séviper et Lune
 

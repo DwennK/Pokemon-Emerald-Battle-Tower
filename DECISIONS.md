@@ -20,6 +20,7 @@
 - **D11 · 14 décembre 2026.** Le propriétaire demande de conserver le bâtiment Séviper. Le jardin et le bâtiment proviennent des blocs fournis. Le pavillon est accessible à l’ouest. Sa fonction actuelle de conseil reste réversible.
 - **D12 · 14 décembre 2026.** La ROM de travail a un nom distinct pour isoler sa sauvegarde. La version 1 du profil utilise la zone réservée du bloc 2. Une sauvegarde partielle, inconnue ou endommagée bloque l’écriture. La restauration d’une autre génération reste un chantier de phase 6.
 - **D13 · 14 décembre 2026.** Quatre intérieurs réutilisent des plans fournis avec leurs propres événements EBT. Le stade et le centre présentent les futurs services. Aucun lancement de compétition avant les phases suivantes.
+- **D14 · 14 décembre 2026.** Le propriétaire valide les [deux maquettes de l’île](docs/island/TODO.md) pour la phase 10. Conserver le pavillon Séviper de D11. Intégrer le ferry Wailord, le bar Ludicolo, la fontaine Milobellus, le dojo Hariyama et le phare Pharamp sur une île aux côtes irrégulières. Garder la même géographie pour Soleil et Lune.
 
 ## Architecture retenue et compromis
 
