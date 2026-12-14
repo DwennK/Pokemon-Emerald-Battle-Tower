@@ -1,61 +1,79 @@
 # Pokémon Emerald Battle Tower
 
-Un jeu de compétition solo sur Game Boy Advance, en français et en anglais. Choisis six Pokémon de location et leurs objets. À chaque rencontre, observe l’équipe adverse et choisis les trois qui entreront en combat. Les six restent les mêmes jusqu’à la fin de la série.
+A single-player battle game for Game Boy Advance, playable in English and French. Rent six Pokémon and choose their held items. Before each 3-on-3 battle, scout your opponent’s team and pick the three you’ll send out. Your six Pokémon and their items stay locked for the whole series.
 
-L’île réunit les coupes du stade, le parcours des champions, le dojo de combat libre et le pavillon Séviper. Après la victoire finale de Soleil, ouvre START puis Parcours pour choisir Lune. Chaque parcours garde ses propres titres et records.
+[Player guide (French)](docs/GUIDE.md) · [Day map](docs/guide/carte-soleil.png) · [Night map](docs/guide/carte-lune.png)
 
-[Guide de jeu](docs/GUIDE.md) · [Plan de jour](docs/guide/carte-soleil.png) · [Plan de nuit](docs/guide/carte-lune.png)
+## Sun and Moon
 
-## Dans la ROM
+**Sun is the first campaign. Moon is New Game+.** The island turns to night in Moon, but the paths and buildings stay the same. All 118 Trainers return with six entirely different Pokémon each. Of those Trainers, 112 get a higher AI level and the other six are already at the highest level. You’ll also see new dialogue and a second ending.
 
-| Ferry Wailord | Le pavillon Séviper | Coupe Corail |
+### How to unlock Moon
+
+1. Win all **10 cup titles** at the Stadium.
+2. Earn all **8 crests** in the Champions Tower and win the **High League**.
+3. Head west to the Seviper Pavilion and win the **Golden Fang**, the final battle of Sun.
+4. Back on the island, choose **START → Route → Moon**.
+
+You can switch back to Sun from the same menu. Both routes share one save file, but each tracks its own 20 events, titles and records. Starting Moon leaves your Sun progress intact.
+
+## In-game screenshots
+
+| Wailord Ferry | Seviper Pavilion | Coral Cup |
 |:---:|:---:|:---:|
-| ![Ferry](docs/guide/ferry.png) | [![Séviper](docs/guide/seviper-lune.png)](docs/guide/seviper-lune-4x.png) | ![Combat au stade](docs/guide/combat.png) |
+| ![Wailord Ferry](docs/guide/ferry.png) | [![Seviper Pavilion at night](docs/guide/seviper-lune.png)](docs/guide/seviper-lune-4x.png) | ![A battle at the Stadium](docs/guide/combat.png) |
 
-Ces captures viennent du cœur mGBA à la résolution native de 240 × 160. Les [plans](docs/GUIDE.md#les-deux-parcours) sont assemblés à partir des tuiles et palettes du jeu.
+These screenshots were captured in mGBA at the GBA’s native resolution of 240 × 160. The [island maps](docs/GUIDE.md#les-deux-parcours) were assembled from the game’s tiles and palettes.
 
-## L’île des compétitions
+## Exploring the island
 
-Les deux maquettes ci-dessous ont guidé la [refonte de l’île](docs/island/TODO.md). Dans le jeu, le ferry Wailord accoste au sud de la fontaine Milobellus. Pars vers le nord-ouest pour rejoindre le stade, puis suis le pont à l’ouest pour accéder au jardin de Séviper.
+The Wailord Ferry docks just south of the Milotic fountain. Head northwest to the Stadium or cross the western bridge to reach Seviper’s garden. For a practice battle that won’t affect your records, visit the dojo in the southeast.
 
-### Soleil · Jour
+The two concept images below guided the [island redesign](docs/island/TODO.md).
 
-[![La baie de jour, du pavillon Séviper à l’ouest au phare Pharamp à l’est](docs/island/soleil.png)](docs/island/soleil.png)
+### Sun · Day
 
-### Lune · Nuit
+[![The bay by day, from the Seviper Pavilion in the west to the Ampharos lighthouse in the east](docs/island/soleil.png)](docs/island/soleil.png)
 
-[![L’île de nuit, avec la fontaine Milobellus illuminée et le faisceau du phare sur la baie](docs/island/lune.png)](docs/island/lune.png)
+### Moon · Night
 
-[Consulter le bilan illustré de la refonte](docs/island/TODO.md)
+[![The island at night, with the Milotic fountain lit up and the lighthouse beam sweeping across the bay](docs/island/lune.png)](docs/island/lune.png)
 
-## Organisation du projet
+[View the illustrated redesign notes (French)](docs/island/TODO.md)
 
-| Dossier | Contenu |
+## Project layout
+
+| Directory | Contents |
 |---|---|
-| [game/](game/) | Moteur GBA, code de compétition, cartes, sons et graphismes du jeu |
-| [game/data/ebt/source/](game/data/ebt/source/) | Tables à modifier pour les locations, les adversaires, les règles et les textes |
-| [tools/](tools/) et [tests/](tests/) | Générateurs, contrôles et scénarios mGBA |
-| [docs/](docs/) | Guide, décisions, architecture et résultats des essais |
-| [pokeemerald/](pokeemerald/) | Base originale fournie, conservée pour consultation |
-| `build/` et `game/build/` | Résultats locaux des contrôles et de la compilation ARM |
-| `dist/` | ROM jouable générée localement |
+| [game/](game/) | GBA engine, competition logic, maps, audio and graphics |
+| [game/data/ebt/source/](game/data/ebt/source/) | Editable tables for rentals, opponents, rules and text |
+| [tools/](tools/) and [tests/](tests/) | Generators, validation tools and mGBA test scenarios |
+| [docs/](docs/) | Player guide, design decisions, architecture and test results in French |
+| [pokeemerald/](pokeemerald/) | Original source tree kept for reference |
+| `build/` and `game/build/` | Local test and ARM build outputs |
+| `dist/` | Locally built ROM |
 
-Pour reprendre un bâtiment, consulter ses plans, tuiles et scripts dans la référence, puis intégrer les ressources nécessaires dans `game/`. Le jeu se construit et fonctionne sans le dossier `pokeemerald/`.
+When adapting a building, consult its maps, tiles and scripts in the reference tree, then copy the required assets into `game/`. The game builds and runs without `pokeemerald/`.
 
-## Compiler le jeu
+## Building the game
 
-Ce projet non officiel s’appuie sur [pret/pokeemerald à la révision 6794a61](https://github.com/pret/pokeemerald/tree/6794a61). Le dépôt contient les sources. La ROM jouable se construit localement.
+This unofficial project is based on [pret/pokeemerald at revision 6794a61](https://github.com/pret/pokeemerald/tree/6794a61). The repository contains the source code. Build the playable ROM locally.
 
-Après avoir [installé les outils](docs/BUILD.md), lancer depuis la racine du dépôt
+After [installing the tools](docs/BUILD.md), run the following command from the repository root.
 
 ```sh
 make -j6 game
 ```
 
-Ouvrir `dist/emerald_battle_tower.gba` dans mGBA. La commande `make check` lance les contrôles des données et des règles. Avec le cœur mGBA installé, `make island-test` vérifie le parcours sur l’île.
+Open `dist/emerald_battle_tower.gba` in mGBA.
 
-`make isolated-test` recompile sans la référence, régénère les deux rives, compare les ROM octet par octet puis teste le jeu dans mGBA. `make reference-check` vérifie séparément les sources originales.
+## Running checks
 
-Les sauvegardes et les stratégies gagnantes restent privées. Les cibles `series-test`, `archive-test`, `venues-test`, `gates-test` et `fair-test` nécessitent ces outils de développement locaux. Les contrôles de fin de jeu, des musiques et du registre nécessitent aussi les sauvegardes de la [campagne correspondante](docs/BALANCING.md).
+- `make check` validates the game data and competition rules.
+- `make island-test` tests island navigation using the mGBA core.
+- `make isolated-test` rebuilds the game without the reference tree, regenerates both shores, compares the ROMs byte for byte and runs the game in mGBA.
+- `make reference-check` verifies the original source files separately.
 
-[Avancement](docs/PROGRESS.md) · [Feuille de route](docs/ROADMAP.md) · [Règles](docs/COMPETITION_RULES.md) · [Locations](docs/RENTAL_SYSTEM.md) · [Tests](docs/TESTING.md)
+Save files and winning strategies are private. The `series-test`, `archive-test`, `venues-test`, `gates-test` and `fair-test` targets require local development tools that are kept private. The postgame, music and campaign report checks also require saves from the [matching campaign](docs/BALANCING.md).
+
+[Progress](docs/PROGRESS.md) · [Roadmap](docs/ROADMAP.md) · [Competition rules](docs/COMPETITION_RULES.md) · [Rentals](docs/RENTAL_SYSTEM.md) · [Testing](docs/TESTING.md)
