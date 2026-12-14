@@ -541,6 +541,7 @@ gSpecials::
 	def_special CloseDeptStoreElevatorWindow
 	def_special TrySetBattleTowerLinkType
 	def_special EbtLanguage
+	def_special EbtSupport
 	def_special EbtOpenMenu, waitstate=1
 	def_special EbtOpenRental, waitstate=1
 	def_special EbtOpenGear, waitstate=1

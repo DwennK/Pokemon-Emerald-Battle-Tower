@@ -1,4 +1,5 @@
 #include "global.h"
+#include "ebt_coast.h"
 #include "ebt.h"
 #include "overworld.h"
 #include "battle_pyramid.h"
@@ -1476,6 +1477,7 @@ static void OverworldBasic(void)
     BuildOamBuffer();
     UpdatePaletteFade();
     UpdateTilesetAnimations();
+    EbtCoastMusic();
     DoScheduledBgTilemapCopiesToVram();
 }
 
@@ -1717,6 +1719,20 @@ void CB2_ContinueSavedGame(void)
         ResetWinStreaks();
 
     LoadSaveblockMapHeader();
+    if (EbtOnCoast() && EbtOldCoast())
+    {
+        // Pre-tropical outdoor player, NPC and view coordinates refer to
+        // different buildings. Re-enter the same shore on a safe public tile.
+        bool8 west = gSaveBlock1Ptr->location.mapNum == MAP_NUM(MAP_EBT_ISLAND);
+        SetWarpDestination(gSaveBlock1Ptr->location.mapGroup, gSaveBlock1Ptr->location.mapNum,
+                           WARP_ID_NONE, west ? EBT_LANDING_X : EBT_EAST_LANDING_X,
+                           west ? EBT_LANDING_Y : EBT_EAST_LANDING_Y);
+        ResetInitialPlayerAvatarState();
+        WarpIntoMap();
+        PlayTimeCounter_Start();
+        SetMainCallback2(CB2_LoadMap);
+        return;
+    }
     ClearDiveAndHoleWarps();
     trainerHillMapId = GetCurrentTrainerHillMapId();
     if (gMapHeader.mapLayoutId == LAYOUT_BATTLE_FRONTIER_BATTLE_PYRAMID_FLOOR)

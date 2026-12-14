@@ -8,6 +8,7 @@ import subprocess
 import tempfile
 from hashlib import sha256
 from contextlib import ExitStack
+from routes import WEST, RECEPTION, SELECTION, STADIUM_DOOR, GARDEN, FANG, BRIDGE, STAIRS
 
 ROOT = Path(__file__).resolve().parents[2]
 ROM = Path(os.environ.get("EBT_QUALIFIED_ROM", ROOT / "pokeemerald/emerald_battle_tower.gba")).resolve()
@@ -147,7 +148,7 @@ def run():
         game = begin(path, fixture)
         row = visit(tag+"-continue", "190 s 15", 3, lang=lang)
         check(row["status"] == 1, tag)
-        visit(tag+"-loaded", "a 180", zone=0, xy=(26,31), lang=lang)
+        visit(tag+"-loaded", "a 180", zone=0, xy=(47,39), lang=lang)
 
     with tempfile.TemporaryDirectory(dir=output) as tmp, ExitStack() as stack:
         path = Path(tmp)
@@ -165,7 +166,7 @@ def run():
         visit("keyboard", "a t u u r", 5)
         visit("confirm", "r r r r a l l l a d l l a s", 6)
         visit("name-edit", "b", 5)
-        visit("arrival", "s a 180", zone=0, xy=(26,31), lang=0)
+        visit("arrival", "s a 180", zone=0, xy=(47,39), lang=0)
         visit("settings", "s 22", zone=0)
         visit("cancel", "d d d a b", zone=0)
         check(game.read("gSaveCounter") == 0, "cancelled save")
@@ -177,19 +178,19 @@ def run():
         report["saveBytes"] = len(first)
 
         resume("fr", first)
-        run_pos = visit("arch", "u65 14", zone=0)
-        visit("bridge", "l148 20", zone=0, xy=(8,23))
-        visit("seviper", "u60 16", zone=0)
-        visit("pavilion", "u50 145", zone=4)
+        run_pos = visit("arch", WEST, zone=0, xy=(38,22))
+        visit("bridge", BRIDGE, zone=0, xy=(8,22))
+        visit("seviper", STAIRS, zone=0, xy=(8,20))
+        visit("pavilion", "u38 145", zone=4)
         visit("stairs", "d55 140", zone=0)
         game.close()
 
         resume("garden", first)
-        visit("garden", "u65 14 l148 20 u60 16 l29 20 u30 19 u14 19 r 13",
-              zone=0, xy=(5,11))
+        visit("garden", GARDEN + " l29 20 u30 19 u14 19 r 13",
+              zone=0, xy=(5,15))
         game.close()
         resume("pike", first)
-        visit("pike-guide", "u65 14 l148 20 u60 16 u50 145 u44 21 a 300", xy=(5,6))
+        visit("pike-guide", FANG + " 180", xy=(5,6))
         visit("pike-saved", "b 155 s 30 d d d a a 480", zone=4)
         check(game.read("gSaveCounter") == 2, "indoor save")
         game.close()
@@ -198,7 +199,7 @@ def run():
         game.close()
 
         resume("west", first)
-        visit("reception", "u90 18 l92 22 u35 130", zone=1)
+        visit("reception", RECEPTION, zone=1)
         visit("desk", "u12 14 r18 14 a 300", zone=1)
         visit("profile", "a 65", zone=1)
         visit("settings-en", "a d a d a", zone=1, lang=1)
@@ -207,19 +208,19 @@ def run():
         game.close()
 
         resume("east", first)
-        visit("selection", "u90 18 r133 20 u35 135", zone=3)
+        visit("selection", SELECTION, zone=3)
         visit("exit-east", "d50 145", zone=0)
         game.close()
 
         resume("north", first)
-        visit("stadium", "u120 140", zone=2)
+        visit("stadium", STADIUM_DOOR, zone=2)
         visit("exit-north", "d55 150", zone=0)
         game.close()
 
         resume("speed", first)
         walk_pos = visit("walk", "bu65 14", zone=0)
-        check(run_pos["y"] < walk_pos["y"] < 31, "B slows movement")
-        visit("rail", "d120 25", zone=0, xy=(26,32))
+        check(run_pos["y"] < walk_pos["y"] < 39, "B slows movement")
+        visit("rail", "d120 25", zone=0, xy=(47,41))
         game.close()
 
         resume("settings", first)
@@ -230,7 +231,7 @@ def run():
         game.close()
         second = sav.read_bytes()
         resume("en", second, 1)
-        visit("english-desk", "u90 18 l92 22 u35 130 u12 14 r18 14 a 300", zone=1, lang=1)
+        visit("english-desk", RECEPTION + " u12 14 r18 14 a 300", zone=1, lang=1)
         game.close()
 
         game = begin(path)

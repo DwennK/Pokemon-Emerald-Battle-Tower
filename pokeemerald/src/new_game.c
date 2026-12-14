@@ -1,4 +1,5 @@
 #include "global.h"
+#include "ebt_coast.h"
 #include "ebt.h"
 #include "new_game.h"
 #include "constants/flags.h"
@@ -128,7 +129,7 @@ static void ClearFrontierRecord(void)
 
 static void WarpToIsland(void)
 {
-    SetWarpDestination(MAP_GROUP(MAP_EBT_ISLAND), MAP_NUM(MAP_EBT_ISLAND), WARP_ID_NONE, 26, 31);
+    SetWarpDestination(MAP_GROUP(MAP_EBT_ISLAND), MAP_NUM(MAP_EBT_ISLAND), WARP_ID_NONE, EBT_LANDING_X, EBT_LANDING_Y);
     WarpIntoMap();
 }
 

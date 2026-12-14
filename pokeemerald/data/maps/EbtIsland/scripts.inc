@@ -26,9 +26,9 @@ Ebt_Pier_Done:
 	release
 	end
 Ebt_Pier_FrText:
-	.string "Bienvenue sur le quai !\nLa place est au nord.$"
+	.string "Bienvenue à bord du Wailord !\nLa place est au nord du quai.$"
 Ebt_Pier_EnText:
-	.string "Welcome to the pier!\nThe plaza is due north.$"
+	.string "Welcome aboard the Wailord!\nThe plaza is north of the pier.$"
 
 Ebt_Guide::
 	lock
@@ -43,9 +43,9 @@ Ebt_Guide_Done:
 	release
 	end
 Ebt_Guide_FrText:
-	.string "Accueil à gauche, stade en face.\nLes équipes sont à droite.$"
+	.string "Le stade est au nord-ouest.\nLonge la fontaine par la gauche.$"
 Ebt_Guide_EnText:
-	.string "Reception left, stadium ahead.\nTeam center to the right.$"
+	.string "The stadium is northwest.\nKeep left at the fountain.$"
 
 Ebt_Fan::
 	lock
@@ -457,9 +457,9 @@ Ebt_SignArena_Done:
 	releaseall
 	end
 Ebt_SignArena_FrText:
-	.string "DOJO DU LAGON\nCombats libres, dix terrains.$"
+	.string "DOJO HARIYAMA\nCombats libres, dix terrains.$"
 Ebt_SignArena_EnText:
-	.string "LAGOON DOJO\nFree battles on ten terrains.$"
+	.string "HARIYAMA DOJO\nFree battles on ten terrains.$"
 
 Ebt_SignRecords::
 	lockall
@@ -561,3 +561,249 @@ Ebt_TowerGuide_FrText:
 	.string "Trois rivaux puis un champion.\nLes six restent les mêmes.$"
 Ebt_TowerGuide_EnText:
 	.string "Three rivals, then a champion.\nBring the same six for all four.$"
+
+Ebt_Light::
+	lockall
+	specialvar VAR_RESULT, EbtLanguage
+	goto_if_eq VAR_RESULT, 1, Ebt_Light_En
+	msgbox Ebt_Light_FrText, MSGBOX_DEFAULT
+	goto Ebt_Light_Done
+Ebt_Light_En:
+	msgbox Ebt_Light_EnText, MSGBOX_DEFAULT
+Ebt_Light_Done:
+	releaseall
+	end
+Ebt_Light_FrText:
+	.string "PHARE PHARAMP\nLa nuit, son feu guide Wailord.$"
+Ebt_Light_EnText:
+	.string "AMPHAROS LIGHTHOUSE\nIt guides Wailord home at night.$"
+
+Ebt_Spout::
+	lock
+	faceplayer
+	specialvar VAR_RESULT, EbtLanguage
+	goto_if_eq VAR_RESULT, 1, Ebt_Spout_En
+	msgbox Ebt_Spout_FrText, MSGBOX_DEFAULT
+	goto Ebt_Spout_Done
+Ebt_Spout_En:
+	msgbox Ebt_Spout_EnText, MSGBOX_DEFAULT
+Ebt_Spout_Done:
+	release
+	end
+Ebt_Spout_FrText:
+	.string "Un jet à tribord ! Wailord\nsalue les nouveaux arrivants.$"
+Ebt_Spout_EnText:
+	.string "A spout to starboard! Wailord\nwelcomes the new arrivals.$"
+
+Ebt_Statue::
+	lock
+	faceplayer
+	specialvar VAR_RESULT, EbtLanguage
+	goto_if_eq VAR_RESULT, 1, Ebt_Statue_En
+	msgbox Ebt_Statue_FrText, MSGBOX_DEFAULT
+	goto Ebt_Statue_Done
+Ebt_Statue_En:
+	msgbox Ebt_Statue_EnText, MSGBOX_DEFAULT
+Ebt_Statue_Done:
+	release
+	end
+Ebt_Statue_FrText:
+	.string "Fais un tour de la fontaine de\nMilobellus avant ton premier duel !$"
+Ebt_Statue_EnText:
+	.string "Circle the Milotic fountain\nbefore your first match!$"
+
+Ebt_Purr::
+	lock
+	faceplayer
+	specialvar VAR_RESULT, EbtLanguage
+	goto_if_eq VAR_RESULT, 1, Ebt_Purr_En
+	msgbox Ebt_Purr_FrText, MSGBOX_DEFAULT
+	goto Ebt_Purr_Done
+Ebt_Purr_En:
+	msgbox Ebt_Purr_EnText, MSGBOX_DEFAULT
+Ebt_Purr_Done:
+	release
+	end
+Ebt_Purr_FrText:
+	.string "Skitty se frotte à ta jambe.\nIl ronronne.$"
+Ebt_Purr_EnText:
+	.string "Skitty brushes your leg\nand starts purring.$"
+
+Ebt_Spark::
+	lock
+	faceplayer
+	specialvar VAR_RESULT, EbtLanguage
+	goto_if_eq VAR_RESULT, 1, Ebt_Spark_En
+	msgbox Ebt_Spark_FrText, MSGBOX_DEFAULT
+	goto Ebt_Spark_Done
+Ebt_Spark_En:
+	msgbox Ebt_Spark_EnText, MSGBOX_DEFAULT
+Ebt_Spark_Done:
+	release
+	end
+Ebt_Spark_FrText:
+	.string "Pikachu tend une oreille vers\nla musique de la plage.$"
+Ebt_Spark_EnText:
+	.string "Pikachu perks up at the music\ncoming from the beach.$"
+
+Ebt_Splash::
+	lock
+	faceplayer
+	specialvar VAR_RESULT, EbtLanguage
+	goto_if_eq VAR_RESULT, 1, Ebt_Splash_En
+	msgbox Ebt_Splash_FrText, MSGBOX_DEFAULT
+	goto Ebt_Splash_Done
+Ebt_Splash_En:
+	msgbox Ebt_Splash_EnText, MSGBOX_DEFAULT
+Ebt_Splash_Done:
+	release
+	end
+Ebt_Splash_FrText:
+	.string "Azumarill fait rebondir sa queue\nau rythme de la cascade.$"
+Ebt_Splash_EnText:
+	.string "Azumarill bobs its tail in time\nwith the waterfall.$"
+
+Ebt_Drinks::
+	lock
+	faceplayer
+	specialvar VAR_RESULT, EbtLanguage
+	goto_if_eq VAR_RESULT, 1, Ebt_Drinks_En
+	msgbox Ebt_Drinks_FrText, MSGBOX_DEFAULT
+	goto Ebt_Drinks_Done
+Ebt_Drinks_En:
+	msgbox Ebt_Drinks_EnText, MSGBOX_DEFAULT
+Ebt_Drinks_Done:
+	release
+	end
+Ebt_Drinks_FrText:
+	.string "Bienvenue au bar Ludicolo !\nUn jus de Baie bien frais ?$"
+Ebt_Drinks_EnText:
+	.string "Welcome to the Ludicolo bar!\nFancy a fresh Berry juice?$"
+
+Ebt_Dance::
+	lock
+	faceplayer
+	specialvar VAR_RESULT, EbtLanguage
+	goto_if_eq VAR_RESULT, 1, Ebt_Dance_En
+	msgbox Ebt_Dance_FrText, MSGBOX_DEFAULT
+	goto Ebt_Dance_Done
+Ebt_Dance_En:
+	msgbox Ebt_Dance_EnText, MSGBOX_DEFAULT
+Ebt_Dance_Done:
+	release
+	end
+Ebt_Dance_FrText:
+	.string "Un pas à gauche, deux à droite !\nÀ toi de suivre les Joliflor !$"
+Ebt_Dance_EnText:
+	.string "One step left, two steps right!\nTry to keep up with Bellossom!$"
+
+Ebt_Brook::
+	lock
+	faceplayer
+	specialvar VAR_RESULT, EbtLanguage
+	goto_if_eq VAR_RESULT, 1, Ebt_Brook_En
+	msgbox Ebt_Brook_FrText, MSGBOX_DEFAULT
+	goto Ebt_Brook_Done
+Ebt_Brook_En:
+	msgbox Ebt_Brook_EnText, MSGBOX_DEFAULT
+Ebt_Brook_Done:
+	release
+	end
+Ebt_Brook_FrText:
+	.string "D’ici, on voit la rivière se jeter\ndans la baie, derrière le pont.$"
+Ebt_Brook_EnText:
+	.string "From up here you can see the\nriver flow into the bay.$"
+
+Ebt_Spar::
+	lock
+	faceplayer
+	specialvar VAR_RESULT, EbtLanguage
+	goto_if_eq VAR_RESULT, 1, Ebt_Spar_En
+	msgbox Ebt_Spar_FrText, MSGBOX_DEFAULT
+	goto Ebt_Spar_Done
+Ebt_Spar_En:
+	msgbox Ebt_Spar_EnText, MSGBOX_DEFAULT
+Ebt_Spar_Done:
+	release
+	end
+Ebt_Spar_FrText:
+	.string "À deux pas du cercle de sable,\nle dojo ouvre ses portes à tous.$"
+Ebt_Spar_EnText:
+	.string "The dojo by the sand ring is\nopen to everyone.$"
+
+Ebt_Vista::
+	lock
+	faceplayer
+	specialvar VAR_RESULT, EbtLanguage
+	goto_if_eq VAR_RESULT, 1, Ebt_Vista_En
+	msgbox Ebt_Vista_FrText, MSGBOX_DEFAULT
+	goto Ebt_Vista_Done
+Ebt_Vista_En:
+	msgbox Ebt_Vista_EnText, MSGBOX_DEFAULT
+Ebt_Vista_Done:
+	release
+	end
+Ebt_Vista_FrText:
+	.string "J’aperçois la lanterne de Pharamp\nsur la pointe au sud-est.$"
+Ebt_Vista_EnText:
+	.string "I can see the Ampharos beacon\non the southeastern cape.$"
+
+Ebt_Cheers::
+	lock
+	faceplayer
+	specialvar VAR_RESULT, EbtSupport
+	goto_if_eq VAR_RESULT, 2, Ebt_CheersFinal
+	goto_if_eq VAR_RESULT, 1, Ebt_CheersWin
+	specialvar VAR_RESULT, EbtLanguage
+	goto_if_eq VAR_RESULT, 1, Ebt_CheersNewEn
+	msgbox Ebt_CheersNewFrText, MSGBOX_DEFAULT
+	goto Ebt_CheersDone
+Ebt_CheersNewEn:
+	msgbox Ebt_CheersNewEnText, MSGBOX_DEFAULT
+	goto Ebt_CheersDone
+Ebt_CheersWin:
+	specialvar VAR_RESULT, EbtLanguage
+	goto_if_eq VAR_RESULT, 1, Ebt_CheersWinEn
+	msgbox Ebt_CheersWinFrText, MSGBOX_DEFAULT
+	goto Ebt_CheersDone
+Ebt_CheersWinEn:
+	msgbox Ebt_CheersWinEnText, MSGBOX_DEFAULT
+	goto Ebt_CheersDone
+Ebt_CheersFinal:
+	specialvar VAR_RESULT, EbtLanguage
+	goto_if_eq VAR_RESULT, 1, Ebt_CheersFinalEn
+	msgbox Ebt_CheersFinalFrText, MSGBOX_DEFAULT
+	goto Ebt_CheersDone
+Ebt_CheersFinalEn:
+	msgbox Ebt_CheersFinalEnText, MSGBOX_DEFAULT
+Ebt_CheersDone:
+	release
+	end
+Ebt_CheersNewFrText:
+	.string "Je te garde une place en tribune.\nVise ton premier trophée !$"
+Ebt_CheersNewEnText:
+	.string "I saved you a seat in the stands.\nGo for your first trophy!$"
+Ebt_CheersWinFrText:
+	.string "Bravo pour ton titre ! Dehors,\nil pleut des confettis !$"
+Ebt_CheersWinEnText:
+	.string "You won a title! It’s raining\nconfetti outside the stadium!$"
+Ebt_CheersFinalFrText:
+	.string "Le Crochet d’or ! Toute la baie\nparle de ton dernier duel !$"
+Ebt_CheersFinalEnText:
+	.string "The Golden Fang! The whole bay\nis talking about your last duel!$"
+
+Ebt_Ferry::
+	lockall
+	specialvar VAR_RESULT, EbtLanguage
+	goto_if_eq VAR_RESULT, 1, Ebt_Ferry_En
+	msgbox Ebt_Ferry_FrText, MSGBOX_DEFAULT
+	goto Ebt_Ferry_Done
+Ebt_Ferry_En:
+	msgbox Ebt_Ferry_EnText, MSGBOX_DEFAULT
+Ebt_Ferry_Done:
+	releaseall
+	end
+Ebt_Ferry_FrText:
+	.string "FERRY WAILORD\nLe prochain départ attendra.$"
+Ebt_Ferry_EnText:
+	.string "WAILORD FERRY\nOur next voyage can wait.$"

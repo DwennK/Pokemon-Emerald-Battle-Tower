@@ -1,4 +1,5 @@
 #include "global.h"
+#include "ebt_coast.h"
 #include "ebt.h"
 #include "battle_pyramid.h"
 #include "bg.h"
@@ -439,6 +440,13 @@ static void LoadSavedMapView(void)
     u16 *mapView;
     s32 width;
     mapView = gSaveBlock1Ptr->mapView;
+    if (EbtOnCoast())
+    {
+        // These maps have no destructible objects. Use current collision data
+        // even when a save includes a cached view from the previous layout.
+        ClearSavedMapView();
+        return;
+    }
     if (SavedMapViewIsEmpty())
         return;
 
@@ -866,6 +874,9 @@ void CopySecondaryTilesetToVram(struct MapLayout const *mapLayout)
 
 void CopySecondaryTilesetToVramUsingHeap(struct MapLayout const *mapLayout)
 {
+    // The connected EBT shores share a single tile ring across the seam.
+    if (EbtOnCoast())
+        return;
     CopyTilesetToVramUsingHeap(mapLayout->secondaryTileset, NUM_TILES_TOTAL - NUM_TILES_IN_PRIMARY, NUM_TILES_IN_PRIMARY);
 }
 

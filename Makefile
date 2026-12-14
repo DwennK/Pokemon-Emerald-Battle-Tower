@@ -75,6 +75,21 @@ battle-test: game .local/runner
 series-test: game .local/runner
 	python3 tools/tests/series.py --retry --replay
 
+.PHONY: coast
+coast:
+	mkdir -p build/coast
+	$(CC) -std=c11 -O2 $(WARN) tools/coast/island.c -o build/coast/bake -lm
+	build/coast/bake
+	python3 tools/island.py
+
+.PHONY: atlas
+atlas:
+	python3 tools/atlas.py
+
+.PHONY: coast-test
+coast-test: game .local/runner
+	python3 tools/tests/coast.py --talk --doors $(COAST_ARGS)
+
 .PHONY: archive-test
 archive-test: game .local/runner
 	python3 tools/tests/archive.py

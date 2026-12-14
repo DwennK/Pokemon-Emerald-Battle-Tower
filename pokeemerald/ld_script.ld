@@ -626,7 +626,6 @@ SECTIONS {
         src/player_pc.o(.rodata);
         src/intro.o(.rodata);
         src/ebt.o(.rodata);
-        src/ebt/*.o(.rodata);
         src/field_region_map.o(.rodata);
         src/battle_anim_throw.o(.rodata);
         src/hall_of_fame.o(.rodata);
@@ -1313,6 +1312,14 @@ SECTIONS {
     ALIGN(4)
     {
         src/graphics.o(.rodata);
+    } > ROM =0
+
+    /* Keep both fixed-address native picture banks in place. The island
+       and competition tables can grow into the second half of Game Pak ROM. */
+    ebt_data :
+    ALIGN(4)
+    {
+        src/ebt/*.o(.rodata);
     } > ROM =0
 
     extra :

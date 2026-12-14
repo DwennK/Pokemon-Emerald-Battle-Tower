@@ -1,4 +1,5 @@
 #include "global.h"
+#include "ebt_coast.h"
 #include "berry.h"
 #include "bike.h"
 #include "field_camera.h"
@@ -93,6 +94,8 @@ void GetCameraOffsetWithPan(s16 *x, s16 *y)
 
 void DrawWholeMapView(void)
 {
+    if (EbtOnCoast())
+        EbtResetCoast();
     DrawWholeMapViewInternal(gSaveBlock1Ptr->pos.x, gSaveBlock1Ptr->pos.y, gMapHeader.mapLayout);
     sFieldCameraOffset.copyBGToVRAM = TRUE;
 }
@@ -227,7 +230,14 @@ static void DrawMetatileAt(const struct MapLayout *mapLayout, u16 offset, int x,
 {
     u16 metatileId = MapGridGetMetatileIdAt(x, y);
     const u16 *metatiles;
+    u16 coast[8];
 
+    if (EbtOnCoast())
+    {
+        if (EbtCoastBlock(x, y, coast))
+            DrawMetatile(METATILE_LAYER_TYPE_SPLIT, coast, offset);
+        return;
+    }
     if (metatileId > NUM_METATILES_TOTAL)
         metatileId = 0;
     if (metatileId < NUM_METATILES_IN_PRIMARY)

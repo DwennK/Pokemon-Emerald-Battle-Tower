@@ -1,4 +1,5 @@
 #include "global.h"
+#include "ebt_coast.h"
 #include "ebt_archive.h"
 #include "constants/characters.h"
 #include "pokemon_storage_system.h"
@@ -7,7 +8,7 @@
 enum
 {
     A_CRC = 0, A_MAGIC = 4, A_COUNTER = 8, A_VERSION = 12, A_TABLES = 13,
-    A_ROUTE = 16, A_SPEED = 17, A_RESUME = 32, A_STATS = 96, A_RECORDS = 160,
+    A_ROUTE = 16, A_SPEED = 17, A_LAND = 18, A_RESUME = 32, A_STATS = 96, A_RECORDS = 160,
     A_TEAMS = 528, MODEL_BYTES = 36, RECORD_BYTES = 8
 };
 #define ARCHIVE (gPokemonStoragePtr->ebtData)
@@ -51,8 +52,14 @@ static u32 Digest(const u8 *p)
     return ~crc;
 }
 
+bool8 EbtOldCoast(void)
+{
+    return ARCHIVE[A_LAND] == 0;
+}
+
 void EbtSealArchive(u32 generation)
 {
+    ARCHIVE[A_LAND] = 1;
     Put32(ARCHIVE + A_COUNTER, generation);
     Put32(ARCHIVE + A_CRC, Digest(ARCHIVE));
 }
@@ -318,7 +325,7 @@ bool8 EbtArchiveCompatible(const u8 *data)
 {
     // A readable but unsupported format must never be treated as a torn write.
     return Get32(data+A_MAGIC) == ARCHIVE_MAGIC && data[A_VERSION] == EBT_VERSION
-        && Get16(data+A_TABLES) == EBT_DATA_VERSION;
+        && Get16(data+A_TABLES) == EBT_DATA_VERSION && data[A_LAND] <= 1;
 }
 
 static bool8 CheckModel(const u8 *p, u8 rule)

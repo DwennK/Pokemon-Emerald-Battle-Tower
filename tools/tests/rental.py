@@ -164,7 +164,7 @@ def run():
         shot('fast','d180 25',0)
         check(desk(game)['number'] != 16,'fast scroll')
         shot('field','b 120 u30 20')
-        check(game.state()['y'] < 31, 'movement')
+        check(game.state()['y'] < 39, 'movement')
         check(heap(game)==base, 'final heap')
     for rule in (2,3,4):
         with tempfile.TemporaryDirectory(dir=output) as tmp, closing(Game(Path(tmp),output)) as game:

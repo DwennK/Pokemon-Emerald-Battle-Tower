@@ -5,6 +5,7 @@ from functools import lru_cache
 import sys
 import time
 from rental import *
+from routes import STADIUM
 
 
 EMPTY_MON = bytes(85) + bytes([255]) + bytes(14)  # MAIL_NONE
@@ -301,7 +302,6 @@ def members(text):
     return [(part.split(':')[0], (part.split(':')+['NONE'])[1]) for part in text.split()]
 
 
-STADIUM = "u120 140 l53 18 u47 20 a 90"
 PILOT = members('PIKACHU:LIGHT_BALL STARYU:SITRUS_BERRY ABRA:TWISTED_SPOON TREECKO:MIRACLE_SEED GEODUDE:LEFTOVERS TAILLOW:SILK_SCARF')
 
 
