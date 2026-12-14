@@ -116,7 +116,8 @@ bool8 ScrCmd_special(struct ScriptContext *ctx)
 {
     u16 index = ScriptReadHalfword(ctx);
 
-    gSpecials[index]();
+    if (gSpecials[index] != NULL)
+        gSpecials[index]();
     return FALSE;
 }
 
@@ -124,7 +125,9 @@ bool8 ScrCmd_specialvar(struct ScriptContext *ctx)
 {
     u16 *var = GetVarPointer(ScriptReadHalfword(ctx));
 
-    *var = gSpecials[ScriptReadHalfword(ctx)]();
+    u16 index = ScriptReadHalfword(ctx);
+
+    *var = gSpecials[index] != NULL ? gSpecials[index]() : 0;
     return FALSE;
 }
 

@@ -279,8 +279,11 @@ $(C_BUILDDIR)/agb_flash_mx.o: CFLAGS := -O -mthumb-interwork
 $(C_BUILDDIR)/m4a.o: CC1 := tools/agbcc/bin/old_agbcc$(EXE)
 $(C_BUILDDIR)/record_mixing.o: CFLAGS += -ffreestanding
 
-# Split out decoration, PC and terrain data so only referenced assets survive.
-EBT_SPLIT := $(addprefix $(C_BUILDDIR)/,tilesets.o tileset_anims.o pokemon_storage_system.o decoration.o decoration_inventory.o)
+# Keep the low-level objects with custom compiler flags, inline assembly
+# and header layout intact. Split engine code and assets for --gc-sections.
+EBT_FIXED := $(addprefix $(C_BUILDDIR)/,libc.o siirtc.o agb_flash%.o m4a.o librfu_intr.o \
+             multiboot.o libisagbprn.o script_vm.o rom_header_gf.o main.o ebt.o ebt/%.o)
+EBT_SPLIT := $(filter-out $(EBT_FIXED),$(C_OBJS))
 $(EBT_SPLIT): CFLAGS += -fdata-sections -ffunction-sections
 $(EBT_SPLIT): Makefile
 $(C_BUILDDIR)/librfu_intr.o: CC1 := $(TOOLS_DIR)/agbcc/bin/agbcc_arm$(EXE)

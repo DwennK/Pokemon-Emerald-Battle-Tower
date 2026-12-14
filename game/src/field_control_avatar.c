@@ -151,23 +151,13 @@ int ProcessPlayerFieldInput(struct FieldInput *input)
     GetPlayerPosition(&position);
     metatileBehavior = MapGridGetMetatileBehaviorAt(position.x, position.y);
 
-    if (CheckForTrainersWantingBattle() == TRUE)
-        return TRUE;
-
-    if (TryRunOnFrameMapScript() == TRUE)
-        return TRUE;
-
-    if (input->pressedBButton && TrySetupDiveEmergeScript() == TRUE)
-        return TRUE;
+    // Island maps only have explicit NPCs, signs, doors and warp tiles.
     if (input->tookStep)
     {
         IncrementGameStat(GAME_STAT_STEPS);
-        IncrementBirthIslandRockStepCount();
-        if (TryStartStepBasedScript(&position, metatileBehavior, playerDirection) == TRUE)
+        if (TryStartWarpEventScript(&position, metatileBehavior))
             return TRUE;
     }
-    if (input->checkStandardWildEncounter && CheckStandardWildEncounter(metatileBehavior) == TRUE)
-        return TRUE;
     if (input->heldDirection && input->dpadDirection == playerDirection)
     {
         if (TryArrowWarp(&position, metatileBehavior, playerDirection) == TRUE)
@@ -184,8 +174,6 @@ int ProcessPlayerFieldInput(struct FieldInput *input)
         if (TryDoorWarp(&position, metatileBehavior, playerDirection) == TRUE)
             return TRUE;
     }
-    if (input->pressedAButton && TrySetupDiveDownScript() == TRUE)
-        return TRUE;
     if (input->pressedStartButton)
     {
         PlaySE(SE_WIN_OPEN);
@@ -233,16 +221,7 @@ static bool8 TryStartInteractionScript(struct MapPosition *position, u16 metatil
     if (script == NULL)
         return FALSE;
 
-    // Don't play interaction sound for certain scripts.
-    if (script != LittlerootTown_BrendansHouse_2F_EventScript_PC
-     && script != LittlerootTown_MaysHouse_2F_EventScript_PC
-     && script != SecretBase_EventScript_PC
-     && script != SecretBase_EventScript_RecordMixingPC
-     && script != SecretBase_EventScript_DollInteract
-     && script != SecretBase_EventScript_CushionInteract
-     && script != EventScript_PC)
-        PlaySE(SE_SELECT);
-
+    PlaySE(SE_SELECT);
     ScriptContext_SetupScript(script);
     return TRUE;
 }
@@ -253,23 +232,7 @@ static const u8 *GetInteractionScript(struct MapPosition *position, u8 metatileB
     if (script != NULL)
         return script;
 
-    script = GetInteractedBackgroundEventScript(position, metatileBehavior, direction);
-    if (script != NULL)
-        return script;
-
-    // On the island, only explicit signs and NPCs offer interactions.
-    if (gSaveBlock1Ptr->location.mapGroup == MAP_GROUP(MAP_EBT_ISLAND))
-        return NULL;
-
-    script = GetInteractedMetatileScript(position, metatileBehavior, direction);
-    if (script != NULL)
-        return script;
-
-    script = GetInteractedWaterScript(position, metatileBehavior, direction);
-    if (script != NULL)
-        return script;
-
-    return NULL;
+    return GetInteractedBackgroundEventScript(position, metatileBehavior, direction);
 }
 
 const u8 *GetInteractedLinkPlayerScript(struct MapPosition *position, u8 metatileBehavior, u8 direction)
@@ -300,7 +263,6 @@ const u8 *GetInteractedLinkPlayerScript(struct MapPosition *position, u8 metatil
 static const u8 *GetInteractedObjectEventScript(struct MapPosition *position, u8 metatileBehavior, u8 direction)
 {
     u8 objectEventId;
-    const u8 *script;
 
     objectEventId = GetObjectEventIdByPosition(position->x, position->y, position->elevation);
     if (objectEventId == OBJECT_EVENTS_COUNT || gObjectEvents[objectEventId].localId == LOCALID_PLAYER)
@@ -318,13 +280,7 @@ static const u8 *GetInteractedObjectEventScript(struct MapPosition *position, u8
     gSpecialVar_LastTalked = gObjectEvents[objectEventId].localId;
     gSpecialVar_Facing = direction;
 
-    if (InTrainerHill() == TRUE)
-        script = GetTrainerHillTrainerScript();
-    else
-        script = GetObjectEventScriptPointerByObjectEventId(objectEventId);
-
-    script = GetRamScript(gSpecialVar_LastTalked, script);
-    return script;
+    return GetObjectEventScriptPointerByObjectEventId(objectEventId);
 }
 
 static const u8 *GetInteractedBackgroundEventScript(struct MapPosition *position, u8 metatileBehavior, u8 direction)

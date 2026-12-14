@@ -1,4 +1,5 @@
 #include "global.h"
+#include "ebt.h"
 #include "cable_club.h"
 #include "event_data.h"
 #include "fieldmap.h"
@@ -426,7 +427,7 @@ static void Task_WaitForFadeShowStartMenu(u8 taskId)
     if (WaitForWeatherFadeIn() == TRUE)
     {
         DestroyTask(taskId);
-        CreateTask(Task_ShowStartMenu, 80);
+        ScriptContext_SetupScript(Ebt_EventScript_Menu);
     }
 }
 
@@ -439,8 +440,8 @@ void ReturnToFieldOpenStartMenu(void)
 
 bool8 FieldCB_ReturnToFieldOpenStartMenu(void)
 {
-    ShowReturnToFieldStartMenu();
-    return FALSE;
+    ReturnToFieldOpenStartMenu();
+    return TRUE;
 }
 
 static void Task_ReturnToFieldNoScript(u8 taskId)

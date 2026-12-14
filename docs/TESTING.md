@@ -1,23 +1,27 @@
 # Validation du jeu sur GBA
 
-La [construction optimisée](BUILD.md) du 14 décembre 2026 a produit la ROM SHA-256 `12dc254ed66e91d2badc7d88b5568a4100786f8a43e9f9f3c556675c2f4207f1`. Les essais de jeu utilisent le cœur GBA de mGBA 0.10.5 et des dossiers de sauvegarde jetables. Le pilote envoie les boutons de la console. Il lit les symboles de l’ELF associé, les compteurs et l’image vidéo pour ses contrôles.
+La [construction optimisée](BUILD.md) du 14 décembre 2026 a produit la ROM SHA-256 `676aecfdf46be1e30d2b7ccbe1c600b4e0e03cafbcf35b6a8a20ab61dc63d315`. Les essais de jeu utilisent le cœur GBA de mGBA 0.10.5 et des dossiers de sauvegarde jetables. Le pilote envoie les boutons de la console. Il lit les symboles de l’ELF associé, les compteurs et l’image vidéo pour ses contrôles.
 
 ## Optimisation de la mémoire
 
-Les journaux de cette révision sont dans `.local/memory/`. Les deux reconstructions isolées ont reproduit la ROM de 16 Mio. Les 11 560 fichiers de la référence et les 448 empreintes des preuves historiques ont été vérifiés. Les [budgets](TECHNICAL_ARCHITECTURE.md#15-budget-de-la-version-jouable) séparent le remplissage de la cartouche, la mémoire statique et le tas.
+Les journaux de cette révision sont dans `.local/trim/`. La première passe sur les boîtes PC et les cartes est conservée dans `.local/memory/` avec la ROM de référence de cette passe, SHA-256 `12dc254ed66e91d2badc7d88b5568a4100786f8a43e9f9f3c556675c2f4207f1`. Les deux reconstructions isolées ont reproduit la ROM de 16 Mio. Les 11 560 fichiers de la référence et les 448 empreintes des preuves historiques ont été vérifiés. Les [budgets](TECHNICAL_ARCHITECTURE.md#15-budget-de-la-version-jouable) séparent le remplissage de la cartouche, la mémoire statique et le tas.
 
 | Contrôle | Résultat sur la ROM optimisée |
 |---|---|
-| Compilation et règles | 23 tests Python et quatre exécutables C réussis. Quatre avertissements historiques à la compilation propre. |
+| Compilation et règles | 25 tests Python et quatre exécutables C réussis. Quatre avertissements historiques à la compilation propre. |
 | Île et profils | 72 créations rapides. Deux profils, sauvegarde et reprise dans mGBA. Sept fichiers incompatibles protégés, dont deux avec des données PC et une somme de contrôle valide. |
 | Littoral | 22 arrêts, 48 conversations et sept portes pour chacune des quatre combinaisons de parcours et de langue. Reprise des deux anciennes rives après migration. |
 | Locations et équipes | 1 109 fiches contrôlées. 36 captures natives FR et EN identiques aux images antérieures des menus d’équipe et de combat. |
-| Combats | Victoire, défaite, double K.-O., abandon, sac bloqué, remplacement, revanche et relecture d’une Coupe Corail en neuf combats. Les 16 combinaisons de vitesse, d’animations et de langue passent les contrôles de rythme et d’audio. |
+| Combats | Victoire, défaite, double K.-O., abandon, sac bloqué, remplacement, revanche et relecture d’une Coupe Corail en onze combats. Les 16 combinaisons de vitesse, d’animations et de langue passent les contrôles de rythme et d’audio. |
 | Flash | 40 modèles, reprise de série, migration v1 vers v2 et 126 cas de corruption ou d’interruption. Les 80 anciens points de reprise conservent leurs 1 968 octets d’archive. Les deux profils terminés passent les contrôles de galerie dans les deux langues, avec sauvegarde, redémarrage et changement de parcours. |
 
 ### Comparaison des révisions
 
-Les chargements prennent un temps différent. Les anciennes suites de boutons horodatées peuvent donc donner un autre tirage. Pour comparer les combats, le banc privé a ajusté l’attente devant l’adversaire de une à trois images, sans écriture en mémoire. Il a contrôlé l’état du générateur aléatoire en début de combat, puis rejoué les mêmes choix à l’ouverture des menus. Sur les huit manches françaises et les huit anglaises de la Coupe Corail, les trios, les coups, les PV visibles, les tours, les résultats, les crédits et les états aléatoires finaux correspondent. Les deux archives de coupe sont identiques à celles de la version antérieure. Voir `.local/memory/turns.log`. Les deux campagnes intégrales restent qualifiées sur leur ROM d’origine.
+Le minuteur de l’écran titre a changé de phase. À saisies horodatées identiques, le premier tirage peut donc différer. Pour retrouver les deux graines historiques, le banc a cherché des instants d’appui puis redémarré le jeu à froid. Les deux relectures finales utilisent uniquement les boutons et les lectures du banc habituel. En français, B à l’image 50 puis START à 2 212 donnent la graine 39 975. En anglais, B à 46 puis START à 1 083 donnent 29 291. L’attente devant les adversaires varie ensuite de une à trois images.
+
+Sur les huit manches françaises et les huit anglaises de la Coupe Corail, les trios, les choix de capacités, les PV visibles, les tours, les résultats, les crédits et les états aléatoires finaux correspondent. Les deux archives de coupe sont identiques aux archives historiques. Voir `.local/trim/turns-fr.log` et `.local/trim/turns-en.log`. Les deux campagnes intégrales restent qualifiées sur leur ROM d’origine.
+
+Les 36 captures d’équipe sont identiques au pixel près. D’autres captures prises à heure fixe diffèrent, dont 111 sur 330 sur le littoral, 9 sur 53 en location et 5 sur 97 dans les tests de vitesse. Les animations et les tirages peuvent se décaler. Les contrôles de navigation, de contenu et de cadence passent.
 
 Pour contrôler les sauvegardes précédentes, le mode `--previous` vérifie les empreintes de la ROM source et des 40 étapes avant de tester les copies sur la ROM actuelle. Le contrôle habituel conserve l’exigence d’une ROM identique.
 
@@ -32,9 +36,9 @@ python3 tests/postgame.py --previous .local/qualification-en
 |---|---:|---:|
 | Tas au menu de combat | 23 188 | 64 384 |
 | Tas à la consultation d’une capacité | 14 524 | 55 720 |
-| Marge de pile à `0x03007BDC` | 816 | 8 192 |
+| Marge de pile échantillonnée | 816 | 12 728 |
 
-Les contrôles de pile échantillonnent la fin des images. Une pointe temporaire entre deux mesures reste possible. Les gains mesurés concernent l’espace disponible. La cadence sur console physique reste à vérifier.
+Les contrôles de pile échantillonnent la fin des images. Le minimum observé sur cette version est `0x03007BF4`, avec 19 004 octets d’IWRAM statique. Une pointe temporaire entre deux mesures reste possible. Les gains mesurés concernent l’espace disponible. La cadence sur console physique reste à vérifier.
 
 ## Indépendance du jeu
 

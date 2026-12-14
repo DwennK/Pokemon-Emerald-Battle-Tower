@@ -32,7 +32,23 @@ def cartridge(path):
     for name in banks:
         if data.count((coast / name).read_bytes()) != 1:
             raise ValueError(f'Expected one copy of {name} in {path}')
+    check_link(path.parents[1] / 'game/build' / path.with_suffix('.elf').name)
     return data
+
+
+def check_link(elf):
+    listing = subprocess.check_output(['arm-none-eabi-nm', '--defined-only', elf], text=True)
+    symbols = {line.split()[-1] for line in listing.splitlines() if line.strip()}
+    required = {'gEbtStorage', 'gHeap', 'EbtOpenMenu', 'EbtSupport', 'EbtLanguage',
+                'SetControllerToPlayer', 'SetControllerToOpponent'}
+    excluded = {'CB2_StartContest', 'CB2_ContestPainting', 'CB2_ShowContestResults',
+                'ScrCmd_pokemart', 'ScrCmd_playslotmachine', 'gRfuAPIBuffer',
+                'gLoadedSaveData', 'sPlaceDecorationGraphicsDataBuffer',
+                'MoveRecordedBattleToSaveData', 'sSavedPlayerParty', 'sSavedOpponentParty',
+                'SetControllerToSafari', 'SetControllerToLinkOpponent'}
+    if required - symbols or excluded & symbols:
+        raise ValueError(f'Missing island symbols {sorted(required - symbols)}, '
+                         f'unexpected adventure symbols {sorted(excluded & symbols)}')
 
 
 def copy_sources(destination):
@@ -47,7 +63,7 @@ def copy_sources(destination):
             continue
         if source.is_symlink() or rel.is_absolute() or '..' in rel.parts:
             raise ValueError(f'Unexpected source path {rel}')
-        # The base's three small multiboot payloads are linked as data.
+        # Source assets can include the original multiboot payloads.
         multiboot = rel.match('game/data/mb_*.gba')
         if (rel.suffix in ('.gba', '.sav', '.elf') and not multiboot) or rel.parts[0] == '.local':
             raise ValueError(f'Unexpected local artifact {rel}')

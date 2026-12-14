@@ -72,6 +72,7 @@ Le propriétaire a demandé de poursuivre les phases jusqu’au jeu complet. Les
 ## Optimisation de la mémoire
 
 - **D23** · Le propriétaire demande de récupérer la mémoire des boîtes PC et de l’aventure sans changer le jeu. La sélection des cartes et des ressources se fait à la compilation. Les sources historiques et le dossier de référence sont conservés. Le jeu garde le format Flash v1/v2, les identifiants des cartes, les règles, les locations et le générateur aléatoire existants. Le temps de chargement peut décaler les tirages à saisies horodatées identiques. Chaque preuve de campagne reste attachée au SHA-256 de sa propre ROM.
+- **D24** · Les deux parcours proposent uniquement des combats simples locaux. La ROM sélectionne donc les deux contrôleurs nécessaires et ne lance plus la liaison sans fil. Les commandes d’aventure gardent leurs numéros. Les textes, les fonctions et les graphismes sont éliminés à la liaison quand ils ne sont plus référencés. Les tables communes aux animations, aux fiches et aux combats restent disponibles. Tout ajout d’entraîneur de terrain, de déclencheur de pas ou de mode de combat exige de revoir les chemins correspondants et les tests.
 
 ## Application · persistance
 

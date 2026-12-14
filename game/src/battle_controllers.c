@@ -53,7 +53,6 @@ void SetUpBattleVarsAndBirchZigzagoon(void)
         gMoveSelectionCursor[i] = 0;
     }
 
-    HandleLinkBattleSetup();
     gBattleControllerExecFlags = 0;
     ClearBattleAnimationVars();
     ClearBattleMonForms();
@@ -81,18 +80,14 @@ void InitBattleControllers(void)
 {
     s32 i;
 
-    if (!(gBattleTypeFlags & BATTLE_TYPE_RECORDED))
-        RecordedBattle_Init(B_RECORD_MODE_RECORDING);
-    else
-        RecordedBattle_Init(B_RECORD_MODE_PLAYBACK);
-
-    if (!(gBattleTypeFlags & BATTLE_TYPE_RECORDED))
-        RecordedBattle_SaveParties();
-
-    if (gBattleTypeFlags & BATTLE_TYPE_LINK)
-        InitLinkBtlControllers();
-    else
-        InitSinglePlayerBtlControllers();
+    // Both routes use the native single battle controllers. No saved replay.
+    RecordedBattle_Init(B_RECORD_MODE_RECORDING);
+    gBattleMainFunc = BeginBattleIntro;
+    gBattlerControllerFuncs[B_BATTLER_0] = SetControllerToPlayer;
+    gBattlerPositions[B_BATTLER_0] = B_POSITION_PLAYER_LEFT;
+    gBattlerControllerFuncs[B_BATTLER_1] = SetControllerToOpponent;
+    gBattlerPositions[B_BATTLER_1] = B_POSITION_OPPONENT_LEFT;
+    gBattlersCount = 2;
 
     SetBattlePartyIds();
 

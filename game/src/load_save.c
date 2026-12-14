@@ -33,8 +33,9 @@ EWRAM_DATA struct SaveBlock2ASLR gSaveblock2 = {0};
 EWRAM_DATA struct SaveBlock1ASLR gSaveblock1 = {0};
 EWRAM_DATA struct EbtStorage ALIGNED(4) gEbtStorage = {0};
 
-EWRAM_DATA struct LoadedSaveData gLoadedSaveData = {0};
-EWRAM_DATA u32 gLastEncryptionKey = 0;
+// Link-lobby backups must not keep RAM alive through the save blocks.
+__attribute__((section("ewram_data.link_bag"))) struct LoadedSaveData gLoadedSaveData = {0};
+__attribute__((section("ewram_data.link_bag"))) u32 gLastEncryptionKey = 0;
 
 // IWRAM common
 COMMON_DATA bool32 gFlashMemoryPresent = 0;

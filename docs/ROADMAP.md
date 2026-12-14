@@ -4,6 +4,9 @@
 
 ## Après la phase 10 · Mémoire
 
+- [x] Écarter les écrans de concours et les commandes d’aventure inutilisées, sélectionner les personnages des neuf cartes et limiter les contrôleurs aux duels locaux.
+- [x] Contrôler les symboles de la ROM et vérifier que les événements des cartes restent compatibles avec le moteur allégé.
+
 - [x] Libérer les cases PC en RAM, conserver le format Flash et tester la reprise des anciens profils.
 - [x] Limiter les cartes et les ressources intégrées, ajuster le tampon de terrain et les allocations de combat.
 - [x] Mesurer le tas et la pile, reconstruire sans la référence et rejouer une coupe complète sous mGBA.

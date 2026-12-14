@@ -2,13 +2,19 @@
 	.if ALLOCATE_SPECIAL_TABLE
 	.global SPECIAL_\ptr
 	.set SPECIAL_\ptr, __special__
+	@ Keep the original command numbers but only link island callbacks.
+	.if EBT_SPECIALS
 	.4byte \ptr
+	.else
+	.4byte 0
+	.endif
 	.endif
 	.set SPECIAL_WAITSTATE_\ptr, \waitstate
 	.set __special__, __special__ + 1
 	.endm
 
 .set __special__, 0
+.set EBT_SPECIALS, 0
 .if ALLOCATE_SPECIAL_TABLE
 		.align 2
 gSpecials::
@@ -540,6 +546,7 @@ gSpecials::
 	def_special RemoveRecordsWindow
 	def_special CloseDeptStoreElevatorWindow
 	def_special TrySetBattleTowerLinkType
+	.set EBT_SPECIALS, 1
 	def_special EbtLanguage
 	def_special EbtSupport
 	def_special EbtOpenMenu, waitstate=1

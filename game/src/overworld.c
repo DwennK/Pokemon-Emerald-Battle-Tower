@@ -2802,7 +2802,7 @@ static void InitLinkPlayerQueueScript(void)
 static void InitLinkRoomStartMenuScript(void)
 {
     PlaySE(SE_WIN_OPEN);
-    ShowStartMenu();
+    ScriptContext_SetupScript(Ebt_EventScript_Menu);
     LockPlayerFieldControls();
 }
 

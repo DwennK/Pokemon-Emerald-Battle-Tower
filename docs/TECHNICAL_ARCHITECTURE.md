@@ -279,13 +279,13 @@ La génération des [textes](../tools/language.py) vérifie les variables et les
 
 ## 15. Budget de la version jouable
 
-Le [script de liens](../game/ld_script.ld) enchaîne les banques graphiques puis les données EBT sans les deux intervalles à adresses fixes. La ROM contient 15 228 264 octets avant remplissage, soit 3 371 944 de moins que lors de la séparation. La cartouche de 16 Mio conserve 1 548 952 octets avant le prochain palier. Voir [la reconstruction](BUILD.md).
+Le [script de liens](../game/ld_script.ld) enchaîne les banques graphiques puis les données EBT sans les deux intervalles à adresses fixes. La première passe a ramené la ROM à 15 228 264 octets. La seconde a économisé 3 648 988 octets de ROM, 6 092 d’EWRAM et 4 512 d’IWRAM supplémentaires. La cartouche de 16 Mio conserve 5 197 940 octets avant le prochain palier. Le tableau compare la version de départ à la version actuelle et indique la capacité maximale de chaque région. Voir [la reconstruction](BUILD.md).
 
 | Région en octets | Avant | Après | Capacité | Marge après |
 |---|---:|---:|---:|---:|
-| ROM avant remplissage | 18 600 208 | 15 228 264 | 33 554 432 | 18 326 168 |
-| EWRAM avec le tas | 254 143 | 250 287 | 262 144 | 11 857 |
-| IWRAM statique | 30 892 | 23 516 | 32 768 | 9 252 |
+| ROM avant remplissage | 18 600 208 | 11 579 276 | 33 554 432 | 21 975 156 |
+| EWRAM avec le tas | 254 143 | 244 195 | 262 144 | 17 949 |
+| IWRAM statique | 30 892 | 19 004 | 32 768 | 13 764 |
 | SaveBlock1 | 15 752 | 15 752 | 15 872 | 120 |
 | SaveBlock2 | 3 884 | 3 884 | 3 968 | 84 |
 | PokemonStorage en Flash | 35 712 | 35 712 | 35 712 | 0 |
@@ -294,10 +294,12 @@ Le [script de liens](../game/ld_script.ld) enchaîne les banques graphiques puis
 
 [mapjson](../game/tools/mapjson/mapjson.cpp) conserve les identifiants historiques et produit les neuf cartes de `gMapGroup_Ebt` avec leurs événements, leurs connexions et leurs plans. Les identifiants des plans omis ont une entrée nulle. L’accès aux sauvegardes valide le groupe, la carte, le plan et les coordonnées. La carte la plus grande nécessite (58 + 15) × (56 + 14) cases avec bordure. Le générateur arrondit à 5 120 cases de 16 bits pour les transferts du BIOS, contre 10 240 auparavant. Chaque chargement initialise uniquement la zone nécessaire arrondie à 32 octets.
 
-Le [Makefile](../game/Makefile) sépare les scripts par carte et les ressources de décors, du PC et des tuiles par symbole. `--gc-sections` conserve les références transitives. Sur les 469 sections de scripts de cartes, 428 ont été écartées. Des routines historiques restent liées aux fonctions communes du moteur. Les sources et les ressources restent disponibles pour réutilisation.
+Le [Makefile](../game/Makefile) sépare les fonctions et les ressources du moteur par symbole, et les scripts et textes par fichier. `--gc-sections` conserve les références transitives. Sur les 469 sections de scripts de cartes, 461 ont été écartées. Les neuf cartes jouables partagent le fichier des scripts de l’île. Le [générateur](../game/tools/island_objects.py) conserve 42 des 239 entrées graphiques, dont les deux avatars à pied.
+
+La boucle de déplacement consulte les personnages, les panneaux et les passages de l’île. Elle ignore les rencontres sauvages et les entraîneurs de l’aventure. Les dix fonctions spéciales de l’île conservent leurs identifiants. Les commandes des boutiques, du casino, des concours et de la décoration ne lient plus leurs écrans. Des routines historiques restent liées aux fonctions communes du moteur. Les sources et les ressources restent disponibles pour réutilisation.
 
 ### Mémoire de travail et Flash
 
 - [Sauvegarde](../game/src/save.c) · Le retrait des 420 cases du PC, de l’index et de la réserve de déplacement économise 33 732 octets d’EWRAM. Les changements d’adresse des blocs 1 et 2 ne recopient plus le PC. La partie résidente conserve 140 octets de noms et de fonds pour la compatibilité, puis les 1 968 octets d’archive. Les secteurs 5 à 12 et le début du secteur 13 sont reconstruits à zéro. Le lecteur protège les données PC inattendues même si leur somme de contrôle est valide.
 - [Combat](../game/src/battle_util2.c) · Les deux tampons de liaison, la base secrète et les statistiques de montée de niveau sont inutiles en compétition. Leur allocation conditionnelle récupère 8 428 octets, en-têtes compris. Le [tas](../game/include/malloc.h) passe de 112 à 144 Kio. La [lecture de l’adresse des sprites](../game/src/pokemon_animation.c) traite la moitié basse comme non signée pour les animations.
-- Les structures `gLink` et `gRfu` résident en EWRAM. La pile et les interruptions partagent la marge d’IWRAM. Le tas fait déjà partie de l’EWRAM réservée. Les [mesures sous mGBA](TESTING.md) distinguent les octets libres à l’exécution des marges de liaison.
+- La boucle principale et le VBlank ne traitent plus de transferts sans fil. Le pont de combat fournit les deux équipes aux contrôleurs joueur et adversaire. Le tampon radio et les copies des équipes destinées aux enregistrements vidéo ont disparu. Les structures partagées `gLink` et `gRfu` résident en EWRAM. La pile et les interruptions partagent la marge d’IWRAM. Le tas fait déjà partie de l’EWRAM réservée. Les [mesures sous mGBA](TESTING.md) distinguent les octets libres à l’exécution des marges de liaison.

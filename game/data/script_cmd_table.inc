@@ -1,8 +1,13 @@
 	.ifndef SCRIPT_CMD_TABLE_ENTRY_MACRO
 	.set SCRIPT_CMD_TABLE_ENTRY_MACRO, 1
-	.macro script_cmd_table_entry constant:req, value:req
+	.macro script_cmd_table_entry constant:req, value:req, adventure=0
 	.if ALLOCATE_SCRIPT_CMD_TABLE
+	@ Preserve opcode positions without pulling adventure-only screens into EBT.
+	.if \adventure
+	.4byte ScrCmd_end
+	.else
 	.4byte \value
+	.endif
 	.else
 	enum \constant
 	.endif
@@ -90,10 +95,10 @@ gScriptCmdTable::
 	script_cmd_table_entry SCR_OP_CHECKITEMTYPE                 ScrCmd_checkitemtype                  @ 0x48
 	script_cmd_table_entry SCR_OP_ADDPCITEM                     ScrCmd_addpcitem                      @ 0x49
 	script_cmd_table_entry SCR_OP_CHECKPCITEM                   ScrCmd_checkpcitem                    @ 0x4a
-	script_cmd_table_entry SCR_OP_ADDDECORATION                 ScrCmd_adddecoration                  @ 0x4b
-	script_cmd_table_entry SCR_OP_REMOVEDECORATION              ScrCmd_removedecoration               @ 0x4c
-	script_cmd_table_entry SCR_OP_CHECKDECOR                    ScrCmd_checkdecor                     @ 0x4d
-	script_cmd_table_entry SCR_OP_CHECKDECORSPACE               ScrCmd_checkdecorspace                @ 0x4e
+	script_cmd_table_entry SCR_OP_ADDDECORATION                 ScrCmd_adddecoration, adventure=1     @ 0x4b
+	script_cmd_table_entry SCR_OP_REMOVEDECORATION              ScrCmd_removedecoration, adventure=1  @ 0x4c
+	script_cmd_table_entry SCR_OP_CHECKDECOR                    ScrCmd_checkdecor, adventure=1        @ 0x4d
+	script_cmd_table_entry SCR_OP_CHECKDECORSPACE               ScrCmd_checkdecorspace, adventure=1   @ 0x4e
 	script_cmd_table_entry SCR_OP_APPLYMOVEMENT                 ScrCmd_applymovement                  @ 0x4f
 	script_cmd_table_entry SCR_OP_APPLYMOVEMENTAT               ScrCmd_applymovementat                @ 0x50
 	script_cmd_table_entry SCR_OP_WAITMOVEMENT                  ScrCmd_waitmovement                   @ 0x51
@@ -107,8 +112,8 @@ gScriptCmdTable::
 	script_cmd_table_entry SCR_OP_HIDEOBJECTAT                  ScrCmd_hideobjectat                   @ 0x59
 	script_cmd_table_entry SCR_OP_FACEPLAYER                    ScrCmd_faceplayer                     @ 0x5a
 	script_cmd_table_entry SCR_OP_TURNOBJECT                    ScrCmd_turnobject                     @ 0x5b
-	script_cmd_table_entry SCR_OP_TRAINERBATTLE                 ScrCmd_trainerbattle                  @ 0x5c
-	script_cmd_table_entry SCR_OP_DOTRAINERBATTLE               ScrCmd_dotrainerbattle                @ 0x5d
+	script_cmd_table_entry SCR_OP_TRAINERBATTLE                 ScrCmd_trainerbattle, adventure=1     @ 0x5c
+	script_cmd_table_entry SCR_OP_DOTRAINERBATTLE               ScrCmd_dotrainerbattle, adventure=1   @ 0x5d
 	script_cmd_table_entry SCR_OP_GOTOPOSTBATTLESCRIPT          ScrCmd_gotopostbattlescript           @ 0x5e
 	script_cmd_table_entry SCR_OP_GOTOBEATENSCRIPT              ScrCmd_gotobeatenscript               @ 0x5f
 	script_cmd_table_entry SCR_OP_CHECKTRAINERFLAG              ScrCmd_checktrainerflag               @ 0x60
@@ -134,30 +139,30 @@ gScriptCmdTable::
 	script_cmd_table_entry SCR_OP_DRAWBOXTEXT                   ScrCmd_drawboxtext                    @ 0x74
 	script_cmd_table_entry SCR_OP_SHOWMONPIC                    ScrCmd_showmonpic                     @ 0x75
 	script_cmd_table_entry SCR_OP_HIDEMONPIC                    ScrCmd_hidemonpic                     @ 0x76
-	script_cmd_table_entry SCR_OP_SHOWCONTESTPAINTING           ScrCmd_showcontestpainting            @ 0x77
+	script_cmd_table_entry SCR_OP_SHOWCONTESTPAINTING           ScrCmd_showcontestpainting, adventure=1 @ 0x77
 	script_cmd_table_entry SCR_OP_BRAILLEMESSAGE                ScrCmd_braillemessage                 @ 0x78
-	script_cmd_table_entry SCR_OP_GIVEMON                       ScrCmd_givemon                        @ 0x79
-	script_cmd_table_entry SCR_OP_GIVEEGG                       ScrCmd_giveegg                        @ 0x7a
+	script_cmd_table_entry SCR_OP_GIVEMON                       ScrCmd_givemon, adventure=1           @ 0x79
+	script_cmd_table_entry SCR_OP_GIVEEGG                       ScrCmd_giveegg, adventure=1           @ 0x7a
 	script_cmd_table_entry SCR_OP_SETMONMOVE                    ScrCmd_setmonmove                     @ 0x7b
 	script_cmd_table_entry SCR_OP_CHECKPARTYMOVE                ScrCmd_checkpartymove                 @ 0x7c
 	script_cmd_table_entry SCR_OP_BUFFERSPECIESNAME             ScrCmd_bufferspeciesname              @ 0x7d
 	script_cmd_table_entry SCR_OP_BUFFERLEADMONSPECIESNAME      ScrCmd_bufferleadmonspeciesname       @ 0x7e
 	script_cmd_table_entry SCR_OP_BUFFERPARTYMONNICK            ScrCmd_bufferpartymonnick             @ 0x7f
 	script_cmd_table_entry SCR_OP_BUFFERITEMNAME                ScrCmd_bufferitemname                 @ 0x80
-	script_cmd_table_entry SCR_OP_BUFFERDECORATIONNAME          ScrCmd_bufferdecorationname           @ 0x81
+	script_cmd_table_entry SCR_OP_BUFFERDECORATIONNAME          ScrCmd_bufferdecorationname, adventure=1 @ 0x81
 	script_cmd_table_entry SCR_OP_BUFFERMOVENAME                ScrCmd_buffermovename                 @ 0x82
 	script_cmd_table_entry SCR_OP_BUFFERNUMBERSTRING            ScrCmd_buffernumberstring             @ 0x83
 	script_cmd_table_entry SCR_OP_BUFFERSTDSTRING               ScrCmd_bufferstdstring                @ 0x84
 	script_cmd_table_entry SCR_OP_BUFFERSTRING                  ScrCmd_bufferstring                   @ 0x85
-	script_cmd_table_entry SCR_OP_POKEMART                      ScrCmd_pokemart                       @ 0x86
-	script_cmd_table_entry SCR_OP_POKEMARTDECORATION            ScrCmd_pokemartdecoration             @ 0x87
-	script_cmd_table_entry SCR_OP_POKEMARTDECORATION2           ScrCmd_pokemartdecoration2            @ 0x88
-	script_cmd_table_entry SCR_OP_PLAYSLOTMACHINE               ScrCmd_playslotmachine                @ 0x89
+	script_cmd_table_entry SCR_OP_POKEMART                      ScrCmd_pokemart, adventure=1          @ 0x86
+	script_cmd_table_entry SCR_OP_POKEMARTDECORATION            ScrCmd_pokemartdecoration, adventure=1 @ 0x87
+	script_cmd_table_entry SCR_OP_POKEMARTDECORATION2           ScrCmd_pokemartdecoration2, adventure=1 @ 0x88
+	script_cmd_table_entry SCR_OP_PLAYSLOTMACHINE               ScrCmd_playslotmachine, adventure=1   @ 0x89
 	script_cmd_table_entry SCR_OP_SETBERRYTREE                  ScrCmd_setberrytree                   @ 0x8a
-	script_cmd_table_entry SCR_OP_CHOOSECONTESTMON              ScrCmd_choosecontestmon               @ 0x8b
-	script_cmd_table_entry SCR_OP_STARTCONTEST                  ScrCmd_startcontest                   @ 0x8c
-	script_cmd_table_entry SCR_OP_SHOWCONTESTRESULTS            ScrCmd_showcontestresults             @ 0x8d
-	script_cmd_table_entry SCR_OP_CONTESTLINKTRANSFER           ScrCmd_contestlinktransfer            @ 0x8e
+	script_cmd_table_entry SCR_OP_CHOOSECONTESTMON              ScrCmd_choosecontestmon, adventure=1  @ 0x8b
+	script_cmd_table_entry SCR_OP_STARTCONTEST                  ScrCmd_startcontest, adventure=1      @ 0x8c
+	script_cmd_table_entry SCR_OP_SHOWCONTESTRESULTS            ScrCmd_showcontestresults, adventure=1 @ 0x8d
+	script_cmd_table_entry SCR_OP_CONTESTLINKTRANSFER           ScrCmd_contestlinktransfer, adventure=1 @ 0x8e
 	script_cmd_table_entry SCR_OP_RANDOM                        ScrCmd_random                         @ 0x8f
 	script_cmd_table_entry SCR_OP_ADDMONEY                      ScrCmd_addmoney                       @ 0x90
 	script_cmd_table_entry SCR_OP_REMOVEMONEY                   ScrCmd_removemoney                    @ 0x91
@@ -197,8 +202,8 @@ gScriptCmdTable::
 	script_cmd_table_entry SCR_OP_CHECKCOINS                    ScrCmd_checkcoins                     @ 0xb3
 	script_cmd_table_entry SCR_OP_ADDCOINS                      ScrCmd_addcoins                       @ 0xb4
 	script_cmd_table_entry SCR_OP_REMOVECOINS                   ScrCmd_removecoins                    @ 0xb5
-	script_cmd_table_entry SCR_OP_SETWILDBATTLE                 ScrCmd_setwildbattle                  @ 0xb6
-	script_cmd_table_entry SCR_OP_DOWILDBATTLE                  ScrCmd_dowildbattle                   @ 0xb7
+	script_cmd_table_entry SCR_OP_SETWILDBATTLE                 ScrCmd_setwildbattle, adventure=1     @ 0xb6
+	script_cmd_table_entry SCR_OP_DOWILDBATTLE                  ScrCmd_dowildbattle, adventure=1      @ 0xb7
 	script_cmd_table_entry SCR_OP_SETVADDRESS                   ScrCmd_setvaddress                    @ 0xb8
 	script_cmd_table_entry SCR_OP_VGOTO                         ScrCmd_vgoto                          @ 0xb9
 	script_cmd_table_entry SCR_OP_VCALL                         ScrCmd_vcall                          @ 0xba
@@ -222,14 +227,14 @@ gScriptCmdTable::
 	script_cmd_table_entry SCR_OP_COMPAREHIDDENVAR              ScrCmd_nop1                           @ 0xcc
 	script_cmd_table_entry SCR_OP_SETMODERNFATEFULENCOUNTER     ScrCmd_setmodernfatefulencounter      @ 0xcd
 	script_cmd_table_entry SCR_OP_CHECKMODERNFATEFULENCOUNTER   ScrCmd_checkmodernfatefulencounter    @ 0xce
-	script_cmd_table_entry SCR_OP_TRYWONDERCARDSCRIPT           ScrCmd_trywondercardscript            @ 0xcf
+	script_cmd_table_entry SCR_OP_TRYWONDERCARDSCRIPT           ScrCmd_trywondercardscript, adventure=1 @ 0xcf
 	script_cmd_table_entry SCR_OP_SETWORLDMAPFLAG               ScrCmd_nop1                           @ 0xd0
 	script_cmd_table_entry SCR_OP_WARPSPINENTER                 ScrCmd_warpspinenter                  @ 0xd1
 	script_cmd_table_entry SCR_OP_SETMONMETLOCATION             ScrCmd_setmonmetlocation              @ 0xd2
-	script_cmd_table_entry SCR_OP_MOVEROTATINGTILEOBJECTS       ScrCmd_moverotatingtileobjects        @ 0xd3
-	script_cmd_table_entry SCR_OP_TURNROTATINGTILEOBJECTS       ScrCmd_turnrotatingtileobjects        @ 0xd4
-	script_cmd_table_entry SCR_OP_INITROTATINGTILEPUZZLE        ScrCmd_initrotatingtilepuzzle         @ 0xd5
-	script_cmd_table_entry SCR_OP_FREEROTATINGTILEPUZZLE        ScrCmd_freerotatingtilepuzzle         @ 0xd6
+	script_cmd_table_entry SCR_OP_MOVEROTATINGTILEOBJECTS       ScrCmd_moverotatingtileobjects, adventure=1 @ 0xd3
+	script_cmd_table_entry SCR_OP_TURNROTATINGTILEOBJECTS       ScrCmd_turnrotatingtileobjects, adventure=1 @ 0xd4
+	script_cmd_table_entry SCR_OP_INITROTATINGTILEPUZZLE        ScrCmd_initrotatingtilepuzzle, adventure=1 @ 0xd5
+	script_cmd_table_entry SCR_OP_FREEROTATINGTILEPUZZLE        ScrCmd_freerotatingtilepuzzle, adventure=1 @ 0xd6
 	script_cmd_table_entry SCR_OP_WARPMOSSDEEPGYM               ScrCmd_warpmossdeepgym                @ 0xd7
 	script_cmd_table_entry SCR_OP_SELECTAPPROACHINGTRAINER      ScrCmd_selectapproachingtrainer       @ 0xd8
 	script_cmd_table_entry SCR_OP_LOCKFORTRAINER                ScrCmd_lockfortrainer                 @ 0xd9
@@ -238,9 +243,9 @@ gScriptCmdTable::
 	script_cmd_table_entry SCR_OP_FADESCREENSWAPBUFFERS         ScrCmd_fadescreenswapbuffers          @ 0xdc
 	script_cmd_table_entry SCR_OP_BUFFERTRAINERCLASSNAME        ScrCmd_buffertrainerclassname         @ 0xdd
 	script_cmd_table_entry SCR_OP_BUFFERTRAINERNAME             ScrCmd_buffertrainername              @ 0xde
-	script_cmd_table_entry SCR_OP_POKENAVCALL                   ScrCmd_pokenavcall                    @ 0xdf
+	script_cmd_table_entry SCR_OP_POKENAVCALL                   ScrCmd_pokenavcall, adventure=1       @ 0xdf
 	script_cmd_table_entry SCR_OP_WARPWHITEFADE                 ScrCmd_warpwhitefade                  @ 0xe0
-	script_cmd_table_entry SCR_OP_BUFFERCONTESTNAME             ScrCmd_buffercontestname              @ 0xe1
+	script_cmd_table_entry SCR_OP_BUFFERCONTESTNAME             ScrCmd_buffercontestname, adventure=1 @ 0xe1
 	script_cmd_table_entry SCR_OP_BUFFERITEMNAMEPLURAL          ScrCmd_bufferitemnameplural           @ 0xe2
 
 	.if ALLOCATE_SCRIPT_CMD_TABLE

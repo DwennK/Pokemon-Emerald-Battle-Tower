@@ -11,7 +11,7 @@ SECTIONS {
     ALIGN(4)
     {
         INCLUDE "sym_ewram.ld"
-        src/*.o(ewram_data);
+        src/*.o(ewram_data ewram_data.*);
 
         *libc.a:impure.o(.data);
         *libc.a:locale.o(.data);
@@ -31,7 +31,7 @@ SECTIONS {
 
         /* COMMON starts at 0x30022A8 */
         INCLUDE "sym_common.ld"
-        src/*.o(COMMON);
+        src/*.o(COMMON iwram_data.*);
         *libc.a:sbrkr.o(COMMON);
     } > IWRAM
 
@@ -333,6 +333,8 @@ SECTIONS {
         src/gym_leader_rematch.o(.text);
         src/battle_transition_frontier.o(.text);
         src/international_string_util.o(.text);
+        /* Keep split Thumb functions within branch range of the engine. */
+        src/*.o(.text.*);
     } > ROM =0
 
     script_data :
@@ -1305,7 +1307,7 @@ SECTIONS {
     gfx_data :
     ALIGN(4)
     {
-        src/graphics.o(.rodata);
+        src/graphics.o(.rodata .rodata.*);
     } > ROM =0
 
     /* Pack island and competition data immediately after native graphics. */
@@ -1318,7 +1320,7 @@ SECTIONS {
     extra :
     ALIGN(4)
     {
-        src/*.o(.text .text.*);
+        src/*.o(.text);
         src/*.o(.rodata .rodata.*);
         data/*.o(.rodata);
     } > ROM = 0

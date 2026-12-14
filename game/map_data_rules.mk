@@ -9,6 +9,10 @@ MAPS_OUTDIR := $(MAPS_DIR)
 LAYOUTS_OUTDIR := $(LAYOUTS_DIR)
 INCLUDECONSTS_OUTDIR := include/constants
 
+AUTO_GEN_TARGETS += $(INCLUDECONSTS_OUTDIR)/island_objects.h
+$(INCLUDECONSTS_OUTDIR)/island_objects.h: tools/island_objects.py src/data/object_events/object_event_graphics_info_pointers.h $(MAPS_DIR)/map_groups.json $(wildcard $(MAPS_DIR)/Ebt*/map.json)
+	python3 $< > $@.tmp && mv $@.tmp $@
+
 AUTO_GEN_TARGETS += $(INCLUDECONSTS_OUTDIR)/map_groups.h
 AUTO_GEN_TARGETS += $(INCLUDECONSTS_OUTDIR)/layouts.h
 AUTO_GEN_TARGETS += $(INCLUDECONSTS_OUTDIR)/map_event_ids.h

@@ -1,7 +1,14 @@
 """The field code trusts the serialized bank offsets and tile palette numbers."""
+import json
+from pathlib import Path
+import re
 import unittest
 
+from game.tools.island_objects import select
 from tools import atlas
+
+GAME = Path(__file__).resolve().parents[1] / "game"
+MAPS = GAME / "data/maps"
 
 
 class CoastalBanks(unittest.TestCase):
@@ -33,6 +40,38 @@ class CoastalBanks(unittest.TestCase):
     def test_confetti_dma(self):
         self.assertEqual((atlas.COAST / 'confetti.bin').stat().st_size,
                          atlas.FRAMES * 4 * 128)
+
+
+class IslandEvents(unittest.TestCase):
+    def test_field_dispatch(self):
+        # The offline input loop has no step scripts, trainers or wild encounters.
+        groups = json.loads((MAPS / "map_groups.json").read_text())
+        specials = (GAME / "data/specials.inc").read_text().split(".set EBT_SPECIALS, 1")[1]
+        enabled = set(re.findall(r"def_special\s+(\w+)", specials))
+        commands = (GAME / "data/script_cmd_table.inc").read_text()
+        disabled = set(re.findall(r"ScrCmd_(\w+), adventure=1", commands))
+        for name in groups["gMapGroup_Ebt"]:
+            with self.subTest(area=name):
+                area = json.loads((MAPS / name / "map.json").read_text())
+                self.assertFalse(area["coord_events"])
+                for actor in area["object_events"]:
+                    self.assertEqual(actor["trainer_type"], "TRAINER_TYPE_NONE")
+                script = MAPS / name / "scripts.inc"
+                if script.exists():
+                    source = script.read_text()
+                    calls = re.findall(r"^\s*special(?:var\s+\w+,)?\s+(\w+)", source, re.M)
+                    self.assertFalse(set(calls) - enabled)
+                    self.assertFalse(set(re.findall(r"^\s*(\w+)", source, re.M)) & disabled)
+
+    def test_linked_sprites(self):
+        source = GAME / "src/data/object_events/object_event_graphics_info_pointers.h"
+        table = select(source, MAPS)
+        linked = re.findall(r"\[(OBJ_EVENT_GFX_\w+)\]\s*=", table)
+        expected = {"OBJ_EVENT_GFX_BRENDAN_NORMAL", "OBJ_EVENT_GFX_MAY_NORMAL"}
+        for name in json.loads((MAPS / "map_groups.json").read_text())["gMapGroup_Ebt"]:
+            area = json.loads((MAPS / name / "map.json").read_text())
+            expected.update(actor["graphics_id"] for actor in area["object_events"])
+        self.assertCountEqual(linked, expected)
 
 
 if __name__ == '__main__':

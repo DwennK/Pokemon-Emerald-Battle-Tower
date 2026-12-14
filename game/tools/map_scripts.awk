@@ -2,9 +2,10 @@
 # include a separate section so the linker can follow those references.
 # waitstate in asm/macros/event.inc compares addresses within one section.
 # Reset its adjacency marker on both section boundaries.
-/[.]include "data\/maps\/.*\/scripts[.]inc"/ {
+/[.]include "data\/(maps\/.*\/scripts|scripts\/.*|text\/.*)[.]inc"/ {
     split($2, path, "/")
-    print ".pushsection map_script_" path[3] ", \"a\", %progbits"
+    sub(/[.]inc"$/, "", path[3])
+    print ".pushsection map_script_" path[2] "_" path[3] ", \"a\", %progbits"
     print ".set _last_implicit_waitstate, . - 1"
     print
     print ".popsection"
