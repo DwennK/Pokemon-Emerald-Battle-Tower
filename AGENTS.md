@@ -1,0 +1,30 @@
+# Instructions permanentes · Emerald Battle Tower
+
+## Reprise
+
+Lire [PROGRESS](PROGRESS.md), [DECISIONS](DECISIONS.md), [ROADMAP](ROADMAP.md) et le [brief original](PROMPT/EMERALD_BATTLE_TOWER.md) avant toute décision. [GAME_DESIGN](GAME_DESIGN.md) décrit le jeu cible. [TECHNICAL_ARCHITECTURE](TECHNICAL_ARCHITECTURE.md) sépare les faits observés sur la référence et les propositions conditionnelles.
+
+Le propriétaire a validé l’architecture GBA. Le propriétaire a autorisé toutes les phases jusqu’à la fin du jeu. Voir la feuille de route pour la suite. Une demande de discussion ou de revue reste en lecture seule sauf écriture explicitement demandée. Respecter les consignes actuelles du propriétaire et ne pas redemander les décisions acquises.
+
+## Cadre impératif
+
+- Répondre en français. Identifiants et commits en anglais. Présenter les alternatives et leurs conséquences avant tout arbitrage de gameplay. Documenter les hypothèses réversibles.
+- Jeu GBA en C pour ARM7TDMI, 240 × 160, fichier .gba, boutons de la console, Flash native et autonomie hors ligne. Aucun moteur web, service, multijoueur ou dépendance de jeu externe.
+- Travailler directement dans la base complète `./pokeemerald/` fournie localement par le propriétaire. Il a autorisé l’utilisation et l’adaptation de son code, de ses mécaniques, sprites, graphismes, sons et musiques pour ce projet. Conserver toutes les ressources existantes. Ne pas redemander cette autorisation, recloner par-dessus ce dossier ni recréer de ROM de diagnostic séparée.
+- Référence exclusive [pret/pokeemerald](https://github.com/pret/pokeemerald) à la révision `6794a61`. Ne jamais utiliser `rh-hideout/pokeemerald-expansion`, ses systèmes ou des mécaniques modernes. Ne jamais télécharger de ROM commerciale. Employer les ressources fournies ou originales.
+- Préserver le pavillon Séviper demandé par le propriétaire, son architecture en forme de Pokémon, l’escalier, le jardin, le bras de mer et l’accès à pied. Le conserver sur les futures cartes et dans les deux parcours.
+- Depuis la racine, `make -j6 game` construit `pokeemerald/emerald_battle_tower.gba`. `make island-test` rejoue le parcours de phase 2 et `make check` valide les données EBT. `make smoke` exige la ROM historique `pokeemerald/pokeemerald.gba` et son ELF conservés localement. Ne jamais modifier `rom.sha1` pour faire passer une comparaison.
+- Conserver les dépendances internes de la base autorisée. Rendre les systèmes d’aventure inaccessibles. Aucune suppression massive, réécriture arbitraire du moteur ou modification de son interface de combat.
+- Respecter le combat simple 3 contre 3, six locations verrouillées, objets restaurés, configurations et adversaires prédéfinis, IA loyale, aucune progression de puissance. Ne jamais introduire d’échange, de tirage de configuration ou de difficulté adaptative. Consulter [COMPETITION_RULES](COMPETITION_RULES.md) et [RENTAL_SYSTEM](RENTAL_SYSTEM.md).
+- Centraliser les règles en tables, les textes FR/EN par identifiants, les états de compétition hors des écrans et les données de sauvegarde avec version et validation. Respecter les conventions de la base réelle. Aucun contournement visuel d’une fonction inachevée.
+- Outils de développement hors ROM en Python et C hôte. Si TypeScript est retenu, pnpm avec version exacte dans `packageManager` et seul `pnpm-lock.yaml`.
+
+## Méthode de travail
+
+1. Vérifier le dépôt réel, `git status --short --branch`, le diff concerné et l’index avant modification et avant commit. Préserver les travaux parallèles, y compris les changements déjà indexés. Ne jamais employer de reset destructif. Sans dépôt, inventorier le dossier et ne pas présumer d’un historique.
+2. Avancer par phase vérifiable. Ne pas étendre le contenu à grande échelle avant la preuve d’une série complète. N’installer que les dépendances nécessaires au périmètre autorisé.
+3. Suivre [BUILD](BUILD.md) et [TESTING](TESTING.md). Après chaque phase d’implémentation, compiler, examiner les avertissements, lancer dans mGBA, tester interactions et retours, mesurer mémoire et performances, vérifier les sauvegardes touchées sur copies isolées. Ne jamais écraser une sauvegarde incompatible.
+4. Captures natives et agrandies sans interpolation, français puis anglais, listes vides et pleines, erreurs, curseurs, textes longs et transitions rapides. Voir [UI_DESIGN](UI_DESIGN.md). Aucune validation de jeu sur la seule compilation.
+5. Conserver les preuves privées de séries avec les mêmes six et objets, paramètres, graines, versions et commandes. Ne présenter aucune approximation comme preuve définitive. Voir [BALANCING](BALANCING.md).
+6. Mettre à jour progression, cases, décisions, documents techniques et tests concernés après chaque étape significative. Rapporter séparément réalisation, compilation, tests automatiques, observations mGBA, matériel réel et limites.
+7. Si commit autorisé, indexer explicitement les chemins ou portions concernés, relire le diff indexé et séparer les objectifs. Titre anglais conforme au dépôt, ligne vide et corps explicatif court. Aucun push, déploiement ou publication sans autorisation explicite correspondante.

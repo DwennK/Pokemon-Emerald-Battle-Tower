@@ -1,0 +1,92 @@
+# Plan de développement
+
+**Architecture validée, phase 8 terminée.** [Résultats et limites](PROGRESS.md). Le propriétaire a autorisé les phases 3 à 10 jusqu’à la fin du jeu. La validation d’une phase précède l’extension du contenu. Les critères de [TESTING](TESTING.md) s’appliquent après chaque phase d’implémentation.
+
+## Phase 0 · Audit
+
+- [x] Vérifier le périmètre et identifier la révision de référence.
+- [x] Étudier démarrage, carte, Frontier, construction des équipes, IA, sortie de combat, Flash, langues, vidéo et compilation.
+- [x] Décrire les trente points de la mission, les risques, les choix et les vérifications futures dans les douze documents.
+- [x] Obtenir la validation du propriétaire sur l’architecture et la stratégie avant la phase 1.
+
+## Phase 1 · Fondation et témoin
+
+- [x] Recevoir et inventorier la base autorisée, vérifier ses différences avec la référence. Identifier les dépendances internes à conserver.
+- [x] Préparer uniquement les outils nécessaires, figer leurs versions, vérifier deux constructions indépendantes et comparer la voie historique si applicable.
+- [x] Lancer dans mGBA avec sauvegarde de test et établir témoins du démarrage, d’un combat et d’une sauvegarde native sur la base.
+- [x] Relever sections, tailles des structures, marges de pile et de tas. Vérifier la capacité du format Flash proposé. Les essais de migration et de coupure relèvent de la phase 6.
+- [x] Initialiser les modules et l’architecture des données, contrats C, génération et validation minimale, identifiants stables et conventions de traduction.
+
+**Sortie attendue.** ROM de référence traçable, journal de compilation, captures, état mémoire et stratégie de test reproductible. Écart de comportement documenté si GCC est choisi.
+
+## Phase 2 · Démarrage et île
+
+- [x] Préserver l’initialisation système, vérifier le format avant lecture, proposer titre, langues, profil, personnage et nom.
+- [x] Arriver au débarcadère, parcourir la place, entrer et sortir des premiers bâtiments, utiliser la réception et les paramètres.
+- [x] Vérifier absence d’accès à l’aventure, équipe vide, course par défaut, marche avec B, collisions, dialogues et retour au titre.
+
+**Sortie attendue.** Parcours BOOT, MAP et LANG sur les écrans présents. Aucune promesse de reprise de compétition avant la phase 6.
+
+## Phase 3 · Locations
+
+- [x] Valider les tables d’un premier règlement et un ensemble de configurations autorisées suffisant pour couvrir les limites.
+- [x] Construire catalogue, filtres, fiches, six emplacements, objets et permutations. Vérifier jusqu’à 386 entrées sur données de test isolées.
+- [x] Vérifier les 20 trios et les sélections partielles, l’identité des statistiques et les cas impossibles.
+
+**Sortie attendue.** Six légaux confirmables, configuration reproductible et refus explicites. R01–R05, CAT, LANG et partie édition de TEAM.
+
+## Phase 4 · Une rencontre réelle
+
+- [x] Fixer les six adverses et l’engagement privé de l’IA, présenter les deux équipes, ordonner trois choix, lancer VS et combat simple.
+- [x] Vérifier les dépendances de carte, identité et mémoire, les restrictions Frontier et l’interface de combat native.
+- [x] Capturer victoire, défaite, forfait et nul, restaurer les deux camps puis retourner au bon écran. Répéter le cycle.
+
+**Sortie attendue.** Combat contrôlé de bout en bout avec PRE, AI, BAT, GEN et PERF. Aucun déploiement massif du contenu avant ce résultat.
+
+## Phase 5 · Démonstration jouable
+
+- [x] Concevoir huit adversaires distincts du premier règlement retenu, intro, résultat, progression et cérémonie.
+- [x] Gérer tentatives, correction des trios, défaite définitive et retour à une nouvelle inscription.
+- [x] Vérifier une série gagnée avec les mêmes six et objets, et une reprise après défaite en cours de session.
+
+**Sortie attendue.** Démonstration jouable complète dans mGBA, témoins WIN, RETRY et CUP. Validation avant extension du jeu.
+
+## Phase 6 · Persistance
+
+- [x] Livrer version, intégrité, migration, récupération et protection des formats inconnus.
+- [x] Enregistrer profil, paramètres, position, résultats, trophées, records, statistiques, 40 modèles et suspension.
+- [x] Vérifier les interruptions, la reprise entre combats et l’absence de duplication des crédits.
+
+**Sortie attendue.** TEAM et matrice Flash réussis après fermeture et rechargement du fichier natif.
+
+## Phase 7 · Compétitions et libre
+
+- [x] Intégrer les quatre règlements, dix divisions et 80 positions du premier parcours, conditions et récompenses.
+- [x] Compléter le combat libre avec choix de l’adversaire, règle, difficulté, équipe et décors disponibles.
+- [x] Compléter les services de l’île et les résultats. Vérifier la séparation du libre et des compétitions officielles.
+
+**Sortie attendue.** Dix séries jouables, progression et déblocages contrôlés, aucune mutation officielle en libre.
+
+## Phase 8 · Champions et deuxième parcours
+
+- [x] Huit groupes, 32 rencontres, élite de quatre et champion. Intégrer le défi final selon l’arbitrage retenu.
+- [x] Fin, générique, réouverture, titre et île nocturnes. Créer les 80 nouvelles positions de coupe et les variantes requises des autres modes.
+- [x] Vérifier MODES, les sauvegardes et le retour libre entre parcours.
+
+**Sortie attendue.** Deux progressions indépendantes et chemin de fin accessible.
+
+## Phase 9 · Contenu et équilibrage
+
+- [ ] Compléter les locations disponibles selon les ressources fournies et les règles. Revoir manuellement les six adverses de chaque rencontre.
+- [ ] Affiner l’IA jusqu’au niveau extrême, contrôler les informations privées et comparer plusieurs agents.
+- [ ] Produire les témoins complets par série, champions et défis. Traiter les compositions dominantes, inutilisables ou dépendantes du hasard.
+
+**Sortie attendue.** Registre de faisabilité complet et reproductible selon [BALANCING](BALANCING.md).
+
+## Phase 10 · Finitions et qualification
+
+- [ ] Finaliser graphismes, décors, tribunes, personnages, transitions, générique, sons, musiques et traductions.
+- [ ] Qualifier vitesses natives, animations indépendantes, durée réelle par segment, mémoire et cadence.
+- [ ] Rejouer l’ensemble des tests, examiner chaque écran FR/EN et revalider les témoins après toute modification de comportement.
+
+**Sortie attendue.** ROM locale qualifiée, dossier de preuves et limites résiduelles explicites. Publication soumise à autorisation séparée.
