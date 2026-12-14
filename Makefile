@@ -102,6 +102,10 @@ party-test: game .local/runner
 vistas-test: game .local/runner
 	python3 tools/tests/vistas.py $(VISTA_ARGS)
 
+.PHONY: entry-test
+entry-test: game .local/runner
+	python3 tools/tests/entry.py $(ENTRY_ARGS)
+
 .PHONY: archive-test
 archive-test: game .local/runner
 	python3 tools/tests/archive.py

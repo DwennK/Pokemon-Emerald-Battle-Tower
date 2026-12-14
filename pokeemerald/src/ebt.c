@@ -1,5 +1,5 @@
 #include "global.h"
-#include "ebt.h"
+#include "ebt_ui.h"
 #include "bg.h"
 #include "constants/rgb.h"
 #include "constants/songs.h"
@@ -115,32 +115,21 @@ static const u8 *Label(u8 id)
     return sLabels[id][sUI.lang];
 }
 
-static void Box(u8 x, u8 y, u8 w, u8 h, u8 color)
-{
-    FillWindowPixelRect(0, PIXEL_FILL(color), x, y, w, h);
-}
-
-static void Print(u8 x, u8 y, u8 color, const u8 *str)
-{
-    u8 inks[3] = {0, 0, 0};
-    inks[1] = color;
-    inks[2] = color == 1 ? 8 : 1;
-    AddTextPrinterParameterized3(0, FONT_NORMAL, x, y, inks, TEXT_SKIP_DRAW, str);
-}
-
+// The title, keyboard and desk all use window 0 at 30 x 20 tiles.
+// The packed 4bpp fill writes eight pixels at once on aligned tile rows.
 static void Center(u8 x, u8 y, u8 color, const u8 *str)
 {
-    Print(x - GetStringWidth(FONT_NORMAL, str, 0) / 2, y, color, str);
+    UiBold(x - GetStringWidth(FONT_NORMAL, str, 0) / 2, y, color, str);
 }
 
 static void Option(u8 i, u8 y, const u8 *str)
 {
     bool8 on = i == sUI.choice;
-    Box(41, y+2, 158, 23, 1);
-    Box(41, y, 158, 22, on ? 9 : 4);
-    Box(43, y+1, 154, 19, on ? 10 : 2);
+    UiBox(41, y+2, 158, 23, 1);
+    UiBox(41, y, 158, 22, on ? 9 : 4);
+    UiBox(43, y+1, 154, 19, on ? 10 : 2);
     if (on)
-        Box(41, y, 5, 22, 9);
+        UiBox(41, y, 5, 22, 9);
     Center(120, y+2, on ? 1 : 7, str);
 }
 
@@ -167,23 +156,23 @@ static void DrawKeyboard(void)
 {
     u8 i, x, y;
     u8 ch[2] = {0, EOS};
-    Print(16, 6, 7, Label(PLAYER_NAME));
+    UiBold(16, 6, 7, Label(PLAYER_NAME));
     if (sUI.error)
-        Print(122, 6, 8, Label(sUI.error));
+        UiBold(122, 6, 8, Label(sUI.error));
     else
-        Print(112, 6, 10, sUI.name);
-    Box(14, 25, 212, 1, 5);
+        UiBold(112, 6, 10, sUI.name);
+    UiBox(14, 25, 212, 1, 5);
     for (i = 0; i < 40; i++)
     {
         x = 16 + (i % 10)*21;
         y = 33 + (i / 10)*22;
         ch[0] = sKeys[sUI.lower][i];
-        Box(x, y, 18, 19, i == sUI.key ? 9 : 3);
+        UiBox(x, y, 18, 19, i == sUI.key ? 9 : 3);
         Center(x+9, y+1, i == sUI.key ? 1 : 10, ch);
     }
     Center(120, 121, 7, Label(CHANGE_CASE));
-    Print(14, 141, 10, sUI.count ? (sUI.lang ? sDeleteEn : sDeleteFr) : Label(BACK));
-    Print(158, 141, 8, Label(PRESS_START));
+    UiBold(14, 141, 10, sUI.count ? (sUI.lang ? sDeleteEn : sDeleteFr) : Label(BACK));
+    UiBold(158, 141, 8, Label(PRESS_START));
 }
 
 static void DrawPage(void)
@@ -195,20 +184,20 @@ static void DrawPage(void)
     FillWindowPixelBuffer(0, PIXEL_FILL(2));
     for (i = 0; i < 10; i++)
     {
-        Box(0, 118+i*2, 240, 2, i < 4 ? 3 : 4);
-        Box((i*73)%211, 121+i*2, 21, 1, 5);
+        UiBox(0, 118+i*2, 240, 2, i < 4 ? 3 : 4);
+        UiBox((i*73)%211, 121+i*2, 21, 1, 5);
     }
-    Box(0, 0, 240, 2, 6);
-    Box(0, 139, 240, 21, 1);
+    UiBox(0, 0, 240, 2, 6);
+    UiBox(0, 139, 240, 21, 1);
     if (sUI.page >= LANGUAGE && sUI.page <= CONFIRM && sUI.page != KEYBOARD)
     {
-        Print(14, 141, 7, Label(BACK));
-        Print(158, 141, 8, Label(CHANGE));
+        UiBold(14, 141, 7, Label(BACK));
+        UiBold(158, 141, 8, Label(CHANGE));
     }
     switch (sUI.page)
     {
     case INTRO:
-        Box(82, 81, 76, 2, 6);
+        UiBox(82, 81, 76, 2, 6);
         Center(120, 56, 10, sMark);
         Center(120, 90, 8, sIsland);
         break;
@@ -224,7 +213,7 @@ static void DrawPage(void)
         break;
     case PROFILE:
         Center(120, 14, 7, sBrand);
-        Box(66, 32, 108, 1, 5);
+        UiBox(66, 32, 108, 1, 5);
         if (sUI.saved)
         {
             Center(120, 34, 10, gSaveBlock2Ptr->playerName);
@@ -242,13 +231,13 @@ static void DrawPage(void)
         Center(120, 12, 10, Label(CHOOSE_AVATAR));
         for (i = 0; i < 2; i++)
         {
-            Box(23+i*104, 39, 90, 87, sUI.gender == i ? 9 : 4);
-            Box(25+i*104, 41, 86, 83, sUI.gender == i ? 7 : 3);
-            Box(44+i*104, 113, 48, 3, sUI.gender == i ? 9 : 4);
+            UiBox(23+i*104, 39, 90, 87, sUI.gender == i ? 9 : 4);
+            UiBox(25+i*104, 41, 86, 83, sUI.gender == i ? 7 : 3);
+            UiBox(44+i*104, 113, 48, 3, sUI.gender == i ? 9 : 4);
         }
         break;
     case KEYBOARD:
-        Box(0, 118, 240, 21, 2);
+        UiBox(0, 118, 240, 21, 2);
         DrawKeyboard();
         break;
     case CONFIRM:
