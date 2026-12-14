@@ -30,7 +30,7 @@
 
 enum { INTRO, TITLE, LANGUAGE, PROFILE, AVATAR, KEYBOARD, CONFIRM, BLOCKED, FADE };
 enum { NEW_PROFILE, CONTINUE_GAME, CHOOSE_AVATAR, PLAYER_NAME, SAIL, BACK, CHANGE,
-       MENU_LANGUAGE, MENU_ANIM, MENU_SOUND, MENU_SAVE, MENU_TITLE, MENU_ROUTE, MENU_CLOSE,
+       MENU_LANGUAGE, MENU_ANIM, MENU_SOUND, MENU_SAVE, MENU_TITLE, MENU_ROUTE, MENU_SPEED, MENU_CLOSE,
        SAVE_CONFIRM, SAVE_OK, SAVE_ERROR, TITLE_CONFIRM, NO_SAVE, ERASE_WARNING,
        CHANGE_CASE, PRESS_START, NO_FLASH, NO_NAME, FULL_NAME, ENABLED, DISABLED, BACKUP_LOADED, BACK_TO_RUN };
 
@@ -49,6 +49,7 @@ static const u8 sLabels[][2][40] =
     [MENU_SAVE]    = {_("Sauvegarder"), _("Save")},
     [MENU_TITLE]   = {_("Écran titre"), _("Title screen")},
     [MENU_ROUTE]   = {_("Parcours"), _("Route")},
+    [MENU_SPEED]   = {_("Vit. combat"), _("Battle speed")},
     [MENU_CLOSE]   = {_("Fermer"), _("Close")},
     [SAVE_CONFIRM] = {_("Sauvegarder ici ?"), _("Save here?")},
     [SAVE_OK]      = {_("Partie sauvegardée !"), _("Game saved!")},
@@ -82,6 +83,7 @@ static const u16 sMoonColors[] =
     RGB(27,17,17), RGB(31,24,12), RGB(29,31,31), RGB(11,8,20),
     RGB(4,5,13), RGB(29,9,15), RGB(22,16,15), RGB(11,16,25)
 };
+static const u8 sSpeeds[][4] = {_("×1"), _("×2"), _("×3"), _("×4")};
 static const u8 sRoutes[2][2][9] = {{_("Soleil"),_("Sun")},{_("Lune"),_("Moon")}};
 static const u16 sColors[] =
 {
@@ -493,16 +495,17 @@ static void DrawPanel(u8 id)
     FillWindowPixelRect(win, PIXEL_FILL(3), 5, 20, 150, 1);
     if (d[2] == PANEL)
     {
-        for (row = 0; row < 7; row++)
+        for (row = 0; row <= MENU_CLOSE - MENU_LANGUAGE; row++)
         {
             if (row == d[1])
-                FieldText(win, 3, 24+row*17, sArrow);
-            FieldText(win, 16, 24+row*17, Label(MENU_LANGUAGE+row));
+                FieldText(win, 3, 23+row*15, sArrow);
+            FieldText(win, 16, 23+row*15, Label(MENU_LANGUAGE+row));
         }
-        FieldText(win, 99, 24, sLanguages[sUI.lang]);
-        FieldText(win, 99, 41, Label(gSaveBlock2Ptr->optionsBattleSceneOff ? DISABLED : ENABLED));
-        FieldText(win, 99, 58, sSound[gSaveBlock2Ptr->optionsSound]);
-        FieldText(win, 99, 109, sRoutes[EbtRoute()][sUI.lang]);
+        FieldText(win, 99, 23, sLanguages[sUI.lang]);
+        FieldText(win, 99, 38, Label(gSaveBlock2Ptr->optionsBattleSceneOff ? DISABLED : ENABLED));
+        FieldText(win, 99, 53, sSound[gSaveBlock2Ptr->optionsSound]);
+        FieldText(win, 99, 98, sRoutes[EbtRoute()][sUI.lang]);
+        FieldText(win, 99, 113, sSpeeds[EbtSpeed()-1]);
     }
     else if (d[2] == ASK_QUIT || d[2] == ASK_SAVE)
     {
@@ -574,7 +577,7 @@ static void Task_EbtPanel(u8 taskId)
         else if (JOY_NEW(B_BUTTON))
             d[2] = PANEL;
     }
-    else if (JOY_NEW(B_BUTTON | START_BUTTON) || (d[1] == 6 && JOY_NEW(A_BUTTON)))
+    else if (JOY_NEW(B_BUTTON | START_BUTTON) || (d[1] == MENU_CLOSE - MENU_LANGUAGE && JOY_NEW(A_BUTTON)))
     {
         ClearStdWindowAndFrameToTransparent(d[0], TRUE);
         RemoveWindow(d[0]);
@@ -583,9 +586,9 @@ static void Task_EbtPanel(u8 taskId)
         return;
     }
     else if (JOY_REPEAT(DPAD_UP))
-        d[1] = (d[1]+6)%7;
+        d[1] = (d[1]+7)%8;
     else if (JOY_REPEAT(DPAD_DOWN))
-        d[1] = (d[1]+1)%7;
+        d[1] = (d[1]+1)%8;
     else if (JOY_NEW(A_BUTTON | DPAD_LEFT | DPAD_RIGHT))
     {
         switch (d[1])
@@ -600,6 +603,9 @@ static void Task_EbtPanel(u8 taskId)
         case 2:
             gSaveBlock2Ptr->optionsSound ^= 1;
             SetPokemonCryStereo(gSaveBlock2Ptr->optionsSound);
+            break;
+        case 6:
+            EbtSetSpeed(1 + ((EbtSpeed() + (JOY_NEW(DPAD_LEFT) ? 2 : 0)) & 3));
             break;
         case 5:
             ClearStdWindowAndFrameToTransparent(d[0], TRUE);

@@ -574,7 +574,7 @@ void UiResume(u8 scene)
 void UiBattle(void)
 {
     UI.exit = 2;
-    BeginNormalPaletteFade(PALETTES_ALL, 0, 0, 16, RGB_BLACK);
+    BeginNormalPaletteFade(PALETTES_ALL, 2 - 2 * EbtSpeed(), 0, 16, RGB_BLACK);
 }
 
 static void CB2_EnterDesk(void)

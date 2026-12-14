@@ -30,6 +30,7 @@ const struct EbtRival *EbtRival(u16 id);
 u16 EbtRivalCount(void);
 const struct EbtRival *EbtCurrentRival(void);
 bool8 EbtInBattle(void);
+u8 EbtTempo(void);
 u8 EbtRivalClass(void);
 const u8 *EbtRivalName(void);
 const u8 *EbtRivalSpeech(u8 which);

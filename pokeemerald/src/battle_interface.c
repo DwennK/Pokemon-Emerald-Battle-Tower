@@ -2250,11 +2250,21 @@ s32 MoveBattleBar(u8 battler, u8 healthboxSpriteId, u8 whichBar, u8 unused)
 
     if (whichBar == HEALTH_BAR) // health bar
     {
-        currentBarValue = CalcNewBarValue(gBattleSpritesDataPtr->battleBars[battler].maxValue,
-                    gBattleSpritesDataPtr->battleBars[battler].oldValue,
-                    gBattleSpritesDataPtr->battleBars[battler].receivedValue,
-                    &gBattleSpritesDataPtr->battleBars[battler].currValue,
-                    B_HEALTHBAR_PIXELS / 8, 1);
+        u8 ticks = EbtTempo();
+        // Retain the final visible value for one frame, including fractional
+        // bars at low levels. Submit only the last group of tiles to VRAM.
+        currentBarValue = -1;
+        do
+        {
+            s32 value = CalcNewBarValue(gBattleSpritesDataPtr->battleBars[battler].maxValue,
+                        gBattleSpritesDataPtr->battleBars[battler].oldValue,
+                        gBattleSpritesDataPtr->battleBars[battler].receivedValue,
+                        &gBattleSpritesDataPtr->battleBars[battler].currValue,
+                        B_HEALTHBAR_PIXELS / 8, 1);
+            if (value == -1)
+                break;
+            currentBarValue = value;
+        } while (--ticks);
     }
     else // exp bar
     {

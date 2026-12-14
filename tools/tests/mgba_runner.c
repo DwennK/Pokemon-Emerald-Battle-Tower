@@ -1,12 +1,41 @@
 /* Drive a ROM via mGBA's public core API. Input only, no bus writes. */
 #include <mgba/flags.h>
 #include <mgba/core/core.h>
+#include <mgba/core/interface.h>
 #include <mgba/core/log.h>
 #include <mgba/gba/core.h>
 #include <stdio.h>
 #include <stdlib.h>
 
 static color_t pixels[160 * 240];
+
+/* Optional read-only telemetry. Attach on the first 'a' command so a normal
+ * campaign does not spend time measuring every mixer sample. */
+static unsigned sampleRate, sampleCount, changes, peak, clipped;
+static int prevLeft, prevRight;
+
+static void audioRate(struct mAVStream *stream, unsigned rate)
+{
+    (void)stream;
+    sampleRate = rate;
+}
+
+static void audioSample(struct mAVStream *stream, int16_t left, int16_t right)
+{
+    (void)stream;
+    unsigned level = abs(left) > abs(right) ? abs(left) : abs(right);
+    if (level > peak)
+        peak = level;
+    if (level >= 32767)
+        clipped++;
+    if (sampleCount && (prevLeft != left || prevRight != right))
+        changes++;
+    prevLeft = left;
+    prevRight = right;
+    sampleCount++;
+}
+
+static struct mAVStream meter = {.audioRateChanged = audioRate, .postAudioFrame = audioSample};
 
 static int capture(unsigned index)
 {
@@ -92,6 +121,12 @@ int main(int argc, char **argv)
                 if (sp >= 0x03000000 && sp < minSp)
                     minSp = sp;
             }
+            break;
+        case 'a':
+            if (!sampleRate)
+                core->setAVStream(core, &meter);
+            printf("audio %u %u %u %u %u\n", sampleRate, sampleCount, changes, peak, clipped);
+            sampleCount = changes = peak = clipped = 0;
             break;
         case 'p': {
             uint32_t pc;

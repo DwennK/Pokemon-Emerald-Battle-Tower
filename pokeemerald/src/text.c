@@ -1,5 +1,7 @@
 #include "global.h"
+#include "ebt_event.h"
 #include "battle.h"
+#include "battle_main.h"
 #include "main.h"
 #include "m4a.h"
 #include "palette.h"
@@ -316,6 +318,28 @@ bool16 AddTextPrinter(struct TextPrinterTemplate *printerTemplate, u8 speed, Tex
     return TRUE;
 }
 
+// A battle message can consume several glyph or delay ticks per frame.
+// Never advance a prompt, scroll or sound wait twice for one pad sample.
+// Batch the VRAM copy even if the last tick does not draw a glyph.
+static u16 PrintBattleMessage(struct TextPrinter *printer)
+{
+    u8 ticks = EbtTempo();
+    bool8 dirty = FALSE;
+    u16 command;
+    do
+    {
+        command = RenderFont(printer);
+        if (command == RENDER_PRINT)
+            dirty = TRUE;
+        if (command == RENDER_FINISH
+         || (printer->state != RENDER_STATE_HANDLE_CHAR && printer->state != RENDER_STATE_PAUSE))
+            break;
+    } while (--ticks);
+    if (dirty && command != RENDER_PRINT)
+        CopyWindowToVram(printer->printerTemplate.windowId, COPYWIN_GFX);
+    return command;
+}
+
 void RunTextPrinters(void)
 {
     int i;
@@ -326,7 +350,11 @@ void RunTextPrinters(void)
         {
             if (sTextPrinters[i].active)
             {
-                u16 renderCmd = RenderFont(&sTextPrinters[i]);
+                u16 renderCmd;
+                if (i == B_WIN_MSG && gMain.callback2 == BattleMainCB2 && sTextPrinters[i].callback == NULL)
+                    renderCmd = PrintBattleMessage(&sTextPrinters[i]);
+                else
+                    renderCmd = RenderFont(&sTextPrinters[i]);
                 switch (renderCmd)
                 {
                 case RENDER_PRINT:

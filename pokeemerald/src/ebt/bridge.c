@@ -42,6 +42,13 @@ bool8 EbtInBattle(void)
     return SERIES.active && RUN.phase == EBT_BATTLE;
 }
 
+// Only consumers of presentation time use this multiplier. Frame scheduling,
+// the controller, the mixer and the battle script interpreter run once.
+u8 EbtTempo(void)
+{
+    return EbtInBattle() ? EbtSpeed() : 1;
+}
+
 u8 EbtRivalClass(void)
 {
     return EbtCurrentRival()->look;

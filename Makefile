@@ -106,6 +106,10 @@ vistas-test: game .local/runner
 entry-test: game .local/runner
 	python3 tools/tests/entry.py $(ENTRY_ARGS)
 
+.PHONY: tempo-test
+tempo-test: game .local/runner
+	python3 tools/tests/tempo.py
+
 .PHONY: archive-test
 archive-test: game .local/runner
 	python3 tools/tests/archive.py

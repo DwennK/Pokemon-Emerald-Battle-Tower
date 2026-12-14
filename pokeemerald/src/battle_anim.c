@@ -1,4 +1,5 @@
 #include "global.h"
+#include "ebt_event.h"
 #include "battle.h"
 #include "battle_anim.h"
 #include "battle_controllers.h"
@@ -447,6 +448,12 @@ static void Cmd_delay(void)
     sAnimFramesToWait = sBattleAnimScriptPtr[0];
     if (sAnimFramesToWait == 0)
         sAnimFramesToWait = -1;
+    else if (sAnimFramesToWait > 1 && gAnimVisualTaskCount == 0 && gAnimSoundTaskCount == 0)
+    {
+        // Preserve overlapping visual and sound cues, including negative sentinels.
+        u8 speed = EbtTempo();
+        sAnimFramesToWait = (sAnimFramesToWait + speed - 1) / speed;
+    }
     sBattleAnimScriptPtr++;
     gAnimScriptCallback = WaitAnimFrameCount;
 }
