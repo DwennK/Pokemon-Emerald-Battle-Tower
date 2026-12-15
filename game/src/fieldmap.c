@@ -878,6 +878,10 @@ void LoadSecondaryTilesetPalette(struct MapLayout const *mapLayout)
 
 void CopyMapTilesetsToVram(struct MapLayout const *mapLayout)
 {
+    // On return from a full-screen menu, DrawWholeMapView rebuilds the
+    // coastal ring directly. A queued tileset copy would overwrite it.
+    if (EbtOnCoast())
+        return;
     if (mapLayout)
     {
         CopyTilesetToVramUsingHeap(mapLayout->primaryTileset, NUM_TILES_IN_PRIMARY, 0);
