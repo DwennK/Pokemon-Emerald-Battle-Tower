@@ -558,7 +558,7 @@ Ebt_TowerGuide_Done:
 	release
 	end
 Ebt_TowerGuide_FrText:
-	.string "Trois rivaux puis un champion.\nLes six restent les mêmes.$"
+	.string "Bats trois dresseurs puis le champion\navec la même équipe de six Pokémon !$"
 Ebt_TowerGuide_EnText:
 	.string "Three rivals, then a champion.\nBring the same six for all four.$"
 
