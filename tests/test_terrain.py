@@ -5,7 +5,7 @@ import re
 import unittest
 
 from game.tools.island_objects import select
-from tools import atlas
+from tools import atlas, pack_island_map
 
 GAME = Path(__file__).resolve().parents[1] / "game"
 MAPS = GAME / "data/maps"
@@ -36,6 +36,15 @@ class CoastalBanks(unittest.TestCase):
                 self.assertEqual(len(used), count)
                 # The coastal BG is opaque. A zero nibble would show the backdrop.
                 self.assertTrue(all(b >> 4 and b & 15 for b in tiles))
+
+    def test_island_map(self):
+        data = (GAME / 'data/ebt/stage/island_map.bin').read_bytes()
+        self.assertEqual(len(data), 896 + 2*(480 + 240*112))
+        self.assertEqual(data, pack_island_map.build())
+        for offset in (896, 896 + 480 + 240*112):
+            pixels = data[offset+480:offset+480+240*112]
+            self.assertGreaterEqual(min(pixels), 16)  # Keep BG0's UI palette.
+            self.assertEqual({p//16 for p in pixels if p >= 128}, set(range(8,16)))
 
     def test_confetti_dma(self):
         self.assertEqual((atlas.COAST / 'confetti.bin').stat().st_size,

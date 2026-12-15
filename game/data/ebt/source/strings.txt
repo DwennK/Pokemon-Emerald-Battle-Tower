@@ -338,3 +338,29 @@ FANG_SUN|Crochet solaire|Solar Fang
 FANG_MOON|Crochet lunaire|Lunar Fang
 SHINE|Le défi de Séviper est ouvert !|Seviper's challenge is open!
 LEAGUE_READY|Haute Ligue disponible !|High League now open!
+
+MAP_SHORTCUT|R Carte|R Map
+MAP_HINT|Croix  Choisir     A  Entrer     B  Retour|D-pad  Select     A  Enter     B  Back
+MAP_STADIUM|Stade des coupes|Cup Stadium
+MAP_STEELIX|Mine de Steelix|Steelix Mine
+MAP_DOJO|Dojo Hariyama|Hariyama Dojo
+MAP_GALLERY|Galerie de Léviator|Gyarados Gallery
+MAP_FERRY|Ferry Wailord|Wailord Ferry
+MAP_DESK|Réception|Reception
+MAP_SEVIPER|Pavillon Séviper|Seviper Pavilion
+MAP_CUPS|Combats officiels|Official battles
+MAP_TEAM|Locations et objets|Rentals and items
+MAP_MODELS|Équipes|Teams
+MAP_FREE|Combat libre|Free battle
+MAP_ARENAS|10 terrains|10 arenas
+MAP_RECORDS|Records et statistiques|Records and stats
+MAP_PROFILE|Profil du joueur|Player profile
+MAP_TRAVEL|Choix du parcours|Choose route
+MAP_AVAILABLE|Disponible|Open
+MAP_FINAL_WON|Remporté|Cleared
+MAP_LEAGUE_LOCK|Haute Ligue fermée|High League locked
+MAP_LEAGUE_OPEN|Haute Ligue ouverte|High League open
+MAP_LEAGUE_WON|Haute Ligue gagnée|High League won
+MAP_NIGHT_LOCK|Lune verrouillée|Moon locked
+MAP_NIGHT_OPEN|Soleil et Lune|Sun and Moon
+MAP_CLOSED|Verrouillé|Locked

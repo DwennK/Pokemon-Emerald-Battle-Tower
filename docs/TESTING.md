@@ -1,5 +1,13 @@
 # Validation du jeu sur GBA
 
+## Carte aérienne · 15 décembre 2026
+
+- `make -j6 map-test MAP_ARGS="--campaign .local/qualification"` a vérifié [les huit destinations](../tests/island_map.py) en français et en anglais, sur Soleil et Lune. Le test contrôle les tuiles, les palettes, les compteurs et les retours à la case initiale. Le tas conserve 126 160 octets libres après les ouvertures répétées. Sans les archives, `make map-test` couvre Soleil, le dojo et la suspension d’une coupe avec reprise à froid.
+- Les copies des étapes 14, 17, 18 et 39 de la campagne précédente couvrent notamment les cinq puis huit insignes, la Haute Ligue, Séviper et le retour à Soleil par le ferry. Les secteurs de progression sont restés identiques. Le combat libre terminé par abandon a laissé le palmarès intact.
+- Une nouvelle partie a remporté la Coupe Corail depuis la carte en neuf combats avec une revanche. Le stade affichait 1/10 après la victoire et après sauvegarde puis redémarrage. La relecture des commandes a reproduit la victoire. Les 40 séries de la qualification antérieure n’ont pas été rejouées sur cette ROM.
+- Les contrôles du profil, des sauvegardes protégées, des paramètres et des quatre issues de combat ont réussi. Chaque combinaison de langue et de rive a passé 26 arrêts, 48 conversations et sept portes à pied. Les retours de R, SELECT et START ont aussi été contrôlés en bord de vue.
+- La reconstruction isolée avec régénération du décor a donné la même ROM. Les 26 tests Python, les quatre contrôles C hôte et la comparaison des 11 560 fichiers de référence ont réussi. Essais sur mGBA, sans mesure sur console physique.
+
 ## Pavillons · 14 décembre 2026
 
 La [ROM des trois pavillons](BUILD.md) porte le SHA-256 `1603e9f6137b37e0c9f9309aecca5f9a1071797b17ae72acb917a40da0af7749`. Les journaux privés sont dans `.local/pavilions/`. Les essais utilisent des copies de Flash sous mGBA 0.10.5. Cette passe cible l’extérieur et les transitions de carte. Les deux campagnes complètes et les essais sur console physique restent hors de cette passe.

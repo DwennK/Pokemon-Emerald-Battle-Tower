@@ -15,7 +15,7 @@ enum EbtScene {
     ST_FINISH, ST_MATCH_ERROR, ST_WRITE, ST_SUSPENDED,
     ST_MODELS, ST_MODEL_ACTION, ST_MODEL_VIEW, ST_MODEL_NAME,
     ST_FREE, ST_RECORDS, ST_STATS, ST_RULES,
-    ST_TOWER, ST_FANG, ST_ROUTE, ST_ENDING, ST_SETTINGS, ST_PROFILE
+    ST_TOWER, ST_FANG, ST_ROUTE, ST_ENDING, ST_SETTINGS, ST_PROFILE, ST_MAP
 };
 
 enum EbtInk {
@@ -29,6 +29,7 @@ struct EbtDesk {
     u16 pos, count, number, viewed, notice;
     u8 back, parent, question, start, exit;
     u16 list[EBT_DEX];
+    u8 destination, fromMap;
 };
 
 extern struct EbtDesk gEbtDesk;
@@ -44,6 +45,11 @@ enum EbtPoster {
     POSTER_PRIZE, POSTER_MOON, POSTER_RETRY, POSTER_NONE
 };
 
+void EbtOpenMap(void);
+void UiMapDraw(void);
+void UiMapInput(void);
+void UiMapPulse(void);
+void UiMapReset(void);
 void UiPoster(u8 poster);
 void UiOpen(u8 scene);
 void UiExit(void);
@@ -60,6 +66,7 @@ void UiCenter(u8 x, u8 y, u8 color, const u8 *str);
 void UiFit(u8 x, u8 y, u8 w, u8 color, const u8 *str);
 void UiNumber(u8 x, u8 y, u8 color, u32 number);
 void UiRatio(u8 x, u8 y, u8 color, u16 left, u16 right);
+void UiFooter(const u8 *hint);
 void UiBegin(const u8 *title, const u8 *right, const u8 *hint);
 void UiCard(u8 x, u8 y, u8 w, u8 h, u8 color);
 void UiOption(u8 x, u8 y, u8 w, bool8 active, const u8 *str);

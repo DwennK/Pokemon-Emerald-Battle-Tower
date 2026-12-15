@@ -7,6 +7,12 @@ EbtStadium_MapScripts::
 EbtSelection_MapScripts::
 	.byte 0
 
+Ebt_EventScript_Map::
+	lockall
+	special EbtOpenMap
+	releaseall
+	end
+
 Ebt_EventScript_Menu::
 	lockall
 	special EbtOpenMenu

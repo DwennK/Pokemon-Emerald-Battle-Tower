@@ -29,6 +29,8 @@ These screenshots were captured in mGBA at the GBA’s native resolution of 240 
 
 The Wailord Ferry docks just south of the Milotic fountain. Head northwest to the Stadium or cross the western bridge to reach Seviper’s garden. For a practice battle that won’t affect your records, visit the dojo in the southeast.
 
+Press **R** outdoors to open the [island map](docs/GUIDE.md#choisir-une-activité-sur-la-carte). Use the D-pad to select one of eight destinations and **A** to enter. Press **B** to return to the map, then **B** again to resume walking where you left off.
+
 The two concept images below guided the [island redesign](docs/island/TODO.md).
 
 ### Sun · Day

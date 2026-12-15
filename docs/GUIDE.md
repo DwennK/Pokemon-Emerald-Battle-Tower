@@ -8,6 +8,20 @@ Ouvre `dist/emerald_battle_tower.gba` dans mGBA. Appuie sur **START** à l’éc
 
 **Sauvegarde avant de fermer le jeu.** Sur l’île, ouvre **START → Sauvegarder** et confirme. Attends le message de réussite. La sauvegarde est manuelle. Conserve le fichier `.sav` associé à cette ROM. Si un fichier est signalé comme incompatible, mets-en une copie à l’abri avant de commencer avec un fichier vierge.
 
+## Choisir une activité sur la carte
+
+À l’extérieur, appuie sur **R** pour voir toute l’île. Le menu **START** rappelle ce raccourci et accepte aussi **R**. À la première ouverture, le stade est déjà sélectionné. Depuis le quai, **R puis A** suffit pour accéder aux coupes.
+
+| Soleil · cinq insignes | Lune · Haute Ligue gagnée |
+|:---:|:---:|
+| [![Tour sur Soleil](guide/plan-soleil.png)](guide/plan-soleil-4x.png) | [![Tour sur Lune](guide/plan-lune.png)](guide/plan-lune-4x.png) |
+
+- **Croix directionnelle** pour déplacer la flèche. Le lieu s’éclaire et sa fiche indique ce que tu peux y faire. Depuis le stade, va deux fois à droite pour consulter tes insignes à la Tour.
+- **A** pour ouvrir le guichet. Tu retrouves les mêmes équipes, titres et conditions d’accès qu’à pied.
+- **B** pour quitter le guichet et retrouver le lieu sélectionné. Sur la carte, **B** ou **R** te rend la main à l’endroit où tu marchais.
+
+Les huit destinations sont le stade, la mine de Steelix, la Tour des champions, le dojo, la galerie de Léviator, le pavillon Séviper, l’accueil pour ton profil et le ferry Wailord pour le parcours. **SELECT** ouvre toujours les locations sur l’île.
+
 ## Régler le jeu
 
 Ouvre **START → Paramètres** sur l’île ou appuie sur **SELECT** au titre ou à la présentation du rival. Passe d’un onglet à l’autre avec **L/R**. Haut et bas choisissent une ligne, gauche et droite changent sa valeur. **B** ou **START** enregistre les réglages modifiés et revient au jeu. Ta progression se sauvegarde toujours manuellement.
@@ -82,7 +96,7 @@ Les deux allées qui longent Rayquaza permettent de suivre ses anneaux jusqu’�
 |:---:|:---:|
 | [![Séviper de jour](guide/seviper-soleil.png)](guide/seviper-soleil-4x.png) | [![Séviper de nuit](guide/seviper-lune.png)](guide/seviper-lune-4x.png) |
 
-Après le Crochet d’or de Soleil, utilise **START → Parcours** sur l’île pour passer à Lune. Les deux parcours gardent leurs propres titres et records. Les adversaires changent leurs six Pokémon.
+Après le Crochet d’or de Soleil, choisis le ferry Wailord sur la carte ou utilise **START → Parcours** sur l’île pour passer à Lune. Les deux parcours gardent leurs propres titres et records. Les adversaires changent leurs six Pokémon.
 
 ## Essayer une équipe et consulter ses records
 

@@ -1,10 +1,14 @@
 # Emerald Battle Tower · État du projet
 
-**14 décembre 2026 · Les phases 0 à 10 sont terminées et vérifiées dans mGBA 0.10.5.** La version jouable est une cartouche de 16 Mio, autonome et hors ligne. La progression se sauvegarde manuellement. Les préférences sont enregistrées à la fermeture du menu. Ouvrir la ROM dans mGBA et appuyer sur START.
+**15 décembre 2026 · Les phases 0 à 10 sont terminées et vérifiées dans mGBA 0.10.5.** La version jouable est une cartouche de 16 Mio, autonome et hors ligne. La progression se sauvegarde manuellement. Les préférences sont enregistrées à la fermeture du menu. Ouvrir la ROM dans mGBA et appuyer sur START.
 
 [ROM GBA](../dist/emerald_battle_tower.gba) · [Guide de jeu](GUIDE.md) · [Plan de l’île](guide/carte-soleil.png) · [Vérifications](TESTING.md) · [Équilibrage](BALANCING.md)
 
-SHA-256 de la ROM `1603e9f6137b37e0c9f9309aecca5f9a1071797b17ae72acb917a40da0af7749`. La [base fournie](../pokeemerald/) et le [brief](../PROMPT/EMERALD_BATTLE_TOWER.md) restent dans le dossier du projet. Le jeu et ses preuves ont été construits localement. Les ROM, les stratégies et le contenu de `.local/` restent privés. Le dépôt contient les sources et la documentation.
+SHA-256 de la ROM `015eb4dd69e671ae62659432494e378d671b712156916e13a76138f12d1bebf5`. La [base fournie](../pokeemerald/) et le [brief](../PROMPT/EMERALD_BATTLE_TOWER.md) restent dans le dossier du projet. Le jeu et ses preuves ont été construits localement. Les ROM, les stratégies et le contenu de `.local/` restent privés. Le dépôt contient les sources et la documentation.
+
+## Carte aérienne · 15 décembre 2026
+
+La [carte accessible par R](GUIDE.md#choisir-une-activité-sur-la-carte) ouvre huit guichets sur Soleil et Lune. La progression reste commune aux deux modes de déplacement. Le retour des menus plein écran préserve aussi les tuiles en bord de vue. La ROM occupe 11 732 568 octets avant remplissage, avec 5 044 648 octets libres. Les occupations statiques de l’EWRAM et de l’IWRAM atteignent 244 279 et 19 004 octets. La reconstruction isolée a reproduit la ROM à l’identique. Les [essais mGBA](TESTING.md) incluent une nouvelle Coupe Corail lancée depuis la carte.
 
 ## Pavillons · 14 décembre 2026
 

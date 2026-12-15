@@ -94,6 +94,7 @@ coast:
 	$(CC) -std=c11 -O2 $(WARN) tools/coast/island.c -o build/coast/bake -lm $(shell pkg-config --cflags --libs libpng)
 	build/coast/bake
 	python3 tools/island.py
+	python3 tools/pack_island_map.py
 
 .PHONY: atlas
 atlas:
@@ -145,3 +146,7 @@ venues-test: game .local/runner
 	python3 tests/venues.py
 gates-test: game .local/runner
 	python3 tests/progression.py
+
+.PHONY: map-test
+map-test: game .local/runner
+	python3 tests/island_map.py $(MAP_ARGS)

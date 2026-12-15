@@ -8,6 +8,7 @@
 #define EBT_DATA_VERSION 1
 #define EBT_LANGUAGE (gSaveBlock2Ptr->filler_90[5])
 
+extern const u8 Ebt_EventScript_Map[];
 extern const u8 Ebt_EventScript_Menu[];
 extern const u8 Ebt_EventScript_Rental[];
 void EbtResetDrafts(void);

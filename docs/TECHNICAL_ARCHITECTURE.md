@@ -315,3 +315,11 @@ La boucle de déplacement consulte les personnages, les panneaux et les passages
 Sans préférences séparées, la lecture d’une partie existante reprend langue, cadence, animations et sortie audio. Le [menu](../game/src/ebt/settings.c) écrit les changements à la fermeture. Un échec propose de réessayer ou de revenir aux valeurs initiales. La position dans la liste de location reste en mémoire pour la session.
 
 Avec ces changements, la ROM utilise 11 593 792 octets avant remplissage, l’EWRAM 244 271 octets dont 144 Kio de tas et l’IWRAM statique 19 004 octets. Les marges respectives sont de 5 183 424 octets sur la cartouche de 16 Mio, 17 873 et 13 764 octets.
+
+## 17. Carte aérienne
+
+La [table des huit destinations](../game/src/ebt/island_map.c) relie les positions, les voisins directionnels, les noms et les fonctions des guichets. Le script du terrain et le panneau START ouvrent la même scène. Le drapeau temporaire `fromMap` fait revenir au plan à la sortie d’un guichet. La sélection reste en RAM. Les fiches relisent le parcours, les modèles et les résultats existants.
+
+Le [générateur](../tools/pack_island_map.py) réduit les deux rives à 240 × 112 pixels. Le fichier de 55 616 octets réunit 896 octets de disposition commune et deux jeux de 480 octets de palette et 26 880 octets de tuiles. BG0 garde les textes et repères. BG1 affiche le paysage en 8 bpp avec les indices 16 à 127 pour le fond et huit plages de 16 couleurs pour les lieux. Seule la plage sélectionnée varie. La réinitialisation de l’écran après combat invalide les tuiles en cache.
+
+Sur la côte, le retour des menus laisse `DrawWholeMapView` reconstruire les tuiles du terrain. Une copie différée des banques ordinaires pouvait écraser une partie des rangées en marge de la vue. Cette copie reste active dans les intérieurs. La carte ajoute 60 832 octets de ROM et 8 octets d’EWRAM statique. L’IWRAM statique reste inchangée.

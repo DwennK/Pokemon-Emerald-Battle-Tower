@@ -80,6 +80,10 @@ Le propriétaire a demandé de poursuivre les phases jusqu’au jeu complet. Les
 
 - **D26** · Les trois façades remplacent les extérieurs des installations existantes. La Tour adopte la silhouette entière de Rayquaza, sans tour centrale. Les deux autres repères sont la mine de Steelix et la grotte de Léviator. Cette affectation reste réversible. Chaque escalier retrouve la case de sa porte d’origine. Séviper garde son jardin et son pont.
 
+## Carte aérienne de l’île
+
+- **D27** · R ouvre la carte à l’extérieur et depuis le menu de l’île. SELECT reste disponible pour les locations. Les huit repères ouvrent directement les fonctions existantes, ce qui évite un second trajet depuis la porte et conserve la case de départ. Les autres lieux et les personnages se découvrent à pied. Le stade est le premier choix, puis la sélection reste en mémoire pendant la session. Aucun changement des règles, des déblocages ou du format Flash.
+
 ## Application · persistance
 
 Le format v2 conserve dix noms de dix caractères par règlement, une seule suspension et deux profils de progression sous une même identité. Une sauvegarde est explicite. START au guichet des modèles ou sur la coupe gagnée, ou Sauvegarder dans le menu de l'île. START sur la présentation adverse enregistre la série et quitte vers le titre. Une extinction restitue le dernier point écrit avec succès. Les brouillons non enregistrés restent temporaires. Une récupération est signalée au profil. Les détails et limites figurent dans [le format](TECHNICAL_ARCHITECTURE.md) et [les vérifications](TESTING.md).

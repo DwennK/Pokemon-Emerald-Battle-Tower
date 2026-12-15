@@ -43,6 +43,8 @@ shasum -a 256 --check --quiet --strict .local/memory/previous.sha256
 
 - La régénération des [pavillons](../tools/coast/art/) utilise libpng sur le poste de développement. Vérifier que `pkg-config --cflags --libs libpng` trouve la bibliothèque. Le jeu embarque les tuiles déjà converties.
 - Après un premier `make -j6 game`, `make coast` compile [le générateur de l’île](../tools/coast/island.c) en C11 puis lance [le générateur de cartes](../tools/island.py). Il utilise les fichiers 4 bpp préparés par la base. Les banques graphiques et les deux cartes extérieures sont livrées avec les sources.
+- `make coast` régénère aussi les vues aériennes avec [pack_island_map.py](../tools/pack_island_map.py). Pour les reconstruire seules à partir des rives existantes, lancer `python3 tools/pack_island_map.py`, puis `make -j6 game`.
+
 - `make atlas` décode les banques compilées de l’île dans `build/atlas/sun.png` et `build/atlas/moon.png`. Cette commande nécessite FFmpeg. Elle permet de voir les deux parcours en entier, sans les personnages du moteur.
 - `python3 tools/title.py` régénère les illustrations des deux titres. Après une modification des données du jeu, reconstruire la ROM.
 
@@ -55,6 +57,7 @@ Les cibles mGBA exigent le cœur statique local décrit plus bas. Les captures e
 | `make entry-test` | 72 créations de profil, deux langues, deux personnages, trois cadences de frappe |
 | `make settings-test` | Profils, onglets FR/EN, dialogues, audio et préférences Flash sur copies isolées |
 | `make island-test` et `make coast-test` | Démarrage, profil, Flash, navigation, portes et dialogues |
+| `make map-test` | Carte FR/EN, huit guichets, combat et reprise. Ajouter `MAP_ARGS="--campaign .local/qualification"` pour inclure les étapes archivées et Lune. |
 | `make rental-test` et `make battle-test` | Locations, filtres, équipement, aperçu puis quatre issues d’un combat |
 | `make party-test` | Fiches en combat, numéros nationaux, détails, verrouillage des capacités et sortie |
 | `make vistas-test` et `make tempo-test` | Arènes, public, vitesse, son, animations et préférences |

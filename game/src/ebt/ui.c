@@ -50,7 +50,10 @@ void EbtApplyTheme(u16 offset)
     LoadPalette(colors,offset,sizeof(colors));
 }
 
-static const struct BgTemplate sBg = {.bg = 0, .mapBaseIndex = 31, .priority = 1};
+static const struct BgTemplate sBgs[] = {
+    {.bg = 0, .mapBaseIndex = 31, .priority = 1},
+    {.bg = 1, .charBaseIndex = 2, .mapBaseIndex = 30, .paletteMode = 1, .priority = 2}
+};
 static const struct WindowTemplate sWindows[] = {{0, 0, 0, 30, 20, 0, 1}, DUMMY_WIN_TEMPLATE};
 
 EWRAM_DATA struct EbtDesk gEbtDesk = {0};
@@ -108,6 +111,8 @@ static void AnimatePoster(void)
     };
     if (!gPaletteFade.active)
     {
+        if (UI.scene == ST_MAP)
+            UiMapPulse();
         if (!PREF(THEME) && UI.scene != ST_SETTINGS)
             gPlttBufferFaded[I_GOLD] = focus[(sGlint++ >> 3) & 7];
         if (sPoster == POSTER_VS && sPeopleCount == 2 && sArrival < ARRAY_COUNT(slide))
@@ -304,10 +309,19 @@ void UiRatio(u8 x, u8 y, u8 color, u16 left, u16 right)
     UiRight(x, y, color, buffer);
 }
 
+void UiFooter(const u8 *hint)
+{
+    UiBox(0, 144, 240, 16, I_INK);
+    UiBox(0, 144, 240, 1, I_BLUE);
+    if (hint && (PREF(HINT) || UI.scene == ST_SETTINGS || UI.scene == ST_WRITE))
+        UiCenter(120, 145, I_ICE, hint);
+}
+
 void UiBegin(const u8 *title, const u8 *right, const u8 *hint)
 {
     u8 i;
     FillWindowPixelBuffer(0, PIXEL_FILL(I_DARK));
+    UiFooter(hint);
     UiBox(0, 0, 240, 16, I_BAY);
     UiBox(0, 16, 240, 1, I_TEAL);
     for (i = 0; i < 13; i++)
@@ -321,10 +335,6 @@ void UiBegin(const u8 *title, const u8 *right, const u8 *hint)
         UiBold(19, 0, I_WHITE, title);
     if (right)
         UiRight(235, 1, I_MINT, right);
-    UiBox(0, 144, 240, 16, I_INK);
-    UiBox(0, 144, 240, 1, I_BLUE);
-    if (hint && (PREF(HINT) || UI.scene == ST_SETTINGS || UI.scene == ST_WRITE))
-        UiCenter(120, 145, I_ICE, hint);
 }
 
 void UiCard(u8 x, u8 y, u8 w, u8 h, u8 color)
@@ -512,7 +522,9 @@ static void Draw(void)
     sPoster = POSTER_NONE;
     sArrival = sFilmTick = 0;
     ClearArt();
-    if (UI.scene == ST_SETTINGS)
+    if (UI.scene == ST_MAP)
+        UiMapDraw();
+    else if (UI.scene == ST_SETTINGS)
         EbtSettingsDraw();
     else if (UI.scene == ST_PROFILE)
         EbtDrawProfile();
@@ -567,7 +579,8 @@ static void InitDesk(void)
     FreeAllSpritePalettes();
     ResetAllPicSprites();
     ResetBgsAndClearDma3BusyFlags(0);
-    InitBgsFromTemplates(0, &sBg, 1);
+    InitBgsFromTemplates(0, sBgs, ARRAY_COUNT(sBgs));
+    UiMapReset();
     ChangeBgX(0, 0, BG_COORD_SET);
     ChangeBgY(0, 0, BG_COORD_SET);
     InitWindows(sWindows);
@@ -587,6 +600,8 @@ static void InitDesk(void)
     SetVBlankCallback(VBlank);
     SetGpuReg(REG_OFFSET_DISPCNT, DISPCNT_OBJ_ON | DISPCNT_OBJ_1D_MAP);
     ShowBg(0);
+    if (UI.scene == ST_MAP)
+        ShowBg(1);
     SetMainCallback2(CB2_Desk);
 }
 
@@ -614,6 +629,13 @@ static void CB2_EnterDesk(void)
 
 void UiOpen(u8 scene)
 {
+    // The map already owns the desk. Reuse the same gate initializers
+    // without freeing the overworld or allocating a second window.
+    if (UI.fromMap)
+    {
+        UiScene(scene);
+        return;
+    }
     UI.scene = scene;
     UI.held = 0;
     SetMainCallback1(NULL);
@@ -623,6 +645,12 @@ void UiOpen(u8 scene)
 
 void UiExit(void)
 {
+    if (UI.fromMap)
+    {
+        UI.fromMap = FALSE;
+        UiScene(ST_MAP);
+        return;
+    }
     UI.exit = 1;
     BeginNormalPaletteFade(PALETTES_ALL, EbtFadeDelay(), 0, 16, RGB_BLACK);
 }
@@ -670,7 +698,9 @@ static void CB2_Desk(void)
             SetMainCallback2(CB2_ReturnToFieldContinueScriptPlayMapMusic);
             return;
         }
-        if (UI.scene == ST_SETTINGS)
+        if (UI.scene == ST_MAP)
+            UiMapInput();
+        else if (UI.scene == ST_SETTINGS)
         {
             if (EbtSettingsKey() && EbtSettingsInput())
                 UiRedraw();

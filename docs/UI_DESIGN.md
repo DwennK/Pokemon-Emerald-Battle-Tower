@@ -20,7 +20,8 @@ Dans les menus sportifs, le curseur est doré avec une flèche. Les choix du tri
 |---|---|---|
 | Introduction et titre | Identité, variante du parcours, reprise | Passage rapide, choix de langue initial et retour au titre sans contourner la vérification Flash |
 | Profil | Personnage puis clavier de nom | Prévisualisation, accents, effacement et confirmation |
-| Île | Lieux distincts, portes, signalétique, PNJ utiles | Croix directionnelle, course par défaut, B marche, A interagit, START ouvre les options, SELECT les locations |
+| Île | Lieux distincts, portes, signalétique, PNJ utiles | Croix directionnelle, course par défaut, B marche, A interagit, START ouvre les options, SELECT les locations, R la carte |
+| Carte aérienne | Île sur 240 × 112 pixels, lieu et progression sur les 48 pixels du bas | Croix pour viser, A pour entrer, B pour revenir, B ou R pour fermer |
 | Coupe et division | Trophée, progression, verrou et condition d’accès | Consulter le règlement avant l’inscription, revenir sans perdre le brouillon |
 | Centre des équipes | Dix modèles pour la règle, six membres, objets | Charger, consulter, renommer, remplacer ou effacer avec confirmation des opérations destructrices |
 | Catalogue | Liste, filtre, position et six places | Détail et édition, retour au même ID et à la même position visible |
@@ -29,6 +30,8 @@ Dans les menus sportifs, le curseur est doré avec une flèche. Les choix du tri
 | Résultat | Issue, K.O., crédits, prochaine manche | Présenter le gain, confirmer la revanche ou suspendre à une étape autorisée |
 | Finale | Composition gagnante, trophée, records et déblocage | Cérémonie puis retour à l’île, ou fin et générique selon le défi |
 | Paramètres | Jeu, Combat, Audio, Affichage | L/R par onglet, aperçu des textes et du cadre, SELECT pour écouter, B ou START pour enregistrer et revenir |
+
+Les huit portes apparaissent sur la [carte du parcours actif](GUIDE.md#choisir-une-activité-sur-la-carte). Une flèche dorée remplace le repère blanc du lieu choisi. Son éclairage reste fixe avec la réduction des flashs. Le stade et la Tour affichent aussi les titres ou insignes sous forme de marques individuelles.
 
 ## Catalogue et fiche
 

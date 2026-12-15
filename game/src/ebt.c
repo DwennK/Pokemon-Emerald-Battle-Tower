@@ -1,5 +1,6 @@
 #include "global.h"
 #include "ebt_ui.h"
+#include "ebt_coast.h"
 #include "ebt_settings.h"
 #include "ebt_event.h"
 #include "bg.h"
@@ -534,7 +535,10 @@ static void DrawPanel(u8 id)
     FillWindowPixelBuffer(win, PIXEL_FILL(I_DARK));
     FillWindowPixelRect(win, PIXEL_FILL(I_BAY), 0, 0, 160, 20);
     FieldText(win, 8, 2, gSaveBlock2Ptr->playerName);
-    FieldText(win, 117, 2, sBadge);
+    if (d[2] == PANEL && EbtOnCoast())
+        FieldText(win, 99, 2, L(MAP_SHORTCUT));
+    else
+        FieldText(win, 117, 2, sBadge);
     FillWindowPixelRect(win, PIXEL_FILL(I_TEAL), 0, 20, 160, 1);
     if (d[2] == PANEL)
     {
@@ -604,6 +608,14 @@ static void Task_EbtPanel(u8 taskId)
         d[2] = EbtSaveProfile() ? SAVED : FAILED;
         PlaySE(d[2] == SAVED ? SE_SAVE : SE_FAILURE);
         DrawPanel(taskId);
+        return;
+    }
+    if (d[2] == PANEL && JOY_NEW(R_BUTTON) && EbtOnCoast())
+    {
+        ClearStdWindowAndFrameToTransparent(d[0], TRUE);
+        RemoveWindow(d[0]);
+        DestroyTask(taskId);
+        EbtOpenMap();
         return;
     }
     if (!JOY_NEW(A_BUTTON | B_BUTTON | START_BUTTON) && !JOY_REPEAT(DPAD_ANY))

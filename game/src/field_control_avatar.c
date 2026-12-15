@@ -1,5 +1,6 @@
 #include "global.h"
 #include "ebt.h"
+#include "ebt_coast.h"
 #include "battle_setup.h"
 #include "bike.h"
 #include "coord_event_weather.h"
@@ -80,7 +81,7 @@ void FieldClearPlayerInput(struct FieldInput *input)
     input->heldDirection2 = FALSE;
     input->tookStep = FALSE;
     input->pressedBButton = FALSE;
-    input->input_field_1_0 = FALSE;
+    input->pressedMapButton = FALSE;
     input->input_field_1_1 = FALSE;
     input->input_field_1_2 = FALSE;
     input->input_field_1_3 = FALSE;
@@ -99,6 +100,8 @@ void FieldGetPlayerInput(struct FieldInput *input, u16 newKeys, u16 heldKeys)
         {
             if (newKeys & START_BUTTON)
                 input->pressedStartButton = TRUE;
+            if (newKeys & R_BUTTON)
+                input->pressedMapButton = TRUE;
             if (newKeys & SELECT_BUTTON)
                 input->pressedSelectButton = TRUE;
             if (newKeys & A_BUTTON)
@@ -178,6 +181,11 @@ int ProcessPlayerFieldInput(struct FieldInput *input)
     {
         PlaySE(SE_WIN_OPEN);
         ScriptContext_SetupScript(Ebt_EventScript_Menu);
+        return TRUE;
+    }
+    if (input->pressedMapButton && EbtOnCoast())
+    {
+        ScriptContext_SetupScript(Ebt_EventScript_Map);
         return TRUE;
     }
     if (input->pressedSelectButton)

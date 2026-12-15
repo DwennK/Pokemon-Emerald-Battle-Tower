@@ -2,6 +2,12 @@
 
 **Phases 0 à 10 terminées et vérifiées sous mGBA.** [Version jouable et limites](PROGRESS.md) · [Guide](GUIDE.md) · [Résultats des tests](TESTING.md). Chaque étape ci-dessous décrit le critère de passage à la suivante.
 
+## Après la phase 10 · Carte aérienne
+
+- [x] Sélection sur les deux rives, huit lieux éclairés, fiches et compteurs FR/EN.
+- [x] Ouvrir les guichets existants, conserver les accès à pied et retrouver sa position à la sortie.
+- [x] Vérifier les verrous, les retours de combat, la reprise et une victoire en coupe sous mGBA.
+
 ## Après la phase 10 · Paramètres
 
 - [x] Accès au titre, sur l’île et avant la sélection du trio, dans les deux langues.

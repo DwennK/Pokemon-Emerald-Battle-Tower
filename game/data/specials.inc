@@ -557,3 +557,4 @@ gSpecials::
 	def_special EbtOpenRecords, waitstate=1
 	def_special EbtOpenTower, waitstate=1
 	def_special EbtOpenFang, waitstate=1
+	def_special EbtOpenMap, waitstate=1
