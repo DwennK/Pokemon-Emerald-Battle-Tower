@@ -76,6 +76,10 @@ Le propriétaire a demandé de poursuivre les phases jusqu’au jeu complet. Les
 
 - **D25** · Le profil Classique utilise les dialogues et le texte de combat rapides, une introduction complète, les PV normaux, le curseur des attaques réinitialisé et l’alerte continue. Le rythme ×1, ×2 et ×4 des profils Classique, Rapide et Turbo est un choix réversible. La personnalisation graphique se limite au thème et au cadre. Les préférences se sauvegardent séparément pour éviter d’enregistrer une partie en cours au changement d’option.
 
+## Pavillons de l’île
+
+- **D26** · Les trois façades remplacent les extérieurs des installations existantes. La Tour adopte la silhouette entière de Rayquaza, sans tour centrale. Les deux autres repères sont la mine de Steelix et la grotte de Léviator. Cette affectation reste réversible. Chaque escalier retrouve la case de sa porte d’origine. Séviper garde son jardin et son pont.
+
 ## Application · persistance
 
 Le format v2 conserve dix noms de dix caractères par règlement, une seule suspension et deux profils de progression sous une même identité. Une sauvegarde est explicite. START au guichet des modèles ou sur la coupe gagnée, ou Sauvegarder dans le menu de l'île. START sur la présentation adverse enregistre la série et quitte vers le titre. Une extinction restitue le dernier point écrit avec succès. Les brouillons non enregistrés restent temporaires. Une récupération est signalée au profil. Les détails et limites figurent dans [le format](TECHNICAL_ARCHITECTURE.md) et [les vérifications](TESTING.md).

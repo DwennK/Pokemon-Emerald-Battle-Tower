@@ -142,6 +142,7 @@ static void animate(void)
     ferry();
     show();
     beam();
+    pavilionLights();
 }
 
 // Share identical static or animated blocks in order of first appearance.

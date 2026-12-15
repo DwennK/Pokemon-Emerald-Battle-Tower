@@ -1,4 +1,5 @@
 #include "global.h"
+#include "ebt_coast.h"
 #include "event_data.h"
 #include "field_door.h"
 #include "field_camera.h"
@@ -362,6 +363,11 @@ static void DrawClosedDoorTiles(const struct DoorGraphics *gfx, u32 x, u32 y)
 
 static void DrawDoor(const struct DoorGraphics *gfx, const struct DoorAnimFrame *frame, u32 x, u32 y)
 {
+    // These open staircases keep the original warp timing but have no
+    // sliding panels. Never paint the former doors over their steps.
+    if (EbtOnCoast() && (gfx->metatileNum == METATILE_BattleFrontierOutsideEast_Door_BattleTower
+                     || gfx->metatileNum == METATILE_BattleFrontierOutsideWest_Door_BattleFactory))
+        return;
     if (frame->offset == 0xFFFF)
     {
         DrawClosedDoorTiles(gfx, x, y);

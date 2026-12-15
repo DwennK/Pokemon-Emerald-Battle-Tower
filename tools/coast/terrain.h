@@ -99,6 +99,7 @@ static bool avenue(double x, double y)
            segment(x, y, 66, 22, 74, 19) < 1.46 || segment(x, y, 74, 19, 87, 19) < 1.46 ||
            segment(x, y, 87, 19, 94, 16) < 1.32 || segment(x, y, 65, 22, 65, 29) < 1.43 ||
            segment(x, y, 57, 29, 65, 29) < 1.28 || segment(x, y, 66, 29, 72, 32) < 1.31 ||
+           segment(x, y, 80, 19, 80, 32) < 1.05 ||
            segment(x, y, 69, 32, 87, 32) < 1.14 || segment(x, y, 75, 19, 76, 17) < 2 ||
            segment(x, y, 88, 29, 88, 32) < 1.92 || segment(x, y, 77, 32, 91, 46) < 1.13 ||
            segment(x, y, 91, 46, 94, 48) < 1.2 || segment(x, y, 94, 48, 94, 50) < 2.4 ||

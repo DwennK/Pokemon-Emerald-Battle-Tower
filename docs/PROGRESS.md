@@ -4,11 +4,15 @@
 
 [ROM GBA](../dist/emerald_battle_tower.gba) · [Guide de jeu](GUIDE.md) · [Plan de l’île](guide/carte-soleil.png) · [Vérifications](TESTING.md) · [Équilibrage](BALANCING.md)
 
-SHA-256 de la ROM `cf25c39b37b10a70aaeb2aa5d5653d25877527ae33e55e85174d69ccbff2f080`. La [base fournie](../pokeemerald/) et le [brief](../PROMPT/EMERALD_BATTLE_TOWER.md) restent dans le dossier du projet. Le jeu et ses preuves ont été construits localement. Les ROM, les stratégies et le contenu de `.local/` restent privés. Le dépôt contient les sources et la documentation.
+SHA-256 de la ROM `1603e9f6137b37e0c9f9309aecca5f9a1071797b17ae72acb917a40da0af7749`. La [base fournie](../pokeemerald/) et le [brief](../PROMPT/EMERALD_BATTLE_TOWER.md) restent dans le dossier du projet. Le jeu et ses preuves ont été construits localement. Les ROM, les stratégies et le contenu de `.local/` restent privés. Le dépôt contient les sources et la documentation.
+
+## Pavillons · 14 décembre 2026
+
+Sur les [deux plans](GUIDE.md#les-deux-parcours), Rayquaza abrite la Tour des champions, Steelix le centre de sélection et Léviator la galerie. Les intérieurs et les accès du pavillon Séviper restent inchangés. La ROM utilise 11 671 736 octets avant remplissage. Il reste 5 105 480 octets dans les 16 Mio. Les occupations statiques de la RAM externe et interne restent à 244 271 et 19 004 octets.
 
 ## Paramètres · 14 décembre 2026
 
-Le [guide](GUIDE.md#régler-le-jeu) présente les quatre onglets et les profils Classique, Rapide et Turbo. Une nouvelle partie démarre en Classique avec les deux textes rapides. Les anciennes parties conservent leurs préférences connues. Les paramètres ajoutent 14 516 octets de ROM et 76 octets d’EWRAM. Il reste 5 183 424 octets dans les 16 Mio. Voir les [contrôles sur copies isolées](TESTING.md).
+Le [guide](GUIDE.md#régler-le-jeu) présente les quatre onglets et les profils Classique, Rapide et Turbo. Une nouvelle partie démarre en Classique avec les deux textes rapides. Les anciennes parties conservent leurs préférences connues. Les paramètres ajoutent 14 516 octets de ROM et 76 octets d’EWRAM. Il restait alors 5 183 424 octets dans les 16 Mio. Voir les [contrôles sur copies isolées](TESTING.md).
 
 ## Mémoire avant les paramètres · 14 décembre 2026
 

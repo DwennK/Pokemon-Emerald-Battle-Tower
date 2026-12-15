@@ -21,9 +21,10 @@ DOCK = (47,39)
 TAGS = [('pier',DOCK),('wailord',(47,41)),('milotic',(47,34)),('wharf',(38,29)),
         ('dance',(21,40)),('seviper',(8,20)),('garden',(5,15)),('steps',(8,29)),
         ('desks',(19,21)),('crowd',(27,22)),('stadium',(30,21)),('shop',(45,21)),
-        ('stream',(52,11)),('east',(58,22)),('tower',(76,18)),('vista',(92,16)),
+        ('ridge',(45,11)),('stream',(52,11)),('east',(58,22)),('tower',(76,18)),
+        ('tower-west',(71,9)),('tower-east',(81,13)),('vista',(92,16)),
         ('dojo',(88,30)),('beach',(88,36)),('beacon',(94,49)),('gallery',(70,31)),
-        ('bridge',(57,22)),('return',DOCK)]
+        ('falls',(75,31)),('bridge',(57,22)),('return',DOCK)]
 
 
 def adjacent(pos, key):
@@ -121,7 +122,17 @@ def landmark(game,name,assets):
     row.update(titles=game.read('sTitles',True),music=game.read('sCurrentMapMusic')&65535)
     row['before'] = screen(game,assets)
     tick = game.read('sTick')&65535
-    game.inputs('96')
+    # A glint can leave the viewport for several phases of the 8-frame loop.
+    # Sample every 16 VBlanks instead of comparing two possibly unlit phases.
+    pavilion = name.endswith(('tower','shop','gallery','falls'))
+    if pavilion:
+        phases = {row['before']}
+        for _ in range(6):
+            game.inputs('16')
+            phases.add(screen(game,assets))
+        check(len(phases)>1,('frozen',name))
+    else:
+        game.inputs('96')
     row['ticks'] = (game.read('sTick')-tick)&65535
     row['after'] = screen(game,assets)
     check(92<=row['ticks']<=96,(name,row['ticks']))
@@ -235,10 +246,25 @@ def migrate(path,output,source,expected):
     print('PASS old shore, save, cold restart, protected future version',source.stem,flush=True)
 
 
+def grotto_landing(path,output,source):
+    # An outdoor save from the previous layout, already on coast version 1.
+    raw = source.read_bytes()
+    sav = path/'fixture.sav'
+    sav.write_bytes(raw)
+    with closing(Game(path,output)) as game:
+        game.inputs(LOAD)
+        check(location(game)==(76,19),game.state())
+        walk(game,{(70,31)})
+        screen(game,bank('sun'))
+    check(sav.read_bytes()==raw,'grotto relocation wrote to Flash')
+    print('PASS gallery grotto relocation, walk to entrance, unchanged Flash',flush=True)
+
+
 def run():
     parser = argparse.ArgumentParser()
     parser.add_argument('--night',type=Path,help='copy an English or French Moon victory in the pavilion')
     parser.add_argument('--legacy',type=Path,help='old west.sav and east.sav, saved once')
+    parser.add_argument('--grotto-save',type=Path,help='daytime save on a former path at (75,27)')
     parser.add_argument('--talk',action='store_true')
     parser.add_argument('--doors',action='store_true')
     parser.add_argument('--only',choices=['sun','moon','legacy'])
@@ -246,6 +272,9 @@ def run():
     output = Path(tempfile.mkdtemp(prefix='coast-',dir=ROOT/'.local'))
     print(output,flush=True)
     report = dict(rom=sha256(ROM.read_bytes()).hexdigest())
+    if args.grotto_save and args.only in (None,'legacy'):
+        with tempfile.TemporaryDirectory(dir=output) as d:
+            grotto_landing(Path(d),output,args.grotto_save)
     if args.legacy and args.only in (None,'legacy'):
         for label,point in [('west',DOCK),('east',(76,19))]:
             with tempfile.TemporaryDirectory(dir=output) as d:

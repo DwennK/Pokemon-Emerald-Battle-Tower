@@ -258,10 +258,14 @@ Le [générateur C](../tools/coast/island.c) encode un espace de 105 × 56 blocs
 
 | Banque | Blocs stockés | Cellules animées | Octets de tuiles |
 |---|---:|---:|---:|
-| Soleil | 11 041 | 821 | 1 413 248 |
-| Lune | 12 217 | 971 | 1 563 776 |
+| Soleil | 11 372 | 832 | 1 455 616 |
+| Lune | 12 494 | 982 | 1 599 232 |
 
-Le [générateur de cartes](../tools/island.py) vérifie l’accès à pied depuis le quai à 1 499 cases, aux sept portes et aux 38 visiteurs. Le voisinage le plus dense contient neuf visiteurs. Les coordonnées du joueur restent locales à la carte. Le rendu décale la rive est de 58 cases pour joindre les deux décors.
+Le [générateur de cartes](../tools/island.py) vérifie l’accès à pied depuis le quai à 1 503 cases, aux sept portes et aux 38 visiteurs. Le voisinage le plus dense contient neuf visiteurs. Les coordonnées du joueur restent locales à la carte. Le rendu décale la rive est de 58 cases pour joindre les deux décors.
+
+Le [générateur des pavillons](../tools/coast/pavilions.h) décode les [trois PNG](../tools/coast/art/) sur le poste de développement. Les images sont à l’échelle de la carte. Les reflets des anneaux, les lampes et la cascade utilisent le même cycle de huit images que le littoral. Les deux anciens battants de la Tour et des locations restent invisibles pendant les transitions. Les trois intérieurs conservent leurs entrées.
+
+À la reprise, le moteur vérifie les coordonnées dans le plan courant après validation de la Flash. Sur une case extérieure devenue bloquante, par exemple sous la nouvelle falaise de la galerie, le joueur rejoint le point d’arrivée de sa rive. Ce déplacement en mémoire conserve la version de l’archive et laisse la Flash intacte jusqu’à la sauvegarde.
 
 Le [rendu du littoral](../game/src/ebt/lighting.c) réutilise 16 colonnes et 15 rangées en mémoire vidéo. La grille occupe les tuiles 4 à 963. La rangée supplémentaire de la caméra ne doit pas écraser la première. Les confettis prennent les tuiles 964 à 979 et les emplacements des portes restent disponibles. À chaque VBlank, une colonne au plus est actualisée, soit 15 copies de 128 octets. Les confettis peuvent ajouter un transfert de 512 octets. La file native accepte vingt requêtes. Les animations changent de phase toutes les seize images du jeu.
 

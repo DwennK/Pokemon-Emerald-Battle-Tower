@@ -1692,6 +1692,18 @@ static void FieldCB_FadeTryShowMapPopup(void)
     FieldCB_WarpExitFadeFromBlack();
 }
 
+// The gallery grotto occupies some formerly walkable cells. The map header
+// and the saved coordinates have already passed EbtLocationValid.
+static bool8 NeedsCoastLanding(void)
+{
+    const struct Coords16 *pos = &gSaveBlock1Ptr->pos;
+    const struct MapLayout *layout = gMapHeader.mapLayout;
+
+    if (!EbtOnCoast())
+        return FALSE;
+    return EbtOldCoast() || UNPACK_COLLISION(layout->map[pos->y * layout->width + pos->x]);
+}
+
 void CB2_ContinueSavedGame(void)
 {
     FieldClearVBlankHBlankCallbacks();
@@ -1701,10 +1713,9 @@ void CB2_ContinueSavedGame(void)
         ResetWinStreaks();
 
     LoadSaveblockMapHeader();
-    if (EbtOnCoast() && EbtOldCoast())
+    if (NeedsCoastLanding())
     {
-        // Pre-tropical outdoor player, NPC and view coordinates refer to
-        // different buildings. Re-enter the same shore on a safe public tile.
+        // Re-enter the same shore on a safe public tile without writing Flash.
         bool8 west = gSaveBlock1Ptr->location.mapNum == MAP_NUM(MAP_EBT_ISLAND);
         SetWarpDestination(gSaveBlock1Ptr->location.mapGroup, gSaveBlock1Ptr->location.mapNum,
                            WARP_ID_NONE, west ? EBT_LANDING_X : EBT_EAST_LANDING_X,

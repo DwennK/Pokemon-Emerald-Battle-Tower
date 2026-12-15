@@ -193,8 +193,6 @@ static void stamp(const Tileset *src, int x, int y, int u, int v, int w, int h, 
                 continue;
             if (role == 0 && ((i < 2 && j > 15) || i == 0 || (i == 14 && j > 12)))
                 continue;
-            if (role == 4 && j > 15 && (i < 6 || i > 10))
-                continue;
             if (role == 0 && j >= 21)
                 continue;
             if (role == 0 && i >= 12 && j >= 17)
@@ -208,7 +206,7 @@ static void stamp(const Tileset *src, int x, int y, int u, int v, int w, int h, 
                 if (c < 0)
                     continue;
                 bool grass = gg(c) > rr(c) + 20 && gg(c) > bb(c) + 10;
-                if (role && grass && (j < 4 || i < 2 || i >= w - 2 || j >= h - 2) && role != 4)
+                if (role && grass && (j < 4 || i < 2 || i >= w - 2 || j >= h - 2))
                     continue;
                 Color value = day(c);
                 if (moon)
@@ -218,19 +216,8 @@ static void stamp(const Tileset *src, int x, int y, int u, int v, int w, int h, 
                         value = gg(c) > 180 ? 0xffeb9b : 0xffbb49;
                     if (role == 2 && j == 3 && rr(c) > 185 && gg(c) > 190)
                         value = 0xffe589;
-                    if (role == 3 && (j == 5 || j == 6 || j == 7) && rr(c) > 198 && gg(c) > 181)
-                        value = 0xffdc79;
-                    if (role == 4 && bb(c) > 155 && rr(c) < 120 && gg(c) > 121)
-                    {
-                        value =
-                            (((b + 3) % 16 == 0) || (b % 32 == 0)) ? 0xffbf52 : mix(value, 0x3189f5, 82);
-                    }
-                    if (role == 4 && j >= 13 && j < 15 && bb(c) > 149 && gg(c) > 145 && rr(c) < 194)
-                        value = 0xffdc7a;
                     if (role == 5 && j > 3 && rr(c) > 203 && gg(c) > 165 && bb(c) > 100)
                         value = 0xffd76e;
-                    if (role == 6 && j > 2 && bb(c) > 170 && rr(c) < 160)
-                        value = 0xffe796;
                     if (role == 0 && rr(c) > 200 && gg(c) > 148 && bb(c) < 90)
                         value = 0xf9b83e;
                 }
@@ -238,10 +225,11 @@ static void stamp(const Tileset *src, int x, int y, int u, int v, int w, int h, 
             }
         }
 }
+#include "pavilions.h"
+
 static void buildings(void)
 {
-    // Facades come from the two original Frontier layouts. Keep their original
-    // metatile IDs at the entrance for the native door and warp scripts.
+    // Keep the original metatile IDs for the native doors and warp scripts.
     // Seviper's original head, tail, open mouth, red steps and planted moat.
     stamp(&west, 0, 7, 34, 16, 15, 23, 0);
     wall(0, 6, 15, 21, 0x570);
@@ -278,16 +266,14 @@ static void buildings(void)
     // Main promenade
     stamp(&west, 18, 17, 44, 41, 6, 4, 2);
     stamp(&west, 24, 7, 13, 4, 13, 14, 1);
-    stamp(&west, 38, 12, 4, 30, 15, 9, 3);
-    stamp(&east, 68, 3, 8, 0, 17, 18, 4);
     stamp(&east, 82, 23, 33, 23, 13, 9, 5);
-    stamp(&east, 67, 26, 32, 8, 7, 6, 6);
     wall(18, 17, 6, 4, 0x401);
     wall(24, 7, 13, 14, 0x401);
     wall(38, 12, 15, 9, 0x401);
     wall(68, 3, 17, 15, 0x401);
     wall(82, 23, 13, 8, 0x401);
-    wall(67, 26, 7, 5, 0x401);
+    wall(67, 24, 12, 7, 0x401);
+    pavilions();
     wall(18, 21, 39, 3, 0x305e);
     wall(73, 18, 7, 3, 0x305e);
     wall(86, 30, 5, 3, 0x305e);
@@ -301,33 +287,6 @@ static void buildings(void)
     block(70, 29, 0x401);
     block(88, 28, 0x401);
     block(76, 16, 0x401);
-    // Make the ridge and rooflines read from the upper terraces.
-    // Close the tower at the skyline instead of cutting the original
-    // upper storeys at their source-map boundary.
-    for (int i = 0; i < 17; i++)
-    {
-        int a = (68 + i) * 16;
-        int h = 8 + (i == 1 || i == 2 || i == 14 || i == 15 ? 15 : 0) + (i == 5 || i == 11 ? 6 : 0);
-        box(a, 48 - h, 16, h + 3, day(i < 3 || i > 13 ? 0xc55549 : 0x659cc4), day(0x313a64), 0);
-        bar(a + 1, 49 - h, 14, 3, day(0xe5ecff));
-        bar(a + 2, 52 - h, 2, h - 2, day(0x9db4d8));
-        if (moon)
-            bar(a + 2, 55 - h, 12, 1, 0xffcf57);
-    }
-    if (moon)
-        for (int j = 0; j < 11; j++)
-        {
-            for (int i = 0; i < 3; i++)
-            {
-                int u = 1167 + i * 37, v = 65 + j * 16;
-                bar(u, v, 32, 1, 0xffc544);
-                if (j % 3 == i)
-                    bar(u, v - 2, 32, 2, 0xffec9a);
-            }
-        }
-    static const int flags[] = {68, 73, 79, 84};
-    for (size_t i = 0; i < COUNT(flags); i++)
-        flag(px(flags[i]), px(3), 0);
     for (int a = 28; a <= 32; a += 2)
         flag(px(a), px(8), 0);
     if (moon)
@@ -417,8 +376,8 @@ static void decorate(void)
                                {88, 8},  {92, 8},  {96, 10}, {98, 16}, {17, 16}, {23, 15}, {36, 6},
                                {53, 16}, {54, 19}, {65, 17}, {86, 14}, {94, 19}, {98, 24}, {11, 28},
                                {15, 27}, {19, 26}, {24, 27}, {27, 27}, {34, 27}, {36, 32}, {39, 36},
-                               {9, 33},  {13, 33}, {27, 34}, {32, 34}, {64, 26}, {73, 33}, {68, 25},
-                               {73, 25}, {78, 28}, {79, 30}, {80, 24}, {83, 22}, {90, 22}, {98, 31},
+                               {9, 33},  {13, 33}, {27, 34}, {32, 34}, {64, 26}, {83, 22}, {90, 22},
+                               {98, 31},
                                {95, 34}, {92, 36}, {87, 38}, {84, 38}, {90, 41}, {91, 45}, {97, 48}};
     for (size_t n = 0; n < COUNT(palms); n++)
     {
@@ -433,13 +392,13 @@ static void decorate(void)
         block(x, 25, 0x401);
     }
     for (int x = 67; x <= 81; x++)
-        if (x < 74 || x > 78)
+        if (x != tower - 6 && (x < 74 || x > 78))
         {
             shrub(px(x), px(18), 10, 1 + x % 3);
             block(x, 18, 0x401);
         }
     static const Pt lamps[] = {{45, 36}, {49, 36}, {13, 21}, {18, 21}, {28, 20}, {32, 20},
-                               {42, 20}, {48, 20}, {55, 21}, {63, 21}, {73, 19}, {79, 19},
+                               {55, 21}, {63, 21}, {73, 19}, {79, 19},
                                {68, 31}, {72, 31}, {85, 31}, {91, 31}, {97, 49}, {91, 49},
                                {16, 39}, {26, 39}, {30, 32}, {95, 17}};
     for (size_t n = 0; n < COUNT(lamps); n++)

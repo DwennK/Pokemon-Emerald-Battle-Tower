@@ -91,7 +91,7 @@ series-test: game .local/runner
 .PHONY: coast
 coast:
 	mkdir -p build/coast
-	$(CC) -std=c11 -O2 $(WARN) tools/coast/island.c -o build/coast/bake -lm
+	$(CC) -std=c11 -O2 $(WARN) tools/coast/island.c -o build/coast/bake -lm $(shell pkg-config --cflags --libs libpng)
 	build/coast/bake
 	python3 tools/island.py
 

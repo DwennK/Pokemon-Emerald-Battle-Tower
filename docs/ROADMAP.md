@@ -109,6 +109,7 @@
 ### Refonte de l’île
 
 - [x] Réaliser la [refonte tropicale validée et ses cinq nouveaux repères](island/TODO.md) en préservant le pavillon Séviper et son accès à pied. Suivre les maquettes [Soleil](island/soleil.png) et [Lune](island/lune.png).
+- [x] Intégrer les pavillons Rayquaza, Steelix et Léviator aux deux décors, conserver les portes et prévoir la reprise des anciennes sauvegardes sur le site de la grotte.
 
 ### Qualification finale
 

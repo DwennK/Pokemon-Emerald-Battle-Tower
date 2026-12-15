@@ -25,6 +25,8 @@ python3 tools/rebuild.py
 
 Le [contrôle de reconstruction](../tools/rebuild.py) copie le Makefile racine et les entrées de `game/`, `tests/` et `tools/` recensées par Git, y compris les nouveaux fichiers non ignorés, et l’installation locale d’agbcc dans un dossier temporaire vide. Il reconstruit le jeu, régénère le littoral, contrôle les données produites puis recompile. Il vérifie l’en-tête GBA, sa somme de contrôle, le titre, le pilote Flash 1 Mbit et la présence de chaque banque graphique de l’île en un exemplaire. Le contrôle des symboles de l’ELF exige les deux contrôleurs de combat et les points d’entrée de l’île. Il détecte aussi le retour des écrans de concours, de la boutique, du casino et des tampons de liaison ou de copie des équipes. Il compare les 16 777 216 octets de chacune des deux ROM avec le binaire de travail. Il retire ensuite son propre dossier.
 
+La version des trois pavillons a produit le SHA-256 `1603e9f6137b37e0c9f9309aecca5f9a1071797b17ae72acb917a40da0af7749` dans le projet, en reconstruction isolée et après régénération des décors. Les quatre avertissements historiques sont détaillés plus bas.
+
 Avec les nouveaux réglages, les deux reconstructions isolées ont produit la même ROM que le dossier de travail, SHA-256 `cf25c39b37b10a70aaeb2aa5d5653d25877527ae33e55e85174d69ccbff2f080`. Le journal de `python3 tools/rebuild.py --mgba` est dans `.local/settings/rebuild.log`. La taille de 16 Mio est contrôlée. Une extension au-delà de cette taille demandera de réévaluer le budget et le contrôle de reconstruction.
 
 Le 14 décembre après séparation, avant optimisation, le contrôle a copié 11 684 entrées de compilation et de test avec agbcc. Le journal privé se trouve dans `.local/separation/isolated.log`. Les deux constructions ont produit le même SHA-256 `0c453ba6aa0c33c49b4a5474f44733f804164abfd18c60c90a27d35ae50e4fb6`. La compilation complète retrouve les quatre avertissements historiques détaillés plus bas. La seconde liaison réémet celui du segment RWX. Aucun avertissement supplémentaire lié à EBT.
@@ -39,6 +41,7 @@ shasum -a 256 --check --quiet --strict .local/memory/previous.sha256
 
 ## Régénérer le décor
 
+- La régénération des [pavillons](../tools/coast/art/) utilise libpng sur le poste de développement. Vérifier que `pkg-config --cflags --libs libpng` trouve la bibliothèque. Le jeu embarque les tuiles déjà converties.
 - Après un premier `make -j6 game`, `make coast` compile [le générateur de l’île](../tools/coast/island.c) en C11 puis lance [le générateur de cartes](../tools/island.py). Il utilise les fichiers 4 bpp préparés par la base. Les banques graphiques et les deux cartes extérieures sont livrées avec les sources.
 - `make atlas` décode les banques compilées de l’île dans `build/atlas/sun.png` et `build/atlas/moon.png`. Cette commande nécessite FFmpeg. Elle permet de voir les deux parcours en entier, sans les personnages du moteur.
 - `python3 tools/title.py` régénère les illustrations des deux titres. Après une modification des données du jeu, reconstruire la ROM.

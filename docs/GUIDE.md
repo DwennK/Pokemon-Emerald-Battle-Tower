@@ -70,10 +70,13 @@ Ces plans assemblent le décor de la ROM à sa résolution native. Le jeu affich
 | Destination | Ce qui t’attend |
 |---|---|
 | Stade, au nord-ouest | Corail et Écume ont chacune une division. Alizé et Zénith en ont quatre chacune. Il faut gagner huit manches par division. |
-| Tour des champions, à l’est | Huit étages dans l’ordre de ton choix, avec trois rivaux puis un champion. Les huit insignes ouvrent les cinq combats de la Haute Ligue. La Tour se joue sans crédits de revanche. |
+| Centre de sélection, à droite du stade | Entre dans la mine de Steelix pour choisir tes locations et leurs objets. |
+| Tour des champions, dans la gueule de Rayquaza au nord-est | Huit étages dans l’ordre de ton choix, avec trois rivaux puis un champion. Les huit insignes ouvrent les cinq combats de la Haute Ligue. La Tour se joue sans crédits de revanche. |
 | Dojo, au sud-est | Essaie une équipe, un adversaire, une difficulté et un terrain en combat libre. Tes records officiels sont préservés. |
-| Galerie, sur la rive est | Consulte tes titres, tes records et tes statistiques. |
+| Galerie, dans la grotte de Léviator à l’est du pont sud | Consulte tes titres, tes records et tes statistiques. |
 | Pavillon Séviper, à l’ouest | Depuis le stade, traverse le pont vers l’ouest puis grimpe les marches. Les dix titres et la Haute Ligue ouvrent le Crochet d’or. |
+
+Les deux allées qui longent Rayquaza permettent de suivre ses anneaux jusqu’à la falaise. Pour rejoindre le dojo depuis la Tour, suis le chemin à droite de la cascade de Léviator puis tourne à droite au pied des rochers.
 
 | Jardin de Séviper · Soleil | Jardin de Séviper · Lune |
 |:---:|:---:|

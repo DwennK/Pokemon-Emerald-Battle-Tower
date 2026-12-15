@@ -1,8 +1,23 @@
 # Validation du jeu sur GBA
 
+## Pavillons · 14 décembre 2026
+
+La [ROM des trois pavillons](BUILD.md) porte le SHA-256 `1603e9f6137b37e0c9f9309aecca5f9a1071797b17ae72acb917a40da0af7749`. Les journaux privés sont dans `.local/pavilions/`. Les essais utilisent des copies de Flash sous mGBA 0.10.5. Cette passe cible l’extérieur et les transitions de carte. Les deux campagnes complètes et les essais sur console physique restent hors de cette passe.
+
+```sh
+python3 tests/coast.py --talk --doors --legacy .local/p9-exterior --night .local/qualification/39/award.sav --grotto-save .local/pavilions/before.sav
+```
+
+- Le [pilote du littoral](../tests/coast.py) visite 26 repères dont les deux côtés de Rayquaza, le sommet de la mine et la cascade. Il vérifie les palettes, la mémoire vidéo et la cadence. Pour les nouveaux effets, il prélève une image toutes les 16 trames, car l’éclat peut quitter l’écran puis revenir.
+- Sur les parcours Soleil et Lune en français et en anglais, les 104 arrêts, 192 conversations et 28 entrées avec retour passent. Le compteur du décor avance de 96 unités en 96 trames aux arrêts. Les dix terrains du dojo, le retour par le pont, les records et la reprise dans la galerie passent aussi.
+- La reconstruction isolée reproduit la ROM avant et après régénération. Les essais mGBA en isolation couvrent le démarrage, deux sauvegardes, la reprise, sept fichiers protégés, la victoire, la défaite, le nul et l’abandon.
+- La sauvegarde précédente en (75, 27), désormais sous la falaise, revient en (76, 19). Le personnage rejoint la galerie à pied. La copie de Flash reste identique après fermeture de l’émulateur. Les deux anciennes rives passent aussi le test de reprise, sauvegarde et redémarrage.
+- Comparaison des tuiles avec la révision `f2e89c8` sur les deux parcours et les huit phases. Les 442 blocs de Séviper en colonnes 0 à 16 et lignes 5 à 30 sont identiques, palettes comprises. Les deux blocs de la chute d’eau en (75, 28) et (75, 29) ont chacun huit phases distinctes.
+- `make reference-check` confirme l’intégrité des 11 560 fichiers. Le générateur relit les trois images locales et reproduit les banques sans le dossier de référence.
+
 ## Paramètres · 14 décembre 2026
 
-La [ROM de travail](BUILD.md) porte le SHA-256 `cf25c39b37b10a70aaeb2aa5d5653d25877527ae33e55e85174d69ccbff2f080`. Journaux privés dans `.local/settings/`. Les essais de cette révision utilisent le cœur mGBA 0.10.5 avec des copies jetables. Aucun essai sur console physique. La qualification historique des deux campagnes reste distincte.
+La ROM des paramètres portait le SHA-256 `cf25c39b37b10a70aaeb2aa5d5653d25877527ae33e55e85174d69ccbff2f080`. Journaux privés dans `.local/settings/`. Les essais de cette révision utilisent le cœur mGBA 0.10.5 avec des copies jetables. Aucun essai sur console physique. La qualification historique des deux campagnes reste distincte.
 
 - `make settings-test` vérifie les trois profils, les onglets dans les deux langues, la remise à zéro, les volumes et le silence, les préférences sans partie puis avec progression, le redémarrage, sept interruptions d’écriture, une valeur invalide avec CRC correct et une version future protégée. Le test compare le tri par type et par niveau au catalogue et vérifie la position à la réouverture. Il contrôle aussi les équipes engagées avant et après le menu puis l’abandon direct.
 - Sur la même réplique du quai, la fenêtre affiche son texte en 473 images en Lent, 237 en Normal, 60 en Rapide et 4 en Instantané, ouverture comprise. A affiche la page sans la valider. Le maintien de B accélère la lecture. Voir `options-final.log`.
